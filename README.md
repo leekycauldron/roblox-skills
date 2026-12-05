@@ -15,7 +15,7 @@ Eight reusable skills for planning, building, and validating Roblox experiences.
 
 ## Install on another computer
 
-In GitHub, open this repository and copy its HTTPS clone URL from **Code**. Authenticate with GitHub on the target computer and run `git clone <clone-url>`. GitHub CLI users can also run `gh repo clone OWNER/roblox-skills` after signing in with `gh auth login`. Replace `OWNER` with the account shown at the top of this repository.
+In GitHub, open this repository and copy its HTTPS clone URL from **Code**. On the target computer, run `git clone <clone-url>`. If you use the GitHub CLI, you can also run `gh repo clone OWNER/roblox-skills`. Replace `OWNER` with the account shown at the top of this repository.
 
 Open the checkout and copy the eight `roblox-*` folders together into your client's personal skills directory.
 
