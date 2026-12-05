@@ -37,13 +37,15 @@ there are two or more build tasks, and at least one review task.
 | 1 | In parallel: core interaction (game-feel), map (level-design), numbers (economy), UI (ui-design), event catalog (analytics) |
 | 2 | Lead: gameplay to economy, UI to state, analytics call sites, map and assets, mismatches |
 | 3+ | Review: QA in the Studio; static performance Guard alongside from files; then UI device audit, feel validation, each in its own wave if they share one Studio |
-
-If the project uses Rojo, use its documented sync workflow and keep the sync server available across
-build sessions. For new games, assign join safety to the wave 0 foundation using the companion
-`roblox-level-design` skill's JoinGuard and JoinCover modules. Route spawn moves through
-`JoinGuard.teleport` when using these modules.
 | next | Lead: fix critical findings, re-test |
 | last | Lead: release check and handover |
+
+If the project uses Rojo, start sync in wave 0. On Windows, use the
+[roblox-rojo skill](../../roblox-rojo/SKILL.md) and run `rojo.ps1 up` to keep the server available
+across build sessions. On other platforms, follow the project's sync instructions. For new games,
+assign join safety to the wave 0 foundation using the companion `roblox-level-design` skill's
+JoinGuard and JoinCover modules. Route spawn moves through `JoinGuard.teleport` when using these
+modules.
 
 Shrink it. A two-specialist update may be: lead foundation is skipped (nothing shared changes), one
 build wave, lead integration, one QA wave. Do not add agents to look parallel.

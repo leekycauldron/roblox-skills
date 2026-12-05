@@ -54,10 +54,27 @@ Run scripts as `python <skill-folder>/scripts/<name>.py`; every script has `--he
      owner provides a key in `ROBLOX_ANALYTICS_API_KEY`. Never ask for the key in chat.
    - Roblox Studio MCP, if connected: it can read and edit the place and run Luau. **It does not
      give access to Creator Dashboard analytics.** Check what tools exist before assuming any.
+   - For a read-only Creator Dashboard review, use a browser where the user is already signed in.
+     Set the funnel, filters and date range in the dashboard and verify what is displayed. Some
+     funnel views reflect those settings in URL parameters such as `tab`, `filter_CustomField1`,
+     `rangeType`, `minTime` and `maxTime`. Use the dashboard controls if a link does not reproduce
+     the view. Treat the recent records in **View Events** as tracking examples and use aggregate
+     funnel data for rates and drop-offs.
    - Public competitor data: `scripts/competitor_snapshot.py`.
    - If none is available, ask for manual exports and say exactly which charts to export.
-3. **Import and validate** everything through `scripts/import_analytics.py` before analysing.
-   Read `import_quality.md`; resolve or disclose every warning.
+3. **Import and validate** data files through `scripts/import_analytics.py` before analysing.
+   Read `import_quality.md` and resolve or disclose every warning. Record the filters and dates
+   for any metrics read directly from the dashboard.
+4. **Inspect the player flow before recommending changes.** For each drop-off you report,
+   read the project's `AGENTS.md` or `CLAUDE.md`, relevant project docs and the source for that
+   step. Check what players see, what they can do and how long they wait. If the source leaves
+   the behaviour unclear and Studio MCP is connected, play through the step and capture it.
+   - Confirm whether the proposed change already exists. If it does, investigate its defaults,
+     discoverability and instrumentation before recommending a change.
+   - Compare the metric window with the place's published version history and the repository's
+     commit history. Identify the published build or builds the data covers. If a release falls
+     within the window, split the data by release when possible or disclose the mixed window.
+   - Record tracking gaps for unmeasured behaviour, such as an important button with no event.
 
 ## Modes
 
@@ -119,6 +136,9 @@ Then drill down with the specific tool:
 
 Fix order: a leak early in the funnel outranks everything after it. If players leave before
 their first race, look at onboarding and waiting time before recommending more cosmetics.
+
+For each recommended change, cite the source file or screen inspected in Step 0, describe
+the current behaviour and explain how it could contribute to the measured drop-off.
 
 ### Experiment
 

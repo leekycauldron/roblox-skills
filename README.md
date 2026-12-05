@@ -1,6 +1,6 @@
 # Roblox Skills
 
-Eight reusable skills for planning, building, and validating Roblox experiences.
+Ten reusable skills for planning, building, and validating Roblox experiences.
 
 | Skill | Use it for |
 | --- | --- |
@@ -12,12 +12,14 @@ Eight reusable skills for planning, building, and validating Roblox experiences.
 | [Roblox QA](roblox-qa/SKILL.md) | Run gameplay regressions in Studio, audit scripts, and generate release reports |
 | [Roblox Performance](roblox-performance/SKILL.md) | Profile frame time, memory, rendering, and networking |
 | [Roblox Analytics](roblox-analytics/SKILL.md) | Define events and analyze funnels, retention, and experiments |
+| [Roblox Blender](roblox-blender/SKILL.md) | Generate and export 3D models with headless Blender, then rebuild them in Studio |
+| [Roblox Rojo](roblox-rojo/SKILL.md) | Keep Rojo running on Windows and hand off Studio sync between Git worktrees |
 
 ## Install on another computer
 
 In GitHub, open this repository and copy its HTTPS clone URL from **Code**. On the target computer, run `git clone <clone-url>`. If you use the GitHub CLI, you can also run `gh repo clone OWNER/roblox-skills`. Replace `OWNER` with the account shown at the top of this repository.
 
-Open the checkout and copy the eight `roblox-*` folders together into your client's personal skills directory.
+Open the checkout and copy the ten `roblox-*` folders together into your client's personal skills directory.
 
 | Client | Directory relative to your home folder |
 | --- | --- |

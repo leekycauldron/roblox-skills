@@ -10,7 +10,7 @@ Roblox game built in Roblox Studio; scripts in `src/`, synced by Rojo. Keep this
 - (fill in as systems are added)
 
 ## How to work here
-- **Rojo:** `tools/rojo/rojo.exe serve default.project.json`, port (fill in). Edit scripts in `src/`, never in Studio.
+- **Rojo:** On Windows, start sync with the `roblox-rojo` skill (`rojo.ps1 up`). On other platforms, document the project's sync command here. Port (fill in). Edit scripts in `src/`, never in Studio.
 - **Studio MCP:** `list_roblox_studios` first; pick this game's placeId.
 - Verify in Studio before saying something works; the user tests on their phone. Save the place after builds.
 

@@ -7,7 +7,7 @@ Start like this:
 1. Read the whole plan once. Section I tells you how to run the build; section G is the boundary of what you may build.
 2. Inspect the repository and Roblox Studio as they really are, and list which tools, subagent features and Studio instances this session has. Report in two or three lines what you found and anything that contradicts the plan.
 3. Check the authorizations in section E. Where one says `ask`, get the founder's answer before the first action that needs it, then keep going.
-4. Begin wave 0. If the project uses Rojo, start its documented sync workflow. For new games, use the `roblox-level-design` skill's JoinGuard and JoinCover modules to handle spawning safely.
+4. Begin wave 0. If the project uses Rojo, start sync with the `roblox-rojo` skill (`rojo.ps1 up`) on Windows or follow the project's sync instructions on other platforms. For new games, use the `roblox-level-design` skill's JoinGuard and JoinCover modules to handle spawning safely.
 
 Work without checking in on reversible decisions inside the approved scope, and keep a list of the choices you made. Stop for the founder only in the cases section I names. Do not publish, spend, buy assets, enable production telemetry or delete existing work. If a specialist skill named in a work package is not installed, do that package yourself as well as you can and report it.
 
