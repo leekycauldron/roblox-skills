@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision.schema.json",
+  "title": "Decision",
+  "description": "One planning decision. CONFIRMED needs founder_said; DELEGATED needs delegate_to.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "topic",
+    "statement",
+    "status",
+    "created",
+    "updated"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^D-\\d{3,}$"
+    },
+    "topic": {
+      "enum": [
+        "concept",
+        "audience",
+        "competitors",
+        "core_loop",
+        "mechanics",
+        "progression",
+        "economy",
+        "monetization",
+        "multiplayer",
+        "visual",
+        "ui",
+        "mobile",
+        "onboarding",
+        "content",
+        "technical",
+        "reuse",
+        "budget",
+        "validation",
+        "scope",
+        "process",
+        "other"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "enum": [
+        "CONFIRMED",
+        "PROPOSED",
+        "ASSUMED",
+        "DELEGATED",
+        "UNRESOLVED",
+        "DEFERRED",
+        "REJECTED"
+      ]
+    },
+    "founder_said": {
+      "type": "string",
+      "description": "Short quote or close paraphrase of the founder's approving words. Required when CONFIRMED."
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "delegate_to": {
+      "enum": [
+        "roblox-level-design",
+        "roblox-game-feel",
+        "roblox-ui-design",
+        "roblox-economy",
+        "roblox-qa",
+        "roblox-performance",
+        "roblox-analytics",
+        "lead"
+      ]
+    },
+    "conflicts_with": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^D-\\d{3,}$"
+      }
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string",
+      "description": "A condition the founder attached to the approval."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "CONFIRMED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "founder_said"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "DELEGATED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "delegate_to"
+        ]
+      }
+    }
+  ]
+}

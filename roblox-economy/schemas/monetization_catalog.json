@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-economy/monetization_catalog.json",
+  "title": "Monetization catalog",
+  "description": "Robux-priced products of one game. Prices are the default (full) Robux price as configured, not the regional price a given player pays.",
+  "type": "object",
+  "required": ["schema_version", "products"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "game": {"type": "string"},
+    "as_of": {"type": "string", "description": "Date the prices were read (YYYY-MM-DD)."},
+    "price_source": {"enum": ["server_config", "marketplace_api", "creator_dashboard", "ui_only", "competitor_listing", "proposed"], "description": "Where the prices came from. 'ui_only' prices are unverified."},
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "category"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_.\\-]+$"},
+          "name": {"type": "string"},
+          "roblox_id": {"type": ["integer", "string"], "description": "Game pass / developer product / subscription id."},
+          "type": {"enum": ["gamepass", "developer_product", "subscription", "private_server", "avatar_item"]},
+          "category": {"enum": ["multiplier", "currency_pack", "boost", "starter_bundle", "bundle", "cosmetic", "convenience", "character_unlock", "content_unlock", "slot", "loadout", "random_item", "season_pass", "vip", "other"]},
+          "description": {"type": "string"},
+          "price_robux": {"type": "number", "minimum": 0},
+          "price_usd_monthly": {"type": "number", "minimum": 0, "description": "Local-currency subscriptions only."},
+          "repeatable": {"type": "boolean"},
+          "duration_minutes": {"type": "number", "exclusiveMinimum": 0, "description": "Timed boosts: play minutes the effects last."},
+          "effects": {"type": "array", "items": {"type": "object"}, "description": "Same effect objects as the economy profile."},
+          "grants": {"type": "array", "items": {"type": "object"}, "description": "Same grant objects as the economy profile."},
+          "unlocks": {"type": "array", "items": {"type": "string"}, "description": "Ids of profile unlocks this product gives."},
+          "bundle_of": {"type": "array", "items": {"type": "string"}, "description": "Product ids included in this bundle."},
+          "free_alternative": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "unlock": {"type": "string", "description": "Profile unlock/upgrade id that gives the same thing through play."},
+              "description": {"type": "string"},
+              "est_minutes": {"type": "number", "minimum": 0}
+            }
+          },
+          "competitive_impact": {"enum": ["none", "cosmetic", "convenience", "indirect", "direct"]},
+          "random_item": {"type": "boolean"},
+          "gacha": {"type": "string", "description": "Profile gacha id rolled by this product."},
+          "odds_disclosed": {"type": "boolean"},
+          "limited_time": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "genuine": {"type": "boolean", "description": "false = the timer/stock resets or the 'sale' price is the permanent price."},
+              "description": {"type": "string"}
+            }
+          },
+          "reference_price_robux": {"type": "number", "description": "Crossed-out 'was' price shown to players, if any."},
+          "was_ever_sold_at_reference": {"type": "boolean"},
+          "prompts_per_session": {"type": "number", "minimum": 0, "description": "Unsolicited purchase prompts shown per session."},
+          "regional_pricing": {"type": "boolean"},
+          "target_segment": {"type": "string"},
+          "purchase_frequency": {"type": "string"},
+          "implementation_complexity": {"enum": ["low", "medium", "high"]},
+          "requires": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "string"},
+          "source_ref": {"type": "string"}
+        }
+      }
+    }
+  }
+}

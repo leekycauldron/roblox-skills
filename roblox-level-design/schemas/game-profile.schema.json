@@ -1,0 +1,1035 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rld.profile/1",
+ "title": "Game profile",
+ "description": "What the map must fit. Any value may be written plainly (treated as user-provided) or as {value, source, evidence}. Missing values fall back to Roblox defaults and are reported as assumed.",
+ "type": "object",
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "genre": {
+   "enum": [
+    "competitive_shooter",
+    "hero_shooter",
+    "battlegrounds",
+    "racing",
+    "obby",
+    "simulator",
+    "tycoon",
+    "incremental",
+    "open_world",
+    "survival",
+    "social",
+    "minigame",
+    "generic"
+   ]
+  },
+  "audience": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "properties": {
+      "value": {
+       "type": "string"
+      },
+      "source": {
+       "enum": [
+        "measured",
+        "user",
+        "assumed"
+       ]
+      },
+      "evidence": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "devices": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "phone",
+     "tablet",
+     "desktop",
+     "console",
+     "vr"
+    ]
+   }
+  },
+  "players": {
+   "type": "object",
+   "properties": {
+    "max": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "integer"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "typical": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "integer"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "modes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "teams": {
+      "type": "integer"
+     },
+     "objective": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "match_seconds": {
+   "anyOf": [
+    {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "properties": {
+      "value": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "source": {
+       "enum": [
+        "measured",
+        "user",
+        "assumed"
+       ]
+      },
+      "evidence": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "camera": {
+   "type": "object",
+   "properties": {
+    "perspective": {
+     "enum": [
+      "first",
+      "third",
+      "topdown",
+      "side",
+      "fixed"
+     ]
+    },
+    "fov": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "world": {
+   "type": "object",
+   "properties": {
+    "gravity": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "combat": {
+   "type": "object",
+   "properties": {
+    "ttk_seconds": {
+     "anyOf": [
+      {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "short_range": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "mid_range": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "long_range": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "max_sightline": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "respawn": {
+   "type": "object",
+   "properties": {
+    "protection_seconds": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "object",
+       "required": [
+        "value"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "measured",
+          "user",
+          "assumed"
+         ]
+        },
+        "evidence": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     ]
+    },
+    "mode": {
+     "enum": [
+      "team",
+      "dynamic",
+      "wave",
+      "checkpoint",
+      "none"
+     ]
+    }
+   }
+  },
+  "objectives": {},
+  "progression": {},
+  "visual_style": {},
+  "performance": {
+   "type": "object"
+  },
+  "archetypes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "height": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "radius": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "eye_height": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "chest_height": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "walk_speed": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "sprint_speed": {
+      "anyOf": [
+       {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "jump_height": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "max_slope": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "step_height": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": "number"
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "max_safe_drop": {
+      "anyOf": [
+       {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "can_fly": {
+      "type": "boolean"
+     },
+     "fly_speed": {
+      "anyOf": [
+       {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       {
+        "type": "object",
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "value": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "source": {
+          "enum": [
+           "measured",
+           "user",
+           "assumed"
+          ]
+         },
+         "evidence": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "dash": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "distance": {
+        "type": "number"
+       },
+       "cooldown": {
+        "type": "number"
+       },
+       "time": {
+        "type": "number"
+       }
+      }
+     },
+     "teleport": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "range": {
+        "type": "number"
+       },
+       "cooldown": {
+        "type": "number"
+       },
+       "time": {
+        "type": "number"
+       },
+       "requires_los": {
+        "type": "boolean"
+       }
+      }
+     },
+     "grapple": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "range": {
+        "type": "number"
+       },
+       "cooldown": {
+        "type": "number"
+       },
+       "speed": {
+        "type": "number"
+       },
+       "time": {
+        "type": "number"
+       }
+      }
+     },
+     "weapon": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "ranged",
+         "melee",
+         "area"
+        ]
+       },
+       "effective_range": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "object",
+          "required": [
+           "value"
+          ],
+          "properties": {
+           "value": {
+            "type": "number"
+           },
+           "source": {
+            "enum": [
+             "measured",
+             "user",
+             "assumed"
+            ]
+           },
+           "evidence": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          }
+         }
+        ]
+       },
+       "max_range": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "object",
+          "required": [
+           "value"
+          ],
+          "properties": {
+           "value": {
+            "type": "number"
+           },
+           "source": {
+            "enum": [
+             "measured",
+             "user",
+             "assumed"
+            ]
+           },
+           "evidence": {
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "vehicle": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "top_speed": {
+        "type": "number"
+       },
+       "accel": {
+        "type": "number"
+       },
+       "brake": {
+        "type": "number"
+       },
+       "lateral_accel": {
+        "type": "number"
+       },
+       "width": {
+        "type": "number"
+       },
+       "length": {
+        "type": "number"
+       },
+       "drift": {
+        "type": "boolean"
+       },
+       "offroad_factor": {
+        "type": "number"
+       },
+       "reaction_seconds": {
+        "type": "number"
+       }
+      }
+     }
+    }
+   },
+   "description": "First entry is the base archetype used for fairness and spawn analysis."
+  }
+ }
+}

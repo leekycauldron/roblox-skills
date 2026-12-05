@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Arena Rivals (healthy competitive control)",
+    "genre": "competitive",
+    "profile_version": "1.0.0",
+    "description": "Fictional hero shooter. Every character and weapon has equal competitive power (sidegrades); credits buy more options and cosmetics; nothing sold changes combat stats.",
+    "discovered_from": [
+      "hand-written example"
+    ],
+    "assumptions": [
+      "Match rewards are modelled as a steady credits-per-minute rate for an average performer."
+    ]
+  },
+  "currencies": [
+    {
+      "id": "credits",
+      "name": "Credits",
+      "kind": "soft"
+    },
+    {
+      "id": "xp",
+      "name": "Account XP",
+      "kind": "xp"
+    }
+  ],
+  "sources": [
+    {
+      "id": "match_rewards",
+      "name": "Match rewards",
+      "currency": "credits",
+      "kind": "active",
+      "rate": 40
+    },
+    {
+      "id": "match_xp",
+      "name": "Match XP",
+      "currency": "xp",
+      "kind": "active",
+      "rate": 100
+    },
+    {
+      "id": "daily_login",
+      "name": "Daily login",
+      "currency": "credits",
+      "kind": "daily",
+      "amount": 200
+    },
+    {
+      "id": "welcome_grant",
+      "name": "Welcome grant",
+      "currency": "credits",
+      "kind": "once",
+      "amount": 300
+    }
+  ],
+  "levels": {
+    "currency": "xp",
+    "requirement": {
+      "type": "linear",
+      "base": 500,
+      "step": 150
+    },
+    "max_level": 100,
+    "rewards": [
+      {
+        "currency": "credits",
+        "amount": 150
+      }
+    ]
+  },
+  "unlocks": [
+    {
+      "id": "char_scout",
+      "name": "Scout",
+      "kind": "character",
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_guardian",
+      "name": "Guardian",
+      "kind": "character",
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_medic",
+      "name": "Medic",
+      "kind": "character",
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_sniper",
+      "name": "Sniper",
+      "kind": "character",
+      "currency": "credits",
+      "cost": 800,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_bruiser",
+      "name": "Bruiser",
+      "kind": "character",
+      "currency": "credits",
+      "cost": 2400,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_engineer",
+      "name": "Engineer",
+      "kind": "character",
+      "currency": "credits",
+      "cost": 3600,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "char_phantom",
+      "name": "Phantom",
+      "kind": "character",
+      "currency": "credits",
+      "cost": 5000,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "loadout_slot_2",
+      "name": "Second loadout slot",
+      "kind": "slot",
+      "currency": "credits",
+      "cost": 1500,
+      "optional": true,
+      "desire": 0.6
+    },
+    {
+      "id": "skin_neon_scout",
+      "name": "Neon Scout skin",
+      "kind": "cosmetic",
+      "currency": "credits",
+      "cost": 2000,
+      "optional": true,
+      "desire": 0.25
+    },
+    {
+      "id": "skin_frost_medic",
+      "name": "Frost Medic skin",
+      "kind": "cosmetic",
+      "currency": "credits",
+      "cost": 2000,
+      "optional": true,
+      "desire": 0.25
+    },
+    {
+      "id": "title_veteran",
+      "name": "Veteran title",
+      "kind": "cosmetic",
+      "requires": [
+        "level:30"
+      ],
+      "optional": true
+    },
+    {
+      "id": "wpn_burst_rifle",
+      "name": "Burst rifle",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 400,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "wpn_scatter",
+      "name": "Scattergun",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 1100,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "wpn_longbow",
+      "name": "Longbow",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 1900,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "wpn_arc_pistol",
+      "name": "Arc pistol",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 3000,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "wpn_rail",
+      "name": "Railgun",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 4200,
+      "competitive_power": 1.0
+    },
+    {
+      "id": "wpn_twin_smg",
+      "name": "Twin SMGs",
+      "kind": "weapon",
+      "currency": "credits",
+      "cost": 5600,
+      "competitive_power": 1.0
+    }
+  ],
+  "sinks": [
+    {
+      "id": "skin_rotation",
+      "name": "Rotating skin shop",
+      "currency": "credits",
+      "kind": "optional",
+      "cost": 1200,
+      "desire": 0.3
+    }
+  ],
+  "multiplier_rules": {
+    "base_power": 1.0
+  }
+}

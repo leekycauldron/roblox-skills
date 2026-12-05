@@ -1,0 +1,13 @@
+{
+ "name": "obby-default-avatar",
+ "genre": "obby",
+ "players": {
+  "max": 20,
+  "typical": 10
+ },
+ "archetypes": [
+  {
+   "name": "default"
+  }
+ ]
+}

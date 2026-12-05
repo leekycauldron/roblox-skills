@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Studio portfolio",
+  "type": "object",
+  "required": ["experiences", "assumptions"],
+  "properties": {
+    "studio": { "type": "string" },
+    "synthetic": { "type": "boolean", "description": "true marks placeholder/demonstration data; the report is labelled accordingly" },
+    "period": { "type": "string", "description": "e.g. 2026-11 or 2026-11-01..2026-11-30" },
+    "assumptions": { "type": "object", "required": ["devex_usd_per_robux"], "description": "as in game_profile.assumptions" },
+    "shared_costs_usd": { "type": "number", "minimum": 0, "description": "studio costs not attributable to one experience, for the same period" },
+    "experiences": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["name", "track"], "properties": {
+      "name": { "type": "string" },
+      "track": { "type": "integer", "enum": [1, 2] },
+      "status": { "type": "string", "enum": ["concept", "in_development", "live", "maintenance", "sunset"] },
+      "revenue_basis": { "type": "string", "enum": ["gross", "earned"] },
+      "metrics": { "type": "object", "properties": {
+        "revenue_robux": { "type": ["number", "null"], "minimum": 0 }, "previous_revenue_robux": { "type": ["number", "null"], "minimum": 0 },
+        "ad_spend_usd": { "type": ["number", "null"], "minimum": 0 }, "operating_costs_usd": { "type": ["number", "null"], "minimum": 0 },
+        "dev_hours": { "type": ["number", "null"], "minimum": 0 }, "maintenance_hours": { "type": ["number", "null"], "minimum": 0 },
+        "avg_dau": { "type": ["number", "null"], "minimum": 0 } } } } } },
+    "track2_gate": { "type": "object", "properties": {
+      "criteria_status": { "type": "string", "enum": ["proposed_assumption", "approved"], "description": "who decided the thresholds: a proposal awaiting the owner's decision, or approved policy" },
+      "criteria": { "type": "object", "properties": {
+        "min_consecutive_profitable_months": { "type": "integer", "minimum": 1 },
+        "min_avg_monthly_net_profit_usd": { "type": "number" }, "profit_window_months": { "type": "integer", "minimum": 1 },
+        "min_cash_runway_months": { "type": "number", "minimum": 0 },
+        "max_top_experience_revenue_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 } } },
+      "monthly_net_profit_history_usd": { "type": "array", "items": { "type": "number" }, "description": "oldest first" },
+      "cash_usd": { "type": ["number", "null"] }, "monthly_fixed_costs_usd": { "type": ["number", "null"] } } }
+  }
+}

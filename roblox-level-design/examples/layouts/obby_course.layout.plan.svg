@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1304 838" width="1304" height="838" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="54" y="24" font-size="17" font-weight="700" fill="#212529">obby_s1 - plan</text>
+<text x="54" y="42" font-size="11.5" fill="#495057">4 stages x 7 jumps; gaps ramp from 35% to 88% of the kinematic reach; landings shrink from 10 to 5 studs; checkpoint each stage.</text>
+<rect x="54.0" y="64.0" width="1000.0" height="727.7" fill="#f8f9fa" stroke="#adb5bd"/>
+<clipPath id="c"><rect x="54.0" y="64.0" width="1000.0" height="727.7"/></clipPath>
+<line x1="93.0" y1="64.0" x2="93.0" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="93.0" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">-100</text>
+<line x1="255.4" y1="64.0" x2="255.4" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="255.4" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">0</text>
+<line x1="417.9" y1="64.0" x2="417.9" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="417.9" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">100</text>
+<line x1="580.3" y1="64.0" x2="580.3" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="580.3" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">200</text>
+<line x1="742.8" y1="64.0" x2="742.8" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="742.8" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">300</text>
+<line x1="905.2" y1="64.0" x2="905.2" y2="791.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="905.2" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">400</text>
+<line x1="54.0" y1="91.8" x2="1054.0" y2="91.8" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="94.8" font-size="10" fill="#868e96" text-anchor="end">-200</text>
+<line x1="54.0" y1="254.2" x2="1054.0" y2="254.2" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="257.2" font-size="10" fill="#868e96" text-anchor="end">-100</text>
+<line x1="54.0" y1="416.7" x2="1054.0" y2="416.7" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="419.7" font-size="10" fill="#868e96" text-anchor="end">0</text>
+<line x1="54.0" y1="579.1" x2="1054.0" y2="579.1" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="582.1" font-size="10" fill="#868e96" text-anchor="end">100</text>
+<line x1="54.0" y1="741.6" x2="1054.0" y2="741.6" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="744.6" font-size="10" fill="#868e96" text-anchor="end">200</text>
+<text x="1054.0" y="44.0" font-size="10" fill="#868e96" text-anchor="end">X (studs) &#8594;</text>
+<text x="14.0" y="64.0" font-size="10" fill="#868e96" transform="rotate(-90 14 64.0)" text-anchor="end">&#8592; Z (studs)</text>
+<g clip-path="url(#c)">
+<polygon points="93.0,103.0 1015.0,103.0 1015.0,752.8 93.0,752.8" fill="#e03131" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="242.4,403.7 268.4,403.7 268.4,429.7 242.4,429.7" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="272.6,410.2 288.8,410.2 288.8,426.5 272.6,426.5" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="294.1,410.7 310.3,410.7 310.3,427.0 294.1,427.0" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="315.5,411.0 331.7,411.0 331.7,427.3 315.5,427.3" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="337.3,413.5 351.9,413.5 351.9,428.1 337.3,428.1" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="357.1,412.8 371.7,412.8 371.7,427.5 357.1,427.5" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="377.5,412.7 392.2,412.7 392.2,427.3 377.5,427.3" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="466.0,406.4 479.0,406.4 479.0,419.4 466.0,419.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="397.8,409.9 417.3,409.9 417.3,429.4 397.8,429.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="424.0,412.4 438.7,412.4 438.7,427.0 424.0,427.0" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="444.6,410.2 459.2,410.2 459.2,424.8 444.6,424.8" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="485.7,401.5 498.7,401.5 498.7,414.5 485.7,414.5" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="506.1,396.8 519.1,396.8 519.1,409.8 506.1,409.8" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="526.5,392.3 539.5,392.3 539.5,405.3 526.5,405.3" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="594.1,384.7 605.4,384.7 605.4,396.1 594.1,396.1" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="546.3,384.2 565.7,384.2 565.7,403.6 546.3,403.6" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="573.6,385.4 585.0,385.4 585.0,396.8 573.6,396.8" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="612.6,386.3 623.9,386.3 623.9,397.7 612.6,397.7" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="633.5,389.2 644.8,389.2 644.8,400.6 633.5,400.6" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="675.7,397.3 685.4,397.3 685.4,407.1 675.7,407.1" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="695.1,395.9 714.5,395.9 714.5,415.4 695.1,415.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="745.2,410.5 755.0,410.5 755.0,420.2 745.2,420.2" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="653.3,392.1 664.7,392.1 664.7,403.4 653.3,403.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="724.3,405.6 734.1,405.6 734.1,415.4 724.3,415.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="764.1,415.4 773.9,415.4 773.9,425.1 764.1,425.1" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="784.6,419.6 794.4,419.6 794.4,429.3 784.6,429.3" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="804.4,425.3 812.5,425.3 812.5,433.4 804.4,433.4" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="842.8,429.3 862.3,429.3 862.3,448.8 842.8,448.8" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="821.9,430.1 830.0,430.1 830.0,438.3 821.9,438.3" fill="#cfd8e3" fill-opacity="1.00" stroke="#868e96" stroke-width="0.4"/>
+<polygon points="255.4,409.7 249.4,421.7 261.4,421.7" fill="#495057" stroke="#fff" stroke-width="1"/>
+<rect x="403.1" y="415.1" width="9" height="9" fill="#2f9e44" stroke="#fff" stroke-width="1"/>
+<text x="415.6" y="423.6" font-size="10" fill="#343a40" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3">cp_stage1</text>
+<rect x="551.5" y="389.4" width="9" height="9" fill="#2f9e44" stroke="#fff" stroke-width="1"/>
+<text x="564.0" y="397.9" font-size="10" fill="#343a40" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3">cp_stage2</text>
+<rect x="700.3" y="401.1" width="9" height="9" fill="#2f9e44" stroke="#fff" stroke-width="1"/>
+<text x="712.8" y="409.6" font-size="10" fill="#343a40" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3">cp_stage3</text>
+<rect x="848.1" y="434.6" width="9" height="9" fill="#2f9e44" stroke="#fff" stroke-width="1"/>
+<text x="860.6" y="443.1" font-size="10" fill="#343a40" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3">cp_stage4</text>
+<rect x="847.1" y="433.6" width="11" height="11" transform="rotate(45 852.6 439.1)" fill="#f08c00" stroke="#fff" stroke-width="1"/>
+<text x="860.6" y="443.1" font-size="10" fill="#343a40" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3">finish</text>
+<text x="407.6" y="422.6" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+5</text>
+<text x="431.4" y="422.7" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+5</text>
+<text x="451.9" y="420.5" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+6</text>
+<text x="472.5" y="415.9" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+4</text>
+<text x="492.2" y="411.0" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+7</text>
+<text x="512.6" y="406.3" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+7</text>
+<text x="533.0" y="401.8" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+9</text>
+<text x="556.0" y="396.9" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+12</text>
+<text x="579.3" y="394.1" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+13</text>
+<text x="599.7" y="393.4" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+11</text>
+<text x="618.2" y="395.0" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+14</text>
+<text x="639.2" y="397.9" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+14</text>
+<text x="659.0" y="400.7" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+17</text>
+<text x="680.5" y="405.2" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+15</text>
+<text x="704.8" y="408.6" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+16</text>
+<text x="729.2" y="413.5" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+18</text>
+<text x="750.1" y="418.4" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+16</text>
+<text x="769.0" y="423.2" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+19</text>
+<text x="789.5" y="427.5" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+19</text>
+<text x="808.5" y="432.3" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+22</text>
+<text x="826.0" y="437.2" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+25</text>
+<text x="852.6" y="442.1" font-size="9" fill="#1c7ed6" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">+23</text>
+</g>
+<text x="1072.0" y="68.0" font-size="12" font-weight="700" fill="#212529">Legend</text>
+<rect x="1072.0" y="79.0" width="14" height="10" fill="#e03131" stroke="#868e96" stroke-width="0.5"/>
+<text x="1094.0" y="88.0" font-size="10.5" fill="#212529">killzone</text>
+<rect x="1072.0" y="96.0" width="14" height="10" fill="#cfd8e3" stroke="#868e96" stroke-width="0.5"/>
+<text x="1094.0" y="105.0" font-size="10.5" fill="#212529">platform</text>
+<polygon points="1079.0,112.0 1073.0,123.0 1085.0,123.0" fill="#495057"/>
+<text x="1094.0" y="122.0" font-size="10.5" fill="#212529">spawn</text>
+<rect x="1074.5" y="130.5" width="9" height="9" fill="#2f9e44"/>
+<text x="1094.0" y="139.0" font-size="10.5" fill="#212529">checkpoint</text>
+<rect x="1074.5" y="147.5" width="9" height="9" transform="rotate(45 1079.0 152.0)" fill="#f08c00"/>
+<text x="1094.0" y="156.0" font-size="10.5" fill="#212529">objective</text>
+<line x1="1072.0" y1="179.0" x2="1234.4" y2="179.0" stroke="#212529" stroke-width="3"/>
+<text x="1072.0" y="194.0" font-size="10.5" fill="#212529">100 studs (28 m)</text>
+<text x="54" y="813.7" font-size="10.5" fill="#495057">Blue +N labels are surface heights in studs. Dashed red outlines mark geometry without collision.</text>
+</svg>

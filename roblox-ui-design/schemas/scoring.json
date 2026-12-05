@@ -1,0 +1,318 @@
+{
+  "$id": "roblox.ui_scoring/1",
+  "description": "Configuration for scripts/generate_report.py. Override any part with --scoring my_scoring.json. Scores are heuristics for comparing iterations of the same UI; they are not predictors of retention, revenue or conversion. `audits` lists which audits feed a category's measured part; if none of them ran, the measured part is reported as not assessed instead of 100.",
+  "penalty": {
+    "error": 12,
+    "warn": 5,
+    "info": 1
+  },
+  "ruleCap": 30,
+  "categories": {
+    "visual_hierarchy": {
+      "title": "Visual hierarchy",
+      "kind": "subjective",
+      "rules": [
+        "composition.nested_containers",
+        "composition.panel_for_one_stat",
+        "text.too_many_sizes"
+      ],
+      "question": "Squint at the screenshot: is the most important thing on screen the most prominent, then the second, then the rest?",
+      "audits": []
+    },
+    "readability": {
+      "title": "Readability",
+      "kind": "objective",
+      "rules": [
+        "text.",
+        "contrast.",
+        "layout.text_clipped",
+        "layout.text_truncated",
+        "overlap.text"
+      ],
+      "audits": [
+        "typography",
+        "contrast"
+      ]
+    },
+    "mobile_responsiveness": {
+      "title": "Mobile responsiveness",
+      "kind": "objective",
+      "rules": [
+        "layout.offscreen",
+        "layout.clipped_by_ancestor",
+        "layout.fixed_size_too_large",
+        "layout.anchor_mismatch",
+        "layout.aspect_",
+        "layout.missing_on_device",
+        "layout.zero_size",
+        "layout.scroll_",
+        "safe."
+      ],
+      "requires": "matrix",
+      "audits": [
+        "layout",
+        "safe_area"
+      ]
+    },
+    "touch_accessibility": {
+      "title": "Touch accessibility",
+      "kind": "objective",
+      "rules": [
+        "touch.",
+        "a11y.",
+        "safe.thumbstick_zone",
+        "safe.jump_button_overlap"
+      ],
+      "audits": [
+        "touch"
+      ]
+    },
+    "gameplay_clarity": {
+      "title": "Gameplay clarity",
+      "kind": "mixed",
+      "rules": [
+        "composition.center_obstructed",
+        "composition.hud_coverage",
+        "overlap.modal_",
+        "overlap.control_occluded"
+      ],
+      "question": "During play, can the player see the game, find the critical real-time information instantly, and is anything irrelevant to this moment still on screen?",
+      "audits": [
+        "composition",
+        "overlap"
+      ]
+    },
+    "visual_consistency": {
+      "title": "Visual consistency",
+      "kind": "mixed",
+      "rules": [
+        "consistency.",
+        "layout.misaligned_siblings",
+        "layout.uneven_spacing",
+        "text.too_many_fonts"
+      ],
+      "question": "Do all screens look like one product: same buttons, icon style, spacing rhythm and colour meanings?",
+      "audits": [
+        "consistency",
+        "source"
+      ]
+    },
+    "genre_appropriateness": {
+      "title": "Genre appropriateness",
+      "kind": "subjective",
+      "rules": [
+        "composition.flat_buttons",
+        "composition.excess_transparency"
+      ],
+      "question": "Compared with the approved references for this genre, does the style (weight, colour, shape, density) fit the game and its audience?",
+      "audits": []
+    },
+    "interaction_feedback": {
+      "title": "Interaction feedback",
+      "kind": "mixed",
+      "rules": [
+        "feedback."
+      ],
+      "question": "Does every important action visibly and audibly confirm itself (press, purchase, reward, error) without delaying input? Based on press probes and play, not on reading code.",
+      "audits": [
+        "touch"
+      ]
+    },
+    "navigation_efficiency": {
+      "title": "Navigation efficiency",
+      "kind": "subjective",
+      "rules": [
+        "overlap.controls",
+        "overlap.display_order_tie",
+        "layout.missing_empty_state"
+      ],
+      "question": "How many taps to the most common actions? Is Close always in the same place, can every screen be left, and does gamepad focus land somewhere sensible?",
+      "audits": []
+    },
+    "screen_space_efficiency": {
+      "title": "Screen-space efficiency",
+      "kind": "objective",
+      "rules": [
+        "composition.hud_coverage",
+        "composition.corner_crowding",
+        "composition.panel_for_one_stat",
+        "composition.nested_containers"
+      ],
+      "audits": [
+        "composition"
+      ]
+    },
+    "monetization_clarity": {
+      "title": "Monetization clarity",
+      "kind": "subjective",
+      "rules": [
+        "shop."
+      ],
+      "question": "For every purchase surface: are contents, price, permanent-vs-consumable, ownership, limits and random-item odds stated before purchase, with no fake urgency or disguised buttons?",
+      "optional": true,
+      "audits": []
+    },
+    "runtime_performance": {
+      "title": "Runtime performance",
+      "kind": "objective",
+      "rules": [
+        "perf."
+      ],
+      "requires": "sample",
+      "audits": [
+        "performance",
+        "source"
+      ]
+    }
+  },
+  "weights": {
+    "default": {
+      "visual_hierarchy": 10,
+      "readability": 10,
+      "mobile_responsiveness": 10,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 10,
+      "visual_consistency": 8,
+      "genre_appropriateness": 8,
+      "interaction_feedback": 8,
+      "navigation_efficiency": 8,
+      "screen_space_efficiency": 6,
+      "monetization_clarity": 6,
+      "runtime_performance": 6
+    },
+    "simulator": {
+      "visual_hierarchy": 10,
+      "readability": 9,
+      "mobile_responsiveness": 11,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 6,
+      "visual_consistency": 8,
+      "genre_appropriateness": 10,
+      "interaction_feedback": 11,
+      "navigation_efficiency": 8,
+      "screen_space_efficiency": 5,
+      "monetization_clarity": 8,
+      "runtime_performance": 4
+    },
+    "collection": {
+      "visual_hierarchy": 10,
+      "readability": 9,
+      "mobile_responsiveness": 11,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 6,
+      "visual_consistency": 9,
+      "genre_appropriateness": 10,
+      "interaction_feedback": 10,
+      "navigation_efficiency": 9,
+      "screen_space_efficiency": 4,
+      "monetization_clarity": 8,
+      "runtime_performance": 4
+    },
+    "tycoon": {
+      "visual_hierarchy": 10,
+      "readability": 10,
+      "mobile_responsiveness": 11,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 8,
+      "visual_consistency": 8,
+      "genre_appropriateness": 8,
+      "interaction_feedback": 9,
+      "navigation_efficiency": 8,
+      "screen_space_efficiency": 6,
+      "monetization_clarity": 8,
+      "runtime_performance": 4
+    },
+    "competitive": {
+      "visual_hierarchy": 10,
+      "readability": 12,
+      "mobile_responsiveness": 9,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 16,
+      "visual_consistency": 6,
+      "genre_appropriateness": 6,
+      "interaction_feedback": 8,
+      "navigation_efficiency": 5,
+      "screen_space_efficiency": 8,
+      "monetization_clarity": 2,
+      "runtime_performance": 8
+    },
+    "battlegrounds": {
+      "visual_hierarchy": 10,
+      "readability": 11,
+      "mobile_responsiveness": 10,
+      "touch_accessibility": 12,
+      "gameplay_clarity": 14,
+      "visual_consistency": 6,
+      "genre_appropriateness": 7,
+      "interaction_feedback": 10,
+      "navigation_efficiency": 5,
+      "screen_space_efficiency": 7,
+      "monetization_clarity": 2,
+      "runtime_performance": 6
+    },
+    "racing": {
+      "visual_hierarchy": 10,
+      "readability": 13,
+      "mobile_responsiveness": 10,
+      "touch_accessibility": 11,
+      "gameplay_clarity": 15,
+      "visual_consistency": 6,
+      "genre_appropriateness": 6,
+      "interaction_feedback": 7,
+      "navigation_efficiency": 5,
+      "screen_space_efficiency": 8,
+      "monetization_clarity": 2,
+      "runtime_performance": 7
+    },
+    "rpg": {
+      "visual_hierarchy": 10,
+      "readability": 10,
+      "mobile_responsiveness": 9,
+      "touch_accessibility": 9,
+      "gameplay_clarity": 10,
+      "visual_consistency": 9,
+      "genre_appropriateness": 9,
+      "interaction_feedback": 8,
+      "navigation_efficiency": 10,
+      "screen_space_efficiency": 6,
+      "monetization_clarity": 5,
+      "runtime_performance": 5
+    },
+    "social": {
+      "visual_hierarchy": 10,
+      "readability": 10,
+      "mobile_responsiveness": 11,
+      "touch_accessibility": 10,
+      "gameplay_clarity": 6,
+      "visual_consistency": 10,
+      "genre_appropriateness": 10,
+      "interaction_feedback": 8,
+      "navigation_efficiency": 11,
+      "screen_space_efficiency": 5,
+      "monetization_clarity": 6,
+      "runtime_performance": 3
+    }
+  },
+  "grades": [
+    {
+      "min": 90,
+      "label": "Ship-ready by these checks"
+    },
+    {
+      "min": 75,
+      "label": "Solid; fix the listed issues"
+    },
+    {
+      "min": 60,
+      "label": "Usable with clear problems"
+    },
+    {
+      "min": 40,
+      "label": "Significant rework needed"
+    },
+    {
+      "min": 0,
+      "label": "Not ready"
+    }
+  ]
+}

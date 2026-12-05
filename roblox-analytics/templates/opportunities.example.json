@@ -1,0 +1,77 @@
+{
+  "_note": "EXAMPLE with invented placeholder evidence. Replace every statistic with one you looked up, with its source and date.",
+  "synthetic": true,
+  "as_of": "2026-11-28",
+  "weights": {
+    "market_demand": 0.25, "monetization_potential": 0.20, "development_time": 0.15, "retention_potential": 0.15,
+    "competitive_opportunity": 0.10, "maintenance_cost": 0.10, "advertising_potential": 0.05
+  },
+  "opportunities": [
+    {
+      "name": "Example: drift racing with car collection", "track": 1,
+      "summary": "Short-session racing with a collection meta. Placeholder example.",
+      "scores": {
+        "market_demand": { "score": 4, "rationale": "several comparables hold steady CCU", "evidence": [
+          { "stat": "combined CCU of 6 tracked comparables", "value": "placeholder", "source": "own snapshots via competitor_snapshot.py", "date": "2026-11-28", "reliability": "official" } ] },
+        "monetization_potential": { "score": 3, "rationale": "passes and consumables visible in comparables", "evidence": [
+          { "stat": "pass price ladder of comparables", "value": "placeholder", "source": "public game-pass listings", "date": "2026-11-28", "reliability": "official" } ] },
+        "development_time": { "score": 4, "rationale": "standard vehicle mechanics are available", "evidence": [
+          { "stat": "hypothetical estimate 8 weeks", "value": "8", "source": "fictional example", "date": "2026-11-20", "reliability": "anecdotal" } ] },
+        "retention_potential": { "score": 3, "rationale": "collection goals give return reasons", "evidence": [
+          { "stat": "D1 of studio's previous racing prototype", "value": "placeholder", "source": "Creator Dashboard", "date": "2026-11-15", "reliability": "official" } ] },
+        "competitive_opportunity": { "score": 3, "rationale": "crowded but few with collection meta", "evidence": [
+          { "stat": "12 comparables reviewed", "value": "12", "source": "manual review of Charts", "date": "2026-11-27", "reliability": "third_party_sampled" } ] },
+        "maintenance_cost": { "score": 3, "rationale": "needs new cars monthly", "evidence": [
+          { "stat": "update cadence of comparables", "value": "placeholder", "source": "own snapshots (updated field)", "date": "2026-11-28", "reliability": "official" } ] },
+        "advertising_potential": { "score": 3, "rationale": "gameplay reads well in one thumbnail", "evidence": [
+          { "stat": "studio's past sponsored CTR", "value": "placeholder", "source": "Ads Manager", "date": "2026-11-10", "reliability": "official" } ] }
+      },
+      "comparables": [
+        { "name": "placeholder leader", "status": "stable", "source": "own snapshots", "date": "2026-11-28" },
+        { "name": "placeholder riser", "status": "growing", "source": "own snapshots", "date": "2026-11-28" },
+        { "name": "placeholder faded launch", "status": "declining", "source": "own snapshots", "date": "2026-11-28" },
+        { "name": "placeholder abandoned", "status": "failed", "source": "own snapshots", "date": "2026-11-28" }
+      ]
+    },
+    {
+      "name": "Example: trend-chasing meme simulator", "track": 1,
+      "summary": "A quick simulator concept. Placeholder example with deliberately weak evidence.",
+      "scores": {
+        "market_demand": { "score": 5, "rationale": "a viral hit exists right now" },
+        "monetization_potential": { "score": 4, "rationale": "a tracker site shows a large revenue estimate", "evidence": [
+          { "stat": "estimated monthly revenue of the leader", "value": "placeholder", "source": "third-party tracker estimate", "date": "2026-11-26", "reliability": "modelled_estimate" } ] },
+        "development_time": { "score": 5, "rationale": "two weeks", "evidence": [
+          { "stat": "hypothetical estimate 2 weeks", "value": "2", "source": "fictional example", "date": "2026-11-20", "reliability": "anecdotal" } ] },
+        "retention_potential": { "score": 2, "rationale": "novelty formula" },
+        "competitive_opportunity": { "score": 2, "rationale": "many clones already" },
+        "maintenance_cost": { "score": 4, "rationale": "little content needed" },
+        "advertising_potential": { "score": 4, "rationale": "recognisable hook" }
+      },
+      "comparables": [ { "name": "placeholder viral leader", "status": "growing", "source": "Charts", "date": "2026-11-26" } ]
+    },
+    {
+      "name": "Example: story-driven co-op adventure", "track": 2,
+      "summary": "Example of a longer-term project that could be reviewed against funding criteria.",
+      "scores": {
+        "market_demand": { "score": 3, "rationale": "few direct comparables", "evidence": [
+          { "stat": "CCU of 3 comparables", "value": "placeholder", "source": "own snapshots", "date": "2026-11-28", "reliability": "official" } ] },
+        "monetization_potential": { "score": 3, "rationale": "chapter passes", "evidence": [
+          { "stat": "pass prices of comparables", "value": "placeholder", "source": "public game-pass listings", "date": "2026-11-28", "reliability": "official" } ] },
+        "development_time": { "score": 1, "rationale": "9+ months", "evidence": [
+          { "stat": "hypothetical estimate 40 weeks", "value": "40", "source": "fictional example", "date": "2026-11-20", "reliability": "anecdotal" } ] },
+        "retention_potential": { "score": 4, "rationale": "social co-op", "evidence": [
+          { "stat": "genre benchmark from dashboard", "value": "placeholder", "source": "Creator Dashboard benchmarks", "date": "2026-11-15", "reliability": "official" } ] },
+        "competitive_opportunity": { "score": 4, "rationale": "under-served", "evidence": [
+          { "stat": "9 comparables reviewed", "value": "9", "source": "manual review", "date": "2026-11-27", "reliability": "third_party_sampled" } ] },
+        "maintenance_cost": { "score": 2, "rationale": "content-heavy", "evidence": [
+          { "stat": "chapter cadence of comparables", "value": "placeholder", "source": "own snapshots", "date": "2026-11-28", "reliability": "official" } ] },
+        "advertising_potential": { "score": 2, "rationale": "hard to show in a thumbnail", "evidence": [
+          { "stat": "no data", "value": "none", "source": "judgement", "date": "2026-11-28", "reliability": "anecdotal" } ] }
+      },
+      "comparables": [
+        { "name": "placeholder hit", "status": "stable", "source": "own snapshots", "date": "2026-11-28" },
+        { "name": "placeholder stalled", "status": "declining", "source": "own snapshots", "date": "2026-11-28" }
+      ]
+    }
+  ]
+}

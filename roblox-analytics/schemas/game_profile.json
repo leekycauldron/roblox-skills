@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Game profile",
+  "description": "Context for one Roblox experience. Establish this before analysing: benchmarks, costs and assumptions here are what every script compares against. Nothing in the skill supplies universal defaults for them.",
+  "type": "object",
+  "required": ["name", "genre"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "universe_id": { "type": ["integer", "string", "null"] },
+    "synthetic": { "type": "boolean", "description": "true marks generated demonstration data; reports are labelled accordingly" },
+    "genre": { "type": "string", "description": "e.g. racing, incremental simulator, hero shooter, social hangout, tycoon, obby, RPG" },
+    "release_date": { "type": ["string", "null"], "format": "date" },
+    "development_stage": { "type": "string", "enum": ["prototype", "soft_launch", "launched", "live_ops", "sunset"] },
+    "track": { "type": "integer", "enum": [1, 2], "description": "Optional portfolio group: 1 = established experiences, 2 = longer-term projects" },
+    "development_budget_usd": { "type": ["number", "null"], "minimum": 0 },
+    "server_capacity": { "type": ["integer", "null"], "minimum": 1 },
+    "target_audience": { "type": "string", "description": "audience description at aggregate level only (age band, interests); never individual data" },
+    "supported_devices": { "type": "array", "items": { "type": "string", "enum": ["phone", "tablet", "desktop", "console", "vr"] } },
+    "core_loop": { "type": "string" },
+    "expected_session_minutes": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "progression_mechanics": { "type": "array", "items": { "type": "string" } },
+    "monetization_mechanics": { "type": "array", "items": { "type": "string" } },
+    "gamepasses": { "type": "array", "items": { "$comment": "product", "type": "object", "required": ["id", "name"],
+      "properties": { "id": { "type": ["string", "integer"] }, "name": { "type": "string" }, "price_robux": { "type": ["number", "null"], "minimum": 0 }, "type": { "type": "string" }, "launched": { "type": "string", "format": "date" } } } },
+    "developer_products": { "type": "array", "items": { "type": "object", "required": ["id", "name"],
+      "properties": { "id": { "type": ["string", "integer"] }, "name": { "type": "string" }, "price_robux": { "type": ["number", "null"], "minimum": 0 }, "type": { "type": "string" }, "launched": { "type": "string", "format": "date" } } } },
+    "advertising_budget_usd_monthly": { "type": ["number", "null"], "minimum": 0 },
+    "costs_usd_monthly": { "type": "object", "description": "fixed monthly operating costs by label, e.g. development, maintenance, infrastructure, contractors, other" },
+    "revenue_objectives": { "type": "object", "description": "e.g. { \"monthly_net_profit_usd\": 1500, \"by\": \"2027-03\" }" },
+    "revenue_basis": { "type": "string", "enum": ["gross", "earned"], "description": "what Robux amounts in the data mean: 'gross' = price paid by players; 'earned' = after the platform fee (Creator Dashboard revenue, sales CSV)" },
+    "existing_events": { "type": "array", "items": { "type": "string" } },
+    "historical_data": { "type": "object", "description": "what data exists and from when, e.g. { \"dashboard_since\": \"2026-06-01\", \"event_log_since\": null }" },
+    "last_complete_date": { "type": ["string", "null"], "format": "date", "description": "override for the last fully observed UTC date" },
+    "update_history": { "type": "array", "items": { "type": "object", "required": ["date"], "properties": { "date": { "type": "string", "format": "date" }, "version": { "type": "string" }, "label": { "type": "string" } } } },
+    "ad_changes": { "type": "array", "items": { "type": "object", "required": ["date"], "properties": { "date": { "type": "string", "format": "date" }, "label": { "type": "string" } } } },
+    "known_incidents": { "type": "array", "items": { "type": "object", "required": ["date"], "properties": { "date": { "type": "string", "format": "date" }, "label": { "type": "string" } } } },
+    "benchmarks": {
+      "type": "object",
+      "description": "Per metric: { weak, strong, source }. A value below `weak` is 'low', at or above `strong` is 'high'. Use your own targets, the Creator Dashboard's similar-experience percentiles, or this game's history; always record the source. Keys: d1_retention, d7_retention, d30_retention, qptr, impressions_per_day, median_session_seconds, median_first_session_seconds, payer_conversion_daily, onboarding_step_conversion."
+    },
+    "thresholds": { "type": "object", "description": "Decision thresholds overriding script defaults: ads{}, anomalies{}, max_payback_days, top_product_share_risk, inflation_source_sink_ratio, ..." },
+    "funnels": {
+      "type": "array",
+      "items": { "type": "object", "required": ["name", "steps"], "properties": {
+        "name": { "type": "string" },
+        "window_hours": { "type": "number", "exclusiveMinimum": 0 },
+        "steps": { "type": "array", "minItems": 2, "items": { "type": "object", "required": ["name"], "properties": {
+          "name": { "type": "string" },
+          "where": { "type": "object", "description": "column = value conditions on the events table, e.g. { \"event\": \"funnel_step\", \"funnel\": \"onboarding\", \"step\": 2 }" },
+          "special": { "type": "string", "enum": ["returned_another_day"] },
+          "within_days": { "type": "integer", "minimum": 1 },
+          "expected_low": { "type": "boolean", "description": "true for steps where low conversion is normal (first purchase, returning another day); they are excluded from bottleneck ranking" } } } } } }
+    },
+    "assumptions": {
+      "type": "object",
+      "description": "Platform economics. Look these up in official Roblox documentation on the as_of date; never reuse stale values. Each may be a number or { value, source }.",
+      "properties": {
+        "as_of": { "type": ["string", "null"], "format": "date" },
+        "sources": { "type": "object" },
+        "creator_share": { "description": "share of the price the creator earns (after the platform fee)" },
+        "devex_usd_per_robux": { "description": "DevEx rate applying to this studio's earned Robux" },
+        "devex_min_robux": {}, "devex_eligible": {}, "sales_hold_days": {}, "devex_processing_days": {},
+        "ad_credit_usd_value": { "description": "USD value of one ad credit, if ad spend is reported in credits" },
+        "ltv_horizon_days": {}, "paid_arpdau_usd": {}
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "description": "Inputs for forecast_revenue.py",
+      "properties": {
+        "months": { "type": "integer", "minimum": 1, "maximum": 60 },
+        "start_month": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "inputs_observation_days": { "type": ["integer", "null"], "minimum": 1, "description": "how many days of real data the base inputs are averaged over" },
+        "base": { "type": "object", "required": ["dau", "payer_conversion_daily", "avg_transaction_robux"], "properties": {
+          "dau": { "type": ["number", "null"], "minimum": 0 }, "monthly_dau_growth": { "type": "number" },
+          "payer_conversion_daily": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }, "avg_transaction_robux": { "type": ["number", "null"], "minimum": 0 },
+          "purchases_per_payer_day": { "type": "number", "minimum": 0 }, "creator_rewards_robux_per_dau_day": { "type": "number", "minimum": 0 },
+          "ad_spend_usd_monthly": { "type": "number", "minimum": 0 }, "cpa_usd": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+          "paid_user_value_multiplier": { "type": "number", "minimum": 0 },
+          "retention": { "type": "object", "description": "{ \"1\": 0.25, \"7\": 0.08, \"30\": 0.03 }" } } },
+        "scenarios": { "type": "object" }, "costs_usd_monthly": { "type": "object" },
+        "one_off_costs": { "type": "array", "items": { "type": "object", "required": ["month_index", "amount_usd"] } },
+        "cash": { "type": "object", "properties": { "starting_cash_usd": { "type": "number" }, "starting_earned_robux": { "type": "number", "minimum": 0 } } },
+        "sensitivity_swing": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.9 }
+      }
+    },
+    "data_retention": { "type": "object", "description": "your policy for the raw event log: { \"raw_event_days\": 180, \"aggregate_days\": 730, \"deletion_process\": \"...\" }" }
+  }
+}

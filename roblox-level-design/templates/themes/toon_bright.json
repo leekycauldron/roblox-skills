@@ -1,0 +1,224 @@
+{
+ "name": "toon_bright",
+ "description": "Saturated midday playground: smooth plastic, bold colour blocking, high readability on small screens.",
+ "surfaces": {
+  "floor": {
+   "material": "SmoothPlastic",
+   "color": [
+    120,
+    205,
+    120
+   ],
+   "variation": 0.04
+  },
+  "road": {
+   "material": "Asphalt",
+   "color": [
+    52,
+    54,
+    58
+   ],
+   "variation": 0.03
+  },
+  "platform": {
+   "material": "SmoothPlastic",
+   "color": [
+    138,
+    223,
+    138
+   ],
+   "variation": 0.04
+  },
+  "wall": {
+   "material": "SmoothPlastic",
+   "color": [
+    92,
+    160,
+    235
+   ],
+   "variation": 0.06,
+   "trim": [
+    {
+     "at": "base",
+     "height": 0.8,
+     "overhang": 0.5,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.5,
+     "overhang": 0.6,
+     "color": [
+      255,
+      235,
+      90
+     ],
+     "emissive": false
+    }
+   ]
+  },
+  "boundary_wall": {
+   "material": "SmoothPlastic",
+   "color": [
+    64,
+    112,
+    164
+   ],
+   "variation": 0.03,
+   "trim": [
+    {
+     "at": "top",
+     "height": 0.6,
+     "overhang": 0.6,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "material": "Metal"
+    }
+   ]
+  },
+  "building": {
+   "material": "SmoothPlastic",
+   "color": [
+    103,
+    179,
+    255
+   ],
+   "variation": 0.08,
+   "trim": [
+    {
+     "at": "base",
+     "height": 1.0,
+     "overhang": 0.6,
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.8,
+     "overhang": 0.8,
+     "color": [
+      255,
+      235,
+      90
+     ]
+    }
+   ]
+  },
+  "cover": {
+   "material": "SmoothPlastic",
+   "color": [
+    255,
+    170,
+    60
+   ],
+   "variation": 0.08
+  },
+  "ramp": {
+   "material": "Metal",
+   "color": [
+    130,
+    215,
+    130
+   ],
+   "variation": 0.03
+  },
+  "stairs": {
+   "material": "Metal",
+   "color": [
+    130,
+    215,
+    130
+   ],
+   "variation": 0.03
+  },
+  "prop": {
+   "material": "SmoothPlastic",
+   "color": [
+    229,
+    153,
+    54
+   ],
+   "variation": 0.1
+  }
+ },
+ "team_tints": {
+  "A": [
+   40,
+   120,
+   255
+  ],
+  "B": [
+   255,
+   70,
+   70
+  ]
+ },
+ "landmark_light": {
+  "color": [
+   255,
+   235,
+   90
+  ],
+  "range": 60,
+  "brightness": 1.8
+ },
+ "lighting": {
+  "properties": {
+   "ClockTime": 12.5,
+   "Brightness": 3.0,
+   "Ambient": [
+    150,
+    150,
+    160
+   ],
+   "OutdoorAmbient": [
+    180,
+    180,
+    190
+   ],
+   "ExposureCompensation": 0.0,
+   "EnvironmentDiffuseScale": 0.4,
+   "EnvironmentSpecularScale": 0.1
+  },
+  "effects": {
+   "Atmosphere": {
+    "Density": 0.2,
+    "Offset": 0.3,
+    "Color": [
+     200,
+     225,
+     255
+    ],
+    "Decay": [
+     160,
+     200,
+     255
+    ],
+    "Glare": 0.0,
+    "Haze": 0.6
+   },
+   "ColorCorrectionEffect": {
+    "Contrast": 0.04,
+    "Saturation": 0.15,
+    "TintColor": [
+     255,
+     255,
+     255
+    ]
+   }
+  }
+ },
+ "notes": "Gameplay collision is never changed. Accent colour is reserved for trims and landmarks; keep interactable signifiers a different hue."
+}

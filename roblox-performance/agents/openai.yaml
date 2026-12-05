@@ -1,0 +1,12 @@
+interface:
+  display_name: "Roblox Performance"
+  short_description: "Profile, audit, benchmark and optimize Roblox games with real measurements"
+  default_prompt: "Audit the current Roblox game for performance problems without modifying anything, and report the highest-impact bottlenecks with evidence."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "Roblox_Studio"
+      description: "Roblox Studio built-in MCP server (needed for measurements; static analysis works without it)"
+      transport: "stdio"

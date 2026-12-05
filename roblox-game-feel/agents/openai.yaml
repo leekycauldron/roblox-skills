@@ -1,0 +1,10 @@
+interface:
+  display_name: "Roblox Game Feel"
+  short_description: "Audit, measure and tune the feel of Roblox games: movement, combat, camera, feedback, mobile controls."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "Roblox_Studio"
+      description: "Roblox Studio built-in MCP server. Needed for runtime measurement; offline source analysis works without it."

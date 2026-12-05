@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox.game_ui_profile/1",
+  "title": "Game UI profile",
+  "description": "What the agent established about one game before designing or auditing its UI. Written during Research, read by every later mode. Keep it in the game's repo (e.g. design/ui_profile.json).",
+  "type": "object",
+  "required": ["game", "genre", "platforms", "hud"],
+  "properties": {
+    "game": { "type": "string" },
+    "genre": {
+      "type": "string",
+      "enum": ["simulator", "collection", "tycoon", "competitive", "battlegrounds", "racing", "rpg", "social", "other"]
+    },
+    "audience": { "type": "string", "description": "Who plays: age band, session length, where they play." },
+    "coreLoop": { "type": "string", "description": "One sentence: what the player does every 30 seconds." },
+    "platforms": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": { "type": "string", "enum": ["phone", "tablet", "desktop", "console"] },
+        "supported": { "type": "array", "items": { "type": "string", "enum": ["phone", "tablet", "desktop", "console", "vr"] } },
+        "orientation": { "type": "string", "enum": ["landscape", "portrait", "both"] },
+        "customTouchControls": { "type": "boolean", "description": "true when the game replaces Roblox's thumbstick / jump button." }
+      }
+    },
+    "visualDirection": {
+      "type": "object",
+      "description": "The agreed look, derived from references. Becomes the design system.",
+      "properties": {
+        "summary": { "type": "string" },
+        "designSystem": { "type": "string", "description": "Path to the game's design_system.json." },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "observed", "principle"],
+            "properties": {
+              "source": { "type": "string", "description": "Corpus note path, screenshot path or URL that was actually opened." },
+              "observed": { "type": "string", "description": "What is there (layout, weight, colour, motion)." },
+              "principle": { "type": "string", "description": "Why it works and what this game takes from it." },
+              "notCopied": { "type": "string", "description": "What is deliberately not reused (art, names, branding)." }
+            }
+          }
+        },
+        "existingArt": { "type": "string", "description": "What the game's current art and UI look like." }
+      }
+    },
+    "hud": {
+      "type": "object",
+      "description": "Every piece of information the game could show, sorted into the five tiers.",
+      "required": ["critical", "frequent"],
+      "properties": {
+        "critical": { "type": "array", "items": { "type": "string" }, "description": "Real-time, always visible, readable in a glance." },
+        "frequent": { "type": "array", "items": { "type": "string" }, "description": "Checked often; visible but quiet." },
+        "secondary": { "type": "array", "items": { "type": "string" }, "description": "Progression; small or one tap away." },
+        "contextual": {
+          "type": "array",
+          "description": "Shown only while relevant.",
+          "items": {
+            "type": "object",
+            "required": ["item", "showWhen"],
+            "properties": { "item": { "type": "string" }, "showWhen": { "type": "string" } }
+          }
+        },
+        "menuOnly": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "description": "Every screen and how to reach it, for audits and state validation.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string", "description": "Instance path, e.g. PlayerGui.Shop." },
+          "open": { "type": "string", "description": "How to open it (button path, remote, key)." },
+          "createdAtRuntime": { "type": "boolean" }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "description": "Which validation states apply and how to reach each one.",
+      "items": {
+        "type": "object",
+        "required": ["state"],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "first-join", "returning-player", "loading", "empty-inventory", "full-inventory", "insufficient-currency",
+              "purchase-success", "purchase-failed", "owned-product", "locked-content", "max-progression", "death-respawn",
+              "spectating", "round-transition", "reconnect", "rapid-input", "multiple-notifications", "menu-transition",
+              "orientation-change"
+            ]
+          },
+          "applicable": { "type": "boolean" },
+          "howToReach": { "type": "string" }
+        }
+      }
+    },
+    "monetization": {
+      "type": "object",
+      "properties": {
+        "surfaces": { "type": "array", "items": { "type": "string" }, "description": "gamepass shop, developer products, starter pack, …" },
+        "paidRandomItems": { "type": "boolean" },
+        "softCurrencies": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "workflow": { "type": "string", "enum": ["rojo", "studio-only", "mixed"] },
+        "uiFramework": { "type": "string", "description": "none | Fusion | React | Vide | Roact | custom, as found in the project." },
+        "uiSourcePaths": { "type": "array", "items": { "type": "string" } },
+        "tokensModule": { "type": "string", "description": "Existing theme/token module, if any, to extend rather than replace." }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "description": "What the user has allowed. Default is read-only.",
+      "properties": {
+        "edit": { "type": "boolean" },
+        "scope": { "type": "string" },
+        "publish": { "type": "boolean", "description": "Never true unless the user said so explicitly for this change." }
+      }
+    }
+  }
+}

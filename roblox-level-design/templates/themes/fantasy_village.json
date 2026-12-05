@@ -1,0 +1,228 @@
+{
+ "name": "fantasy_village",
+ "description": "Warm late-afternoon village: plaster and timber, slate floors, banner-red accents.",
+ "surfaces": {
+  "floor": {
+   "material": "Slate",
+   "color": [
+    120,
+    118,
+    112
+   ],
+   "variation": 0.04
+  },
+  "road": {
+   "material": "Asphalt",
+   "color": [
+    52,
+    54,
+    58
+   ],
+   "variation": 0.03
+  },
+  "platform": {
+   "material": "Slate",
+   "color": [
+    138,
+    136,
+    130
+   ],
+   "variation": 0.04
+  },
+  "wall": {
+   "material": "Plaster",
+   "color": [
+    214,
+    196,
+    160
+   ],
+   "variation": 0.06,
+   "trim": [
+    {
+     "at": "base",
+     "height": 0.8,
+     "overhang": 0.5,
+     "color": [
+      96,
+      66,
+      44
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.5,
+     "overhang": 0.6,
+     "color": [
+      190,
+      50,
+      44
+     ],
+     "emissive": false
+    }
+   ]
+  },
+  "boundary_wall": {
+   "material": "Plaster",
+   "color": [
+    149,
+    137,
+    112
+   ],
+   "variation": 0.03,
+   "trim": [
+    {
+     "at": "top",
+     "height": 0.6,
+     "overhang": 0.6,
+     "color": [
+      96,
+      66,
+      44
+     ],
+     "material": "Metal"
+    }
+   ]
+  },
+  "building": {
+   "material": "Plaster",
+   "color": [
+    239,
+    219,
+    179
+   ],
+   "variation": 0.08,
+   "trim": [
+    {
+     "at": "base",
+     "height": 1.0,
+     "overhang": 0.6,
+     "color": [
+      96,
+      66,
+      44
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.8,
+     "overhang": 0.8,
+     "color": [
+      190,
+      50,
+      44
+     ]
+    }
+   ]
+  },
+  "cover": {
+   "material": "WoodPlanks",
+   "color": [
+    150,
+    104,
+    66
+   ],
+   "variation": 0.08
+  },
+  "ramp": {
+   "material": "Metal",
+   "color": [
+    130,
+    128,
+    122
+   ],
+   "variation": 0.03
+  },
+  "stairs": {
+   "material": "Metal",
+   "color": [
+    130,
+    128,
+    122
+   ],
+   "variation": 0.03
+  },
+  "prop": {
+   "material": "WoodPlanks",
+   "color": [
+    135,
+    93,
+    59
+   ],
+   "variation": 0.1
+  }
+ },
+ "team_tints": {
+  "A": [
+   60,
+   110,
+   200
+  ],
+  "B": [
+   200,
+   60,
+   50
+  ]
+ },
+ "landmark_light": {
+  "color": [
+   255,
+   190,
+   110
+  ],
+  "range": 60,
+  "brightness": 2.2
+ },
+ "lighting": {
+  "properties": {
+   "ClockTime": 16.4,
+   "Brightness": 3.0,
+   "Ambient": [
+    110,
+    100,
+    90
+   ],
+   "OutdoorAmbient": [
+    150,
+    140,
+    124
+   ],
+   "ExposureCompensation": 0.05,
+   "EnvironmentDiffuseScale": 0.7,
+   "EnvironmentSpecularScale": 0.2
+  },
+  "effects": {
+   "Atmosphere": {
+    "Density": 0.26,
+    "Offset": 0.25,
+    "Color": [
+     230,
+     205,
+     170
+    ],
+    "Decay": [
+     150,
+     110,
+     80
+    ],
+    "Glare": 0.2,
+    "Haze": 1.0
+   },
+   "SunRaysEffect": {
+    "Intensity": 0.08,
+    "Spread": 0.6
+   },
+   "ColorCorrectionEffect": {
+    "Contrast": 0.05,
+    "Saturation": 0.12,
+    "TintColor": [
+     255,
+     246,
+     232
+    ]
+   }
+  }
+ },
+ "notes": "Gameplay collision is never changed. Accent colour is reserved for trims and landmarks; keep interactable signifiers a different hue."
+}

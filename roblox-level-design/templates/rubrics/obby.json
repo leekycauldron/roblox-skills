@@ -1,0 +1,164 @@
+{
+ "genre": "obby",
+ "version": 1,
+ "min_coverage": 0.7,
+ "notes": "Weights and thresholds are starting points. Edit a copy and pass it with --rubric path.json. Human categories take 0-4 reviewer scores via --human.",
+ "categories": [
+  {
+   "id": "difficulty_curve",
+   "label": "Difficulty progression",
+   "weight": 24,
+   "metrics": [
+    {
+     "key": "obby.dead_zone",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "obby.impossible",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "obby.spikes",
+     "good": 0,
+     "bad": 3
+    },
+    {
+     "key": "obby.ramp_points",
+     "good": 20,
+     "bad": 0
+    }
+   ],
+   "critical_caps": [
+    "obby_impossible_jump",
+    "obby_dead_zone_jump"
+   ]
+  },
+  {
+   "id": "recovery_friction",
+   "label": "Checkpoints and recovery",
+   "weight": 16,
+   "metrics": [
+    {
+     "key": "obby.checkpoint_gap_max_seconds",
+     "good": 20,
+     "bad": 60
+    }
+   ]
+  },
+  {
+   "id": "accessibility",
+   "label": "Accessibility and traps",
+   "weight": 14,
+   "metrics": [
+    {
+     "key": "access.reachable_share",
+     "good": 0.98,
+     "bad": 0.85
+    },
+    {
+     "key": "access.unreachable_markers",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "access.traps",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "collision.issues",
+     "good": 0,
+     "bad": 2
+    }
+   ],
+   "critical_caps": [
+    "unreachable_marker",
+    "player_trap"
+   ]
+  },
+  {
+   "id": "obstacle_readability",
+   "label": "Obstacle readability",
+   "weight": 14,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.obstacle_readability",
+     "good": 4,
+     "bad": 0
+    },
+    {
+     "key": "visual.character_contrast_min",
+     "good": 4.5,
+     "bad": 2.0
+    },
+    {
+     "key": "visual.edge_density",
+     "target": [
+      0.04,
+      0.16
+     ],
+     "tolerance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "navigation_clarity",
+   "label": "Navigation clarity",
+   "weight": 8,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.navigation_clarity",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "environmental_identity",
+   "label": "Stage identity",
+   "weight": 8,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.environmental_identity",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "mobile_accessibility",
+   "label": "Mobile accessibility",
+   "weight": 10,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.mobile_accessibility",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "label": "Performance (static)",
+   "weight": 6,
+   "metrics": [
+    {
+     "key": "perf.over_budget",
+     "good": 0,
+     "bad": 3
+    },
+    {
+     "key": "perf.clutter_windows",
+     "good": 0,
+     "bad": 3
+    }
+   ]
+  }
+ ]
+}

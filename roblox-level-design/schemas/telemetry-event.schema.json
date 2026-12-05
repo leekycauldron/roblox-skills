@@ -1,0 +1,65 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rld.telemetry/1",
+ "title": "Telemetry event (one JSON object per line, or {meta, events:[...]})",
+ "type": "object",
+ "required": [
+  "t",
+  "type"
+ ],
+ "properties": {
+  "t": {
+   "type": "number",
+   "description": "Seconds since recording started"
+  },
+  "type": {
+   "enum": [
+    "pos",
+    "spawn",
+    "death",
+    "kill",
+    "damage",
+    "objective",
+    "ability",
+    "checkpoint",
+    "fall",
+    "lap",
+    "collision"
+   ]
+  },
+  "p": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3,
+   "description": "World position"
+  },
+  "id": {
+   "type": "string",
+   "description": "Random per-session id. Never a UserId or name."
+  },
+  "team": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "arch": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Character or class name"
+  },
+  "data": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "checkpoint: {checkpoint, result: pass|fail}; lap: {seconds}; objective: {objective}; free-form otherwise. No personal data."
+  }
+ },
+ "additionalProperties": false
+}

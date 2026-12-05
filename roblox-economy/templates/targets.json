@@ -1,0 +1,96 @@
+{
+  "_comment": "Design targets used by the detectors. These are starting heuristics, not validated benchmarks: override them per game in profile.targets or with --targets. Times are minutes of active play unless the key says hours/days.",
+  "default": {
+    "first_reward_max_minutes": 0.5,
+    "first_purchase_max_minutes": 2.0,
+    "first_unlock_max_minutes": 15.0,
+    "purchases_first_15_min": 8,
+    "max_wait_base_minutes": 6.0,
+    "max_wait_fraction_of_playtime": 0.2,
+    "cliff_ratio": 5.0,
+    "cliff_min_minutes": 4.0,
+    "endgame_min_hours": 8.0,
+    "endgame_max_hours": 300.0,
+    "unreachable_horizon_multiple": 20.0,
+    "pointless_payback_ratio": 12.0,
+    "dominant_choice_share": 0.8,
+    "dominant_min_decisions": 25,
+    "path_dominance_ratio": 1.5,
+    "runaway_doubling_shrink": 0.35,
+    "stage_min_minutes": 1.0,
+    "offline_to_active_ratio_max": 1.0,
+    "offline_cap_max_hours": 24.0,
+    "idle_balance_saturation_minutes": 120.0,
+    "sink_source_ratio_min": 0.5,
+    "sink_source_ratio_max": 0.995,
+    "dead_currency_spend_ratio": 0.02,
+    "paid_speedup_max": 4.0,
+    "free_unlock_max_hours": 40.0,
+    "pack_min_minutes_of_income": 10.0,
+    "pack_max_hours_of_income": 48.0,
+    "entry_price_max_robux": 99,
+    "premium_price_min_robux": 800,
+    "prompts_per_session_max": 1,
+    "gacha_min_probability_without_pity": 0.001,
+    "collection_completion_max_hours": 200.0,
+    "item_dominance_ratio": 20.0,
+    "ltv_cac_min": 1.0,
+    "ltv_cac_healthy": 1.5,
+    "ad_payback_max_days": 60
+  },
+  "genres": {
+    "incremental": {
+      "first_purchase_max_minutes": 1.0,
+      "purchases_first_15_min": 12,
+      "endgame_min_hours": 15.0
+    },
+    "tycoon": {
+      "first_purchase_max_minutes": 1.5,
+      "purchases_first_15_min": 10,
+      "endgame_min_hours": 4.0,
+      "endgame_max_hours": 80.0
+    },
+    "collection": {
+      "first_purchase_max_minutes": 1.5,
+      "endgame_min_hours": 20.0
+    },
+    "competitive": {
+      "first_purchase_max_minutes": 20.0,
+      "first_unlock_max_minutes": 45.0,
+      "purchases_first_15_min": 0,
+      "max_wait_base_minutes": 45.0,
+      "max_wait_fraction_of_playtime": 0.5,
+      "cliff_min_minutes": 60.0,
+      "paid_speedup_max": 3.0,
+      "free_unlock_max_hours": 25.0,
+      "endgame_min_hours": 30.0
+    },
+    "shooter": {
+      "first_purchase_max_minutes": 20.0,
+      "first_unlock_max_minutes": 45.0,
+      "purchases_first_15_min": 0,
+      "max_wait_base_minutes": 45.0,
+      "max_wait_fraction_of_playtime": 0.5,
+      "cliff_min_minutes": 60.0,
+      "paid_speedup_max": 3.0,
+      "free_unlock_max_hours": 25.0,
+      "endgame_min_hours": 30.0
+    },
+    "survival": {
+      "first_purchase_max_minutes": 5.0,
+      "purchases_first_15_min": 3,
+      "max_wait_base_minutes": 15.0
+    },
+    "roguelike": {
+      "first_purchase_max_minutes": 3.0,
+      "purchases_first_15_min": 4,
+      "max_wait_base_minutes": 12.0
+    },
+    "rpg": {
+      "first_purchase_max_minutes": 5.0,
+      "purchases_first_15_min": 3,
+      "max_wait_base_minutes": 15.0,
+      "endgame_min_hours": 20.0
+    }
+  }
+}

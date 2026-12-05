@@ -1,0 +1,43 @@
+MIT License
+
+Copyright (c) 2026 Nightrock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY NOTICES
+
+No third-party code or prose is included in this skill. The following work
+informed specific ideas, which were re-implemented independently here.
+
+1. LevelDesignSkill by Scouten2 (https://github.com/Scouten2/LevelDesignSkill)
+   MIT License, Copyright (c) 2026 Scouten2.
+   Ideas adapted: expressing jump gaps as a percentage of measured maximum
+   reach with difficulty bands and a "looks possible but is not" dead zone;
+   a buffer around capability thresholds; treating unknown rubric evidence
+   conservatively; tagging claims by confidence. Used in scripts/rldlib/obby.py
+   and the reference files. Its MIT permission notice is reproduced above in
+   substance (same license text); the copyright line for that work is the one
+   given in this notice.
+
+2. Knowledge sources (books, talks, articles, documentation) are listed with
+   their licenses in references/sources.md. They are cited and paraphrased;
+   no text is reproduced. Sources under non-commercial or share-alike terms
+   (for example The Level Design Book, CC BY-NC-SA 4.0) were used for facts
+   and ideas only.

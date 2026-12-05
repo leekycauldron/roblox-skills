@@ -1,0 +1,20 @@
+{
+  "$comment": "Default release gate. Copy to <project>/qa/release_gate.json, edit, and pass with generate_report.py --gate. `required` is true, false, or one of if_multiplayer / if_persistence / if_monetization (decided from the game profile). An area is covered when at least one of its suites executed a test, or its artifact exists.",
+  "areas": {
+    "core_gameplay": { "suites": ["lifecycle", "respawn"], "required": true },
+    "runtime_errors": { "suites": ["lifecycle"], "required": true },
+    "security": { "suites": ["remotes"], "required": true },
+    "multiplayer": { "suites": ["multiplayer"], "required": "if_multiplayer" },
+    "persistence": { "suites": ["datastore"], "required": "if_persistence" },
+    "monetization": { "suites": ["purchases"], "required": "if_monetization" },
+    "economy": { "suites": ["economy"], "required": false },
+    "state_machines": { "suites": ["state"], "required": false },
+    "memory": { "suites": ["memory"], "required": false },
+    "mobile_ui": { "artifact": "ui_audit.json", "required": true },
+    "static_analysis": { "artifact": "static_analysis.json", "required": true },
+    "regression": { "project_suites": true, "required": false }
+  },
+  "block_on": ["P0", "P1"],
+  "conditional_on": ["P2"],
+  "max_unexplained_failures": 0
+}

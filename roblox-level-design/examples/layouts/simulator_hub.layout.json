@@ -1,0 +1,1062 @@
+{
+ "name": "sim_hub_s1",
+ "units": "studs",
+ "meta": {
+  "template": "sim_hub",
+  "seed": 1,
+  "zones": 5,
+  "rationale": "Plaza 72 wide: first interaction within ~2 s of spawn; zones in a fan so each locked zone is visible from the hub."
+ },
+ "elements": [
+  {
+   "id": "plaza",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "size": [
+    72.0,
+    1.0,
+    72.0
+   ]
+  },
+  {
+   "id": "shop_sell",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    -25.2,
+    5.0,
+    30.24
+   ],
+   "size": [
+    10.0,
+    10.0,
+    6.0
+   ],
+   "group": "Shops"
+  },
+  {
+   "id": "shop_upgrades",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    -8.4,
+    5.0,
+    30.24
+   ],
+   "size": [
+    10.0,
+    10.0,
+    6.0
+   ],
+   "group": "Shops"
+  },
+  {
+   "id": "shop_pets",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    8.4,
+    5.0,
+    30.24
+   ],
+   "size": [
+    10.0,
+    10.0,
+    6.0
+   ],
+   "group": "Shops"
+  },
+  {
+   "id": "shop_rebirth",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    25.2,
+    5.0,
+    30.24
+   ],
+   "size": [
+    10.0,
+    10.0,
+    6.0
+   ],
+   "group": "Shops"
+  },
+  {
+   "id": "zone1",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    92.665,
+    -0.5,
+    -47.215
+   ],
+   "size": [
+    80.0,
+    1.0,
+    80.0
+   ],
+   "group": "Zones",
+   "color": [
+    110,
+    200,
+    120
+   ]
+  },
+  {
+   "id": "path1",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    44.55,
+    -0.5,
+    -22.7
+   ],
+   "size": [
+    60.0,
+    1.0,
+    14.0
+   ],
+   "yaw": 26.999999999999993,
+   "group": "Paths"
+  },
+  {
+   "id": "prop_1",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    69.264,
+    1.5,
+    -24.979
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_2",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    109.546,
+    1.5,
+    -62.891
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_3",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    92.373,
+    1.5,
+    -50.448
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_4",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    102.367,
+    1.5,
+    -28.737
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_5",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    66.672,
+    1.5,
+    -77.401
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_6",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    114.154,
+    1.5,
+    -51.518
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "zone2",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    57.475,
+    -0.5,
+    -93.79
+   ],
+   "size": [
+    80.0,
+    1.0,
+    80.0
+   ],
+   "group": "Zones",
+   "color": [
+    135,
+    180,
+    120
+   ]
+  },
+  {
+   "id": "path2",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    27.692,
+    -0.5,
+    -45.19
+   ],
+   "size": [
+    66.0,
+    1.0,
+    14.0
+   ],
+   "yaw": 58.5,
+   "group": "Paths"
+  },
+  {
+   "id": "prop_7",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    74.261,
+    1.5,
+    -125.656
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_8",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    53.98,
+    1.5,
+    -79.612
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_9",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    40.116,
+    1.5,
+    -65.293
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_10",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    83.166,
+    1.5,
+    -123.833
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_11",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    27.103,
+    1.5,
+    -91.14
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_12",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    85.58,
+    1.5,
+    -101.393
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "zone3",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    -116.0
+   ],
+   "size": [
+    80.0,
+    1.0,
+    80.0
+   ],
+   "group": "Zones",
+   "color": [
+    160,
+    160,
+    120
+   ]
+  },
+  {
+   "id": "path3",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    -56.0
+   ],
+   "size": [
+    72.0,
+    1.0,
+    14.0
+   ],
+   "yaw": 90.0,
+   "group": "Paths"
+  },
+  {
+   "id": "prop_13",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -18.138,
+    1.5,
+    -120.985
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_14",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -30.141,
+    1.5,
+    -133.812
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_15",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -3.975,
+    1.5,
+    -116.268
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_16",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -17.083,
+    1.5,
+    -133.225
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_17",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -17.998,
+    1.5,
+    -118.585
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_18",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -13.454,
+    1.5,
+    -146.625
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "zone4",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    -63.745,
+    -0.5,
+    -104.022
+   ],
+   "size": [
+    80.0,
+    1.0,
+    80.0
+   ],
+   "group": "Zones",
+   "color": [
+    185,
+    140,
+    120
+   ]
+  },
+  {
+   "id": "path4",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    -30.827,
+    -0.5,
+    -50.306
+   ],
+   "size": [
+    78.0,
+    1.0,
+    14.0
+   ],
+   "yaw": 121.5,
+   "group": "Paths"
+  },
+  {
+   "id": "prop_19",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -42.14,
+    1.5,
+    -100.409
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_20",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -54.638,
+    1.5,
+    -124.124
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_21",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -32.222,
+    1.5,
+    -80.986
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_22",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -88.008,
+    1.5,
+    -114.73
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_23",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -49.57,
+    1.5,
+    -90.506
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_24",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -35.813,
+    1.5,
+    -109.007
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "zone5",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    -114.049,
+    -0.5,
+    -58.111
+   ],
+   "size": [
+    80.0,
+    1.0,
+    80.0
+   ],
+   "group": "Zones",
+   "color": [
+    210,
+    120,
+    120
+   ]
+  },
+  {
+   "id": "path5",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    -55.242,
+    -0.5,
+    -28.147
+   ],
+   "size": [
+    84.0,
+    1.0,
+    14.0
+   ],
+   "yaw": 153.0,
+   "group": "Paths"
+  },
+  {
+   "id": "prop_25",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -92.927,
+    1.5,
+    -47.211
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_26",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -126.633,
+    1.5,
+    -52.506
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_27",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -89.57,
+    1.5,
+    -35.954
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_28",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -113.711,
+    1.5,
+    -52.415
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_29",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -143.839,
+    1.5,
+    -74.575
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "prop_30",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -95.015,
+    1.5,
+    -63.595
+   ],
+   "size": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "layer": "gameplay",
+   "group": "Resources",
+   "tags": [
+    "Resource"
+   ]
+  },
+  {
+   "id": "ground",
+   "kind": "terrain",
+   "shape": "box",
+   "pos": [
+    -14.843,
+    -0.6,
+    -58.193
+   ],
+   "size": [
+    417.993,
+    1.0,
+    336.865
+   ],
+   "color": [
+    96,
+    140,
+    90
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "id": "spawn_hub",
+   "kind": "spawn",
+   "pos": [
+    0.0,
+    0.5,
+    21.6
+   ],
+   "yaw": 180
+  },
+  {
+   "id": "sell",
+   "kind": "shop",
+   "pos": [
+    -25.2,
+    0.5,
+    23.24
+   ],
+   "note": "loop-return station"
+  },
+  {
+   "id": "upgrades",
+   "kind": "shop",
+   "pos": [
+    -8.4,
+    0.5,
+    23.24
+   ],
+   "note": "loop-return station"
+  },
+  {
+   "id": "pets",
+   "kind": "shop",
+   "pos": [
+    8.4,
+    0.5,
+    23.24
+   ],
+   "note": "loop-return station"
+  },
+  {
+   "id": "rebirth",
+   "kind": "shop",
+   "pos": [
+    25.2,
+    0.5,
+    23.24
+   ],
+   "note": "loop-return station"
+  },
+  {
+   "id": "lm_hub",
+   "kind": "landmark",
+   "pos": [
+    0.0,
+    30.0,
+    0.0
+   ]
+  },
+  {
+   "id": "zone1_field",
+   "kind": "poi",
+   "pos": [
+    92.665,
+    0.5,
+    -47.215
+   ],
+   "unlock_order": 1
+  },
+  {
+   "id": "lm_zone1",
+   "kind": "landmark",
+   "pos": [
+    92.665,
+    20.0,
+    -47.215
+   ],
+   "note": "aspirational silhouette, taller per tier"
+  },
+  {
+   "id": "zone2_field",
+   "kind": "poi",
+   "pos": [
+    57.475,
+    0.5,
+    -93.79
+   ],
+   "unlock_order": 2
+  },
+  {
+   "id": "lm_zone2",
+   "kind": "landmark",
+   "pos": [
+    57.475,
+    26.0,
+    -93.79
+   ],
+   "note": "aspirational silhouette, taller per tier"
+  },
+  {
+   "id": "zone3_field",
+   "kind": "poi",
+   "pos": [
+    0.0,
+    0.5,
+    -116.0
+   ],
+   "unlock_order": 3
+  },
+  {
+   "id": "lm_zone3",
+   "kind": "landmark",
+   "pos": [
+    0.0,
+    32.0,
+    -116.0
+   ],
+   "note": "aspirational silhouette, taller per tier"
+  },
+  {
+   "id": "zone4_field",
+   "kind": "poi",
+   "pos": [
+    -63.745,
+    0.5,
+    -104.022
+   ],
+   "unlock_order": 4
+  },
+  {
+   "id": "lm_zone4",
+   "kind": "landmark",
+   "pos": [
+    -63.745,
+    38.0,
+    -104.022
+   ],
+   "note": "aspirational silhouette, taller per tier"
+  },
+  {
+   "id": "zone5_field",
+   "kind": "poi",
+   "pos": [
+    -114.049,
+    0.5,
+    -58.111
+   ],
+   "unlock_order": 5
+  },
+  {
+   "id": "lm_zone5",
+   "kind": "landmark",
+   "pos": [
+    -114.049,
+    44.0,
+    -58.111
+   ],
+   "note": "aspirational silhouette, taller per tier"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-qa/game-profile@1",
+  "title": "roblox-qa game profile",
+  "description": "What the game is and how to probe it. `shared.RobloxQA.inspect()` writes a draft (qa/out/profile_draft.json) with everything outside `confirmed`. The agent reads the code, then writes qa/game_profile.json with a `confirmed` block. Tests that need profile data skip with a reason when it is absent.",
+  "type": "object",
+  "required": ["schema", "confirmed"],
+  "properties": {
+    "schema": { "const": "roblox-qa/game-profile@1" },
+    "status": { "enum": ["draft-unconfirmed", "confirmed"] },
+    "place": { "type": "object" },
+    "scripts": { "type": "object" },
+    "services": { "type": "object" },
+    "libraries": { "type": "object" },
+    "server": { "type": "object", "description": "maxPlayers, respawnTime, characterAutoLoads, streamingEnabled" },
+    "platforms": { "type": "object" },
+    "remotes": { "type": "array", "description": "Remotes found in the tree with statically located handlers and parameter names" },
+    "world": { "type": "object" },
+    "ui": { "type": "object" },
+    "systems": { "type": "object", "description": "name -> { present, evidence }. Keyword evidence only." },
+    "genreGuess": { "type": "object" },
+    "stateMachineCandidates": { "type": "object" },
+    "externalDependencies": { "type": "array" },
+    "testInfrastructure": { "type": "object" },
+    "monetization": { "type": "object", "description": "productIdCandidates found in receipt-handling scripts" },
+    "confirmed": {
+      "type": "object",
+      "description": "Facts the agent verified by reading the code or asking the developer.",
+      "properties": {
+        "genre": { "type": ["string", "null"] },
+        "coreLoop": { "type": ["string", "null"] },
+        "currencies": {
+          "type": "array",
+          "description": "Names of currency-like stats. A negative value in any of these is reported as a defect.",
+          "items": { "type": "string" }
+        },
+        "remotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path"],
+            "properties": {
+              "path": { "type": "string", "description": "Full instance path, e.g. ReplicatedStorage.Remotes.BuyItem" },
+              "class": { "enum": ["RemoteEvent", "UnreliableRemoteEvent", "RemoteFunction"] },
+              "validArgs": { "type": "array", "description": "A regular gameplay request used for multiplayer and respawn checks. Use {\"__qa\":\"player\"}, {\"__qa\":\"otherPlayer\"}, {\"__qa\":\"character\"} or {\"__qa\":\"instance\",\"v\":\"Workspace.Part\"} for instances." },
+              "idempotent": { "type": "boolean", "description": "The effect may happen once only (reward claims, one-time unlocks)." },
+              "cooldown": { "type": "number", "description": "Seconds the server should enforce between effective calls." },
+              "exclusive": { "type": "boolean", "description": "Only one of two simultaneous callers may succeed (shared pickups, unique claims)." },
+              "skip": { "type": "boolean", "description": "Never send test requests to this remote (teleports, admin actions, anything destructive)." },
+              "settle": { "type": "number", "description": "Seconds to wait for the effect before measuring." },
+              "system": { "type": "string" }
+            }
+          }
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "remote", "expect"],
+            "properties": {
+              "name": { "type": "string" },
+              "remote": { "type": "string" },
+              "class": { "enum": ["RemoteEvent", "RemoteFunction"] },
+              "args": { "type": "array" },
+              "given": { "type": "object", "description": "State set on the server first. Keys are Value paths under the player (\"leaderstats.Coins\") or \"attr:Name\". For concurrent_spend it must fund exactly `affordable` purchases." },
+              "expect": { "type": "object", "description": "State-probe key -> exact numeric delta, e.g. {\"value.leaderstats.Coins\": -100, \"value.Inventory.Sword\": 1}" },
+              "affordable": { "type": "number", "default": 1 },
+              "burst": { "type": "number", "default": 6 },
+              "strict": { "type": "boolean", "description": "false: ignore side effects not listed in expect" },
+              "settle": { "type": "number" },
+              "system": { "type": "string" }
+            }
+          }
+        },
+        "temporaryState": {
+          "type": "array",
+          "description": "Effects that must not survive death.",
+          "items": { "type": "object", "required": ["trigger", "key"], "properties": {
+            "trigger": { "type": "object", "required": ["remote"], "properties": { "remote": { "type": "string" }, "args": { "type": "array" } } },
+            "key": { "type": "string", "description": "State-probe key, e.g. char.WalkSpeed or attr.Shielded" },
+            "settle": { "type": "number" }, "system": { "type": "string" } } }
+        },
+        "stateMachines": {
+          "type": "array",
+          "items": { "type": "object", "required": ["name", "path"], "properties": {
+            "name": { "type": "string" },
+            "path": { "type": "string", "description": "Instance holding the state: a StringValue, or any instance when `attribute` is set" },
+            "attribute": { "type": "string" },
+            "minPlayers": { "type": "number" },
+            "restStates": { "type": "array", "items": { "type": "string" }, "description": "States allowed to last indefinitely (waiting for players)" },
+            "maxDwellSeconds": { "type": "number" },
+            "maxDwell": { "type": "object", "description": "state -> seconds" },
+            "observeSeconds": { "type": "number" }, "reachSeconds": { "type": "number" }, "recoverSeconds": { "type": "number" },
+            "transitions": { "type": "object", "description": "state -> allowed next states" } } }
+        },
+        "racing": {
+          "type": ["object", "null"],
+          "properties": {
+            "start": { "type": "string" }, "checkpoints": { "type": "array", "items": { "type": "string" } }, "finish": { "type": "string" },
+            "lapKey": { "type": "string" }, "dwell": { "type": "number" }, "resetRemote": { "type": "string" }, "resetArgs": { "type": "array" }
+          }
+        },
+        "products": {
+          "type": "array",
+          "description": "Developer products for mocked-receipt tests.",
+          "items": { "type": "object", "required": ["id"], "properties": {
+            "id": { "type": "number" }, "name": { "type": "string" },
+            "expect": { "type": "object", "description": "state-probe key -> delta granted by one purchase" },
+            "noVisibleState": { "type": "boolean", "description": "The grant is not observable through the state probe" } } }
+        },
+        "saveFixtures": {
+          "type": "array",
+          "description": "Historical save formats to load through the DataStore mock.",
+          "items": { "type": "object", "required": ["name", "value"], "properties": {
+            "name": { "type": "string" }, "value": {}, "expect": { "type": "object" }, "settle": { "type": "number" } } }
+        },
+        "serverAuthoritativePaths": { "type": "array", "items": { "type": "string" }, "description": "Path prefixes of unanchored parts that no client may simulate" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

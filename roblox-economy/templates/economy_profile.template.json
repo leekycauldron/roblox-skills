@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "GAME NAME",
+    "genre": "other",
+    "profile_version": "0.1.0",
+    "description": "",
+    "number_mode": "auto",
+    "discovered_from": [
+      "list the scripts, modules or exports this was built from"
+    ],
+    "assumptions": [],
+    "unknowns": []
+  },
+  "currencies": [
+    {
+      "id": "coins",
+      "name": "Coins",
+      "kind": "soft",
+      "start": 0,
+      "source_ref": "path/to/file.luau:LINE"
+    }
+  ],
+  "sources": [
+    {
+      "id": "main_loop",
+      "name": "Core loop reward",
+      "currency": "coins",
+      "kind": "active",
+      "rate": 60,
+      "source_ref": "path/to/file.luau:LINE"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "first_upgrade",
+      "name": "First upgrade",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 25,
+        "growth": 1.15
+      },
+      "max_level": 50,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "main_loop",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.1
+          }
+        }
+      ],
+      "source_ref": "path/to/file.luau:LINE"
+    }
+  ],
+  "unlocks": [
+    {
+      "id": "area_2",
+      "name": "Second area",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 5000,
+      "order": 1,
+      "source_ref": "path/to/file.luau:LINE"
+    }
+  ],
+  "offline": {
+    "enabled": false
+  },
+  "targets": {}
+}

@@ -1,0 +1,332 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PerfKit game performance profile",
+ "description": "Output of the game_profile command. Every leaf is {value, provenance, note}; fields with provenance 'assumption' must be completed by the agent or developer.",
+ "type": "object",
+ "required": [
+  "schema",
+  "environment",
+  "population",
+  "expected",
+  "world",
+  "network"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "perfkit.performance_profile/1"
+   ]
+  },
+  "genre": {
+   "type": "object",
+   "required": [
+    "provenance"
+   ],
+   "properties": {
+    "value": {},
+    "provenance": {
+     "enum": [
+      "measured",
+      "config",
+      "static",
+      "estimate",
+      "assumption",
+      "unavailable"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "targetDevices": {
+   "type": "object",
+   "required": [
+    "provenance"
+   ],
+   "properties": {
+    "value": {},
+    "provenance": {
+     "enum": [
+      "measured",
+      "config",
+      "static",
+      "estimate",
+      "assumption",
+      "unavailable"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "environment": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "population": {
+   "type": "object",
+   "required": [
+    "maxPlayers"
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "expected": {
+   "type": "object",
+   "required": [
+    "concurrentNpcs",
+    "concurrentProjectiles",
+    "simultaneousAbilities",
+    "visibleInstances",
+    "sessionMinutes",
+    "latencyCriticalActions"
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "world": {
+   "type": "object"
+  },
+  "streaming": {
+   "type": "object"
+  },
+  "lighting": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "network": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "characters": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "code": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "content": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "provenance"
+    ],
+    "properties": {
+     "value": {},
+     "provenance": {
+      "enum": [
+       "measured",
+       "config",
+       "static",
+       "estimate",
+       "assumption",
+       "unavailable"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "physicsComplexity": {
+   "type": "object",
+   "required": [
+    "provenance"
+   ],
+   "properties": {
+    "value": {},
+    "provenance": {
+     "enum": [
+      "measured",
+      "config",
+      "static",
+      "estimate",
+      "assumption",
+      "unavailable"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "camera": {
+   "type": "object",
+   "required": [
+    "provenance"
+   ],
+   "properties": {
+    "value": {},
+    "provenance": {
+     "enum": [
+      "measured",
+      "config",
+      "static",
+      "estimate",
+      "assumption",
+      "unavailable"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "todo": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

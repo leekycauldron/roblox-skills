@@ -1,0 +1,233 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PerfKit performance budget",
+ "description": "Project budget file. 'base' applies to every game; a genre preset overrides the values it names. Limits are keyed by benchmark metric name (see scripts/perf_common.py METRICS).",
+ "type": "object",
+ "required": [
+  "schema",
+  "base"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "perfkit.performance_budget/1"
+   ]
+  },
+  "about": {
+   "type": "string"
+  },
+  "base": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "object",
+     "properties": {
+      "shared": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "properties": {
+         "max": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "desktop": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "properties": {
+         "max": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "mid_mobile": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "properties": {
+         "max": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "low_mobile": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "properties": {
+         "max": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     },
+     "additionalProperties": false
+    },
+    "server": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "max": {
+        "type": "number"
+       },
+       "min": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "subsystems": {
+     "type": "object"
+    },
+    "regression": {
+     "type": "object",
+     "properties": {
+      "thresholdPct": {
+       "type": "number",
+       "minimum": 0
+      },
+      "noiseSigma": {
+       "type": "number",
+       "minimum": 0
+      }
+     }
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "genres": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "client": {
+      "type": "object",
+      "properties": {
+       "shared": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "max": {
+           "type": "number"
+          },
+          "min": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "desktop": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "max": {
+           "type": "number"
+          },
+          "min": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "mid_mobile": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "max": {
+           "type": "number"
+          },
+          "min": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "low_mobile": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "max": {
+           "type": "number"
+          },
+          "min": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "server": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "max": {
+         "type": "number"
+        },
+        "min": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "subsystems": {
+      "type": "object"
+     },
+     "regression": {
+      "type": "object",
+      "properties": {
+       "thresholdPct": {
+        "type": "number",
+        "minimum": 0
+       },
+       "noiseSigma": {
+        "type": "number",
+        "minimum": 0
+       }
+      }
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

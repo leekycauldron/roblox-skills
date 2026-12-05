@@ -1,0 +1,178 @@
+{
+ "genre": "racing",
+ "version": 1,
+ "min_coverage": 0.7,
+ "notes": "Weights and thresholds are starting points. Edit a copy and pass it with --rubric path.json. Human categories take 0-4 reviewer scores via --human.",
+ "categories": [
+  {
+   "id": "racing_flow",
+   "label": "Racing flow and overtaking",
+   "weight": 20,
+   "metrics": [
+    {
+     "key": "track.overtaking_zones",
+     "good": 3,
+     "bad": 0
+    },
+    {
+     "key": "track.full_throttle_share",
+     "target": [
+      0.35,
+      0.65
+     ],
+     "tolerance": 0.25
+    },
+    {
+     "key": "track.corners",
+     "good": 8,
+     "bad": 2
+    },
+    {
+     "key": "track.min_width_ratio",
+     "good": 4,
+     "bad": 2
+    }
+   ]
+  },
+  {
+   "id": "skill_expression",
+   "label": "Drift and line choice",
+   "weight": 10,
+   "metrics": [
+    {
+     "key": "track.drift_corners",
+     "good": 3,
+     "bad": 0
+    },
+    {
+     "key": "track.hairpins",
+     "target": [
+      1,
+      3
+     ],
+     "tolerance": 2
+    }
+   ]
+  },
+  {
+   "id": "jump_safety",
+   "label": "Jump and landing safety",
+   "weight": 14,
+   "metrics": [
+    {
+     "key": "track.jumps_unsafe",
+     "good": 0,
+     "bad": 1
+    }
+   ],
+   "critical_caps": [
+    "unsafe_jump"
+   ]
+  },
+  {
+   "id": "checkpoint_integrity",
+   "label": "Checkpoints and recovery",
+   "weight": 14,
+   "metrics": [
+    {
+     "key": "track.checkpoint_issues",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "track.max_checkpoint_gap_seconds",
+     "good": 8,
+     "bad": 20
+    }
+   ],
+   "critical_caps": [
+    "checkpoint_order"
+   ]
+  },
+  {
+   "id": "shortcut_balance",
+   "label": "Shortcut balance",
+   "weight": 12,
+   "metrics": [
+    {
+     "key": "track.shortcuts_unprotected",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "track.shortcuts",
+     "good": 0,
+     "bad": 4
+    }
+   ]
+  },
+  {
+   "id": "readability_at_speed",
+   "label": "Readability at speed",
+   "weight": 10,
+   "metrics": [
+    {
+     "key": "track.blind_sections",
+     "good": 0,
+     "bad": 4
+    }
+   ]
+  },
+  {
+   "id": "navigation_clarity",
+   "label": "Track readability (human)",
+   "weight": 6,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.navigation_clarity",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "environmental_identity",
+   "label": "Environmental identity",
+   "weight": 5,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.environmental_identity",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "mobile_accessibility",
+   "label": "Mobile control accessibility",
+   "weight": 5,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.mobile_accessibility",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "label": "Performance (static)",
+   "weight": 4,
+   "metrics": [
+    {
+     "key": "perf.over_budget",
+     "good": 0,
+     "bad": 3
+    },
+    {
+     "key": "perf.clutter_windows",
+     "good": 0,
+     "bad": 3
+    }
+   ]
+  }
+ ]
+}

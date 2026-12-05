@@ -1,0 +1,740 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-state.schema.json",
+  "title": "Planning project state",
+  "description": "Single source of truth for one game's planning. Edit through scripts/planner.py apply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "brief",
+    "budgets",
+    "decisions",
+    "questions",
+    "features",
+    "history"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "working_title",
+        "track",
+        "kind",
+        "status",
+        "created",
+        "updated"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "working_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "track": {
+          "enum": [
+            "track1",
+            "track2",
+            "undecided"
+          ]
+        },
+        "track2_authorization": {
+          "type": "string",
+          "description": "The founder's explicit words authorizing Track 2. Required when track is track2."
+        },
+        "kind": {
+          "enum": [
+            "new_game",
+            "live_update"
+          ]
+        },
+        "status": {
+          "enum": [
+            "intake",
+            "planning",
+            "ready",
+            "plan_generated",
+            "handed_off",
+            "parked"
+          ]
+        },
+        "created": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pitch": {
+          "$ref": "#/$defs/briefField"
+        },
+        "core_concept": {
+          "$ref": "#/$defs/briefField"
+        },
+        "target_audience": {
+          "$ref": "#/$defs/briefField"
+        },
+        "core_loop": {
+          "$ref": "#/$defs/briefField"
+        },
+        "satisfaction_hook": {
+          "$ref": "#/$defs/briefField"
+        },
+        "immediate_reward": {
+          "$ref": "#/$defs/briefField"
+        },
+        "long_term_goal": {
+          "$ref": "#/$defs/briefField"
+        },
+        "differentiator": {
+          "$ref": "#/$defs/briefField"
+        },
+        "first_seconds_clarity": {
+          "$ref": "#/$defs/briefField"
+        },
+        "solo_viability": {
+          "$ref": "#/$defs/briefField"
+        },
+        "progression": {
+          "$ref": "#/$defs/briefField"
+        },
+        "economy": {
+          "$ref": "#/$defs/briefField"
+        },
+        "monetization": {
+          "$ref": "#/$defs/briefField"
+        },
+        "multiplayer": {
+          "$ref": "#/$defs/briefField"
+        },
+        "visual_direction": {
+          "$ref": "#/$defs/briefField"
+        },
+        "ui_requirements": {
+          "$ref": "#/$defs/briefField"
+        },
+        "platform_input": {
+          "$ref": "#/$defs/briefField"
+        },
+        "technical_constraints": {
+          "$ref": "#/$defs/briefField"
+        },
+        "commercial_hypothesis": {
+          "$ref": "#/$defs/briefField"
+        },
+        "success_criteria": {
+          "$ref": "#/$defs/briefField"
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "development": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "elapsed_hours": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "status": {
+              "enum": [
+                "CONFIRMED",
+                "PROPOSED",
+                "ASSUMED",
+                "DELEGATED",
+                "UNRESOLVED",
+                "DEFERRED",
+                "REJECTED"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ad_spend": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string"
+            },
+            "window_days": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "status": {
+              "enum": [
+                "CONFIRMED",
+                "PROPOSED",
+                "ASSUMED",
+                "DELEGATED",
+                "UNRESOLVED",
+                "DEFERRED",
+                "REJECTED"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "codebase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "studio_place": {
+          "type": "string"
+        },
+        "sync": {
+          "type": "string"
+        }
+      }
+    },
+    "authorizations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the founder allows the execution session to do without asking again. Publishing, spending, buying assets, production telemetry and destructive operations are never pre-authorized here.",
+      "properties": {
+        "edit_source": {
+          "enum": [
+            "granted",
+            "denied",
+            "ask"
+          ]
+        },
+        "build_in_studio": {
+          "enum": [
+            "granted",
+            "denied",
+            "ask"
+          ]
+        },
+        "install_temp_tooling": {
+          "enum": [
+            "granted",
+            "denied",
+            "ask"
+          ]
+        },
+        "save_place": {
+          "enum": [
+            "granted",
+            "denied",
+            "ask"
+          ]
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "decision.schema.json"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "priority",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Q-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3
+          },
+          "priority": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "status": {
+            "enum": [
+              "open",
+              "answered",
+              "assumed",
+              "delegated",
+              "dropped"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "decision_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "priority",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "description": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "status": {
+            "enum": [
+              "CONFIRMED",
+              "PROPOSED",
+              "ASSUMED",
+              "DEFERRED",
+              "REJECTED"
+            ]
+          },
+          "founder_said": {
+            "type": "string"
+          },
+          "specialists": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "roblox-level-design",
+                "roblox-game-feel",
+                "roblox-ui-design",
+                "roblox-economy",
+                "roblox-qa",
+                "roblox-performance",
+                "roblox-analytics",
+                "lead"
+              ]
+            }
+          },
+          "agent_hours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "human_hours": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reuse": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string",
+            "description": "A condition the founder attached to the approval, e.g. 'only if it takes under 15 minutes'."
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "severity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3
+          },
+          "severity": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "mitigation": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "mitigated",
+              "accepted"
+            ]
+          }
+        }
+      }
+    },
+    "reuse": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "system",
+          "decision"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RU-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "reuse",
+              "adapt",
+              "build_new",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "direct",
+              "adjacent"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "evidence": {
+            "enum": [
+              "verified",
+              "third_party_estimate",
+              "founder_observation",
+              "agent_hypothesis",
+              "unvalidated"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "research": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "finding",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^RS-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "finding": {
+            "type": "string"
+          },
+          "evidence": {
+            "enum": [
+              "verified",
+              "third_party_estimate",
+              "founder_observation",
+              "agent_hypothesis",
+              "unvalidated"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DEP-\\d{3,}$"
+          },
+          "created": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "tool",
+              "asset",
+              "access",
+              "system",
+              "human"
+            ]
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unverified",
+              "missing"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "plan_path": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "forced": {
+          "type": "boolean"
+        },
+        "prompt_path": {
+          "type": "string"
+        }
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "type",
+          "summary"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "from": {},
+          "to": {},
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "description": "Shared game facts every specialist needs for its own profile. Suggested keys: genre, camera, avatar, max_players, session_length, loop_duration, intended_feel, performance_target.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "briefField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "status"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "CONFIRMED",
+            "PROPOSED",
+            "ASSUMED",
+            "DELEGATED",
+            "UNRESOLVED",
+            "DEFERRED",
+            "REJECTED"
+          ]
+        },
+        "founder_said": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

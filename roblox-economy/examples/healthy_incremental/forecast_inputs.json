@@ -1,0 +1,61 @@
+{
+  "_comment": "Illustrative inputs, not measurements. Replace with Creator Hub analytics before using the output for decisions.",
+  "currency": "CAD",
+  "devex_tier": "standard",
+  "ad_spend_question": 100,
+  "assumptions": [
+    "All scenario inputs are hypothetical placeholders for a small live game."
+  ],
+  "costs": {
+    "currency": "CAD",
+    "ad_spend_per_day": 60,
+    "development_per_month": 2500,
+    "contractors_per_month": 600,
+    "infrastructure_per_month": 40,
+    "other_per_month": 100,
+    "revenue_share": [
+      {
+        "name": "Artist royalty",
+        "percent": 0.05,
+        "basis": "devex_cash"
+      }
+    ]
+  },
+  "scenarios": {
+    "conservative": {
+      "ccu": 350,
+      "avg_session_minutes": 16,
+      "sessions_per_dau": 1.4,
+      "payer_conversion_daily": 0.006,
+      "arppu_robux_daily": 160,
+      "creator_rewards_robux_per_day": 300,
+      "regional_price_factor": 0.85
+    },
+    "base": {
+      "ccu": 600,
+      "avg_session_minutes": 18,
+      "sessions_per_dau": 1.5,
+      "payer_conversion_daily": 0.01,
+      "arppu_robux_daily": 190,
+      "creator_rewards_robux_per_day": 700,
+      "regional_price_factor": 0.88
+    },
+    "optimistic": {
+      "ccu": 1100,
+      "avg_session_minutes": 20,
+      "sessions_per_dau": 1.6,
+      "payer_conversion_daily": 0.014,
+      "arppu_robux_daily": 220,
+      "creator_rewards_robux_per_day": 1600,
+      "regional_price_factor": 0.9
+    }
+  },
+  "cashflow": {
+    "months": 12,
+    "dau_growth_per_month": 0.03,
+    "devex_lag_months": 1,
+    "starting_cash": 8000,
+    "one_time_cost": 0
+  },
+  "sensitivity_swing": 0.2
+}

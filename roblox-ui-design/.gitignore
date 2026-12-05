@@ -1,0 +1,8 @@
+.nrui-out/
+dist/
+__pycache__/
+*.pyc
+*.rbxl.lock
+*.rbxlx.lock
+tests/place/sandbox.rbxlx
+tests/place/ui_sandbox.rbxlx

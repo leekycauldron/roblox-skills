@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox/audit_results.json",
+  "title": "Audit results",
+  "description": "Two shapes share this file. 'tool_result' is what every script in scripts/ returns (one JSON object per run, saved as <run>/raw/<name>.json). 'audit' is the merged, scored document generate_report.py writes as <run>/audit_results.json.",
+  "oneOf": [{"$ref": "#/$defs/tool_result"}, {"$ref": "#/$defs/audit"}],
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "required": ["id", "category", "severity", "basis", "title"],
+      "properties": {
+        "id": {"type": "string", "description": "Stable upper-snake id, e.g. JUMP_INCONSISTENT. Used by tests, suppressions and before/after comparison."},
+        "category": {"enum": ["input", "movement", "combat", "animation", "camera", "visual", "audio", "physics", "mobile", "network", "pacing", "performance", "coherence"]},
+        "severity": {"enum": ["critical", "major", "minor", "info"], "description": "critical: breaks play or security. major: most players will feel it. minor: polish. info: context, never scored."},
+        "basis": {"enum": ["measured", "static", "heuristic", "target", "subjective"], "description": "measured: from runtime samples. static: read directly from instance properties. heuristic: pattern match on source code, a lead to verify. target: a measured metric outside the profile's range. subjective: a design judgement."},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "title": {"type": "string"},
+        "detail": {"type": "string"},
+        "evidence": {"type": "string", "description": "The numbers or the code location that produced the finding."},
+        "system": {"type": "string", "description": "Instance path or file:line of the affected system."},
+        "fix": {"type": "string"},
+        "expected_effect": {"type": "string"},
+        "effort": {"enum": ["S", "M", "L"], "description": "S: under an hour. M: a few hours. L: a day or more or needs design decisions."},
+        "tool": {"type": "string"},
+        "suppressed": {"type": "string", "description": "Reason, when the feel profile marks this finding as intentional."}
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["line", "hist", "timeline"]},
+        "title": {"type": "string"},
+        "xlabel": {"type": "string"},
+        "ylabel": {"type": "string"},
+        "x": {"type": "array", "items": {"type": "number"}},
+        "y": {"type": "array", "items": {"type": "number"}},
+        "values": {"type": "array", "items": {"type": "number"}, "description": "hist only"},
+        "events": {"type": "array", "description": "timeline only", "items": {"type": "object", "required": ["t", "lane"], "properties": {"t": {"type": "number"}, "t2": {"type": "number"}, "lane": {"type": "string"}, "label": {"type": "string"}}}}
+      }
+    },
+    "tool_result": {
+      "type": "object",
+      "required": ["tool", "version", "ok", "metrics", "findings"],
+      "properties": {
+        "tool": {"type": "string"},
+        "version": {"type": "integer"},
+        "ok": {"type": "boolean"},
+        "error": {"type": "string"},
+        "datamodel": {"enum": ["Edit", "Client", "Server", "Offline"]},
+        "mode": {"type": "string"},
+        "config": {"type": "object"},
+        "metrics": {"type": "object", "additionalProperties": {"type": ["number", "string", "boolean", "null"]}},
+        "info": {"type": "object", "description": "Structured context that is not a single number (lists of paths, tables)."},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+        "series": {"type": "object", "additionalProperties": {"$ref": "#/$defs/series"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": ["schema_version", "genre", "scores", "findings", "metrics"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "generated_at": {"type": "string"},
+        "game_name": {"type": "string"},
+        "genre": {"type": "string"},
+        "tools_run": {"type": "array", "items": {"type": "string"}},
+        "scores": {
+          "type": "object",
+          "properties": {
+            "overall": {"type": ["number", "null"]},
+            "coverage_pct": {"type": "number", "description": "Share of total genre weight carried by categories that were actually assessed."},
+            "categories": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "score": {"type": ["number", "null"]},
+                  "weight": {"type": "number"},
+                  "assessed": {"type": "boolean"},
+                  "measured_findings": {"type": "integer"},
+                  "heuristic_findings": {"type": "integer"},
+                  "subjective_adjust": {"type": "number"}
+                }
+              }
+            }
+          }
+        },
+        "metrics": {"type": "object", "description": "Flat map '<tool>.<metric>' to value."},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+        "comparison": {"type": "object", "description": "Present when a baseline run was given: metric deltas, score deltas, findings resolved and introduced."},
+        "traversal": {"type": "object", "description": "Measured movement capabilities for roblox-level-design; also written as traversal_capabilities.json."},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

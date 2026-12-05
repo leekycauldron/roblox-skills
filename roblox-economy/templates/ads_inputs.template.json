@@ -1,0 +1,43 @@
+{
+  "_comment": "Campaign numbers come from Ads Manager (Amount Spent, Plays, CPP); retention and revenue per acquired user come from the Creator Hub Acquisition dashboard for the ad source. Use segments when sources differ; do not assume all acquired players are worth the same. cohorts is optional and takes daily Robux revenue per cohort.",
+  "currency": "USD",
+  "horizon_days": 180,
+  "devex_lag_days": 30,
+  "organic_multiplier": 0.0,
+  "campaign": {
+    "spend": 0,
+    "days": 0,
+    "plays": 0,
+    "qualified_play_rate": null
+  },
+  "segments": [
+    {
+      "name": "describe the audience",
+      "share": 1.0,
+      "retention": {
+        "d1": 0.0,
+        "d7": 0.0,
+        "d30": 0.0
+      },
+      "arpdau_robux_gross": 0.0
+    }
+  ],
+  "spend_curve": {
+    "elasticity": 0.0
+  },
+  "cash": {
+    "available": 0,
+    "max_drawdown": 0
+  },
+  "reporting_delay_days": 2,
+  "as_of": "YYYY-MM-DD",
+  "cohorts": [
+    {
+      "date": "YYYY-MM-DD",
+      "source": "ads",
+      "users": 0,
+      "spend": 0,
+      "revenue_robux_by_day": []
+    }
+  ]
+}

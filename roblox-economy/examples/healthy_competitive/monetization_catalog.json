@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "game": "Arena Rivals (healthy competitive control)",
+  "as_of": "2026-11-30",
+  "price_source": "server_config",
+  "products": [
+    {
+      "id": "phantom_unlock",
+      "name": "Unlock Phantom",
+      "type": "developer_product",
+      "category": "character_unlock",
+      "price_robux": 349,
+      "repeatable": false,
+      "description": "Unlocks Phantom now. Same character is earnable for 7,000 credits.",
+      "target_segment": "players who want a specific character early",
+      "unlocks": [
+        "char_phantom"
+      ],
+      "free_alternative": {
+        "unlock": "char_phantom"
+      },
+      "competitive_impact": "convenience",
+      "implementation_complexity": "low"
+    },
+    {
+      "id": "season_pass",
+      "name": "Season 1 Pass",
+      "type": "gamepass",
+      "category": "season_pass",
+      "price_robux": 449,
+      "repeatable": false,
+      "description": "Cosmetic reward track: skins, emotes and titles. No stats.",
+      "target_segment": "engaged regulars",
+      "competitive_impact": "cosmetic",
+      "implementation_complexity": "medium"
+    },
+    {
+      "id": "skin_bundle_neon",
+      "name": "Neon skin bundle",
+      "type": "developer_product",
+      "category": "cosmetic",
+      "price_robux": 199,
+      "repeatable": false,
+      "description": "Three neon skins.",
+      "target_segment": "cosmetic buyers",
+      "unlocks": [
+        "skin_neon_scout"
+      ],
+      "free_alternative": {
+        "unlock": "skin_neon_scout"
+      },
+      "competitive_impact": "cosmetic",
+      "implementation_complexity": "low"
+    },
+    {
+      "id": "emote_pack",
+      "name": "Emote pack",
+      "type": "developer_product",
+      "category": "cosmetic",
+      "price_robux": 79,
+      "repeatable": false,
+      "description": "Four emotes.",
+      "target_segment": "first-time buyers",
+      "competitive_impact": "cosmetic",
+      "implementation_complexity": "low"
+    },
+    {
+      "id": "private_server",
+      "name": "Private server",
+      "type": "private_server",
+      "category": "convenience",
+      "price_robux": 100,
+      "repeatable": true,
+      "description": "Monthly private server for scrims.",
+      "target_segment": "friend groups and teams",
+      "competitive_impact": "none",
+      "implementation_complexity": "low"
+    }
+  ]
+}

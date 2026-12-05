@@ -1,0 +1,6 @@
+interface:
+  display_name: "Roblox Game Planner"
+  short_description: "Turn a rough Roblox game idea into a validated, multi-agent implementation plan"
+  default_prompt: "Start planning a new Roblox game with me. Ask one question at a time and keep track of every decision."
+policy:
+  allow_implicit_invocation: true

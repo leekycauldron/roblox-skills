@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox/game_profile.json",
+  "title": "Game profile",
+  "description": "Facts about one game, shared between Roblox skills (roblox-game-feel writes it; roblox-level-design and future skills read the parts they need). Every fact carries where it came from, because an intended design value, a measured value and an agent's inference are not interchangeable. Unknown facts are omitted, never guessed.",
+  "type": "object",
+  "required": ["schema_version", "game"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "game": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "place_id": {"type": ["integer", "null"]},
+        "universe_id": {"type": ["integer", "null"]},
+        "genre": {"$ref": "#/$defs/fact", "description": "value is a key of genre_profiles.json: shooters, hero-shooters, battlegrounds, racing, platformers, simulators, incremental-games, survival, or default"},
+        "secondary_genres": {"type": "array", "items": {"type": "string"}},
+        "target_audience": {"$ref": "#/$defs/fact"},
+        "intended_experience": {"$ref": "#/$defs/fact", "description": "The feeling the game is going for, in the designer's words where available, e.g. 'weighty, deliberate melee' or 'fast, floaty, forgiving'."}
+      }
+    },
+    "devices": {
+      "type": "object",
+      "properties": {
+        "supported": {"$ref": "#/$defs/fact", "description": "value: array of phone, tablet, desktop, console, vr"},
+        "primary": {"$ref": "#/$defs/fact"}
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "perspective": {"$ref": "#/$defs/fact", "description": "first-person, third-person, top-down, side-scroller, fixed, vehicle-chase"},
+        "field_of_view_deg": {"$ref": "#/$defs/fact"},
+        "zoom_range_studs": {"$ref": "#/$defs/fact"}
+      }
+    },
+    "character": {
+      "type": "object",
+      "description": "Dimensions and traversal capability. roblox-level-design sizes doors, gaps, cover and jump puzzles from this block.",
+      "properties": {
+        "rig": {"$ref": "#/$defs/fact", "description": "R15, R6, custom"},
+        "height_studs": {"$ref": "#/$defs/fact"},
+        "width_studs": {"$ref": "#/$defs/fact"},
+        "walk_speed_studs_s": {"$ref": "#/$defs/fact"},
+        "sprint_speed_studs_s": {"$ref": "#/$defs/fact"},
+        "time_to_max_speed_s": {"$ref": "#/$defs/fact"},
+        "stop_distance_studs": {"$ref": "#/$defs/fact"},
+        "jump_height_studs": {"$ref": "#/$defs/fact"},
+        "jump_air_time_s": {"$ref": "#/$defs/fact"},
+        "jump_distance_studs": {"$ref": "#/$defs/fact", "description": "Horizontal distance covered by a running jump on flat ground."},
+        "max_step_height_studs": {"$ref": "#/$defs/fact"},
+        "max_slope_deg": {"$ref": "#/$defs/fact"},
+        "dash_distance_studs": {"$ref": "#/$defs/fact"},
+        "movement_mechanics": {"$ref": "#/$defs/fact", "description": "value: array such as walk, sprint, dash, slide, double-jump, wall-run, climb, swim, fly, vehicle"}
+      }
+    },
+    "combat": {
+      "type": "object",
+      "properties": {
+        "types": {"$ref": "#/$defs/fact", "description": "value: array of melee, projectile, hitscan, ability, none"},
+        "engagement_distance_studs": {"$ref": "#/$defs/fact", "description": "value: {min, typical, max}"},
+        "time_to_kill_s": {"$ref": "#/$defs/fact"},
+        "abilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "range_studs": {"$ref": "#/$defs/fact"},
+              "startup_ms": {"$ref": "#/$defs/fact"},
+              "active_ms": {"$ref": "#/$defs/fact"},
+              "recovery_ms": {"$ref": "#/$defs/fact"},
+              "cooldown_s": {"$ref": "#/$defs/fact"}
+            }
+          }
+        }
+      }
+    },
+    "multiplayer": {
+      "type": "object",
+      "properties": {
+        "max_players": {"$ref": "#/$defs/fact"},
+        "authority": {"$ref": "#/$defs/fact", "description": "server-authoritative, client-predicted, roblox-server-authority (Workspace.AuthorityMode = Server), client-owned-characters (Roblox default), mixed"},
+        "streaming_enabled": {"$ref": "#/$defs/fact"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "visual": {"$ref": "#/$defs/fact"},
+        "animation": {"$ref": "#/$defs/fact"}
+      }
+    },
+    "performance_budgets": {
+      "type": "object",
+      "properties": {
+        "target_fps": {"$ref": "#/$defs/fact"},
+        "min_device": {"$ref": "#/$defs/fact"},
+        "max_particles": {"$ref": "#/$defs/fact"},
+        "client_memory_mb": {"$ref": "#/$defs/fact"}
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "properties": {
+        "existing_settings": {"$ref": "#/$defs/fact", "description": "value: array of setting names found, e.g. camera-shake, reduced-motion, sfx-volume, music-volume, sensitivity, hold-toggle"}
+      }
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "required": ["value", "source"],
+      "properties": {
+        "value": {},
+        "source": {"enum": ["intended", "measured", "inferred"], "description": "intended: stated by the designer or a design doc. measured: produced by a tool in this skill. inferred: the agent's reading of code or assets."},
+        "evidence": {"type": "string", "description": "Where it came from: who said it, which tool and run, or which script path."},
+        "confidence": {"enum": ["high", "medium", "low"]}
+      }
+    }
+  }
+}

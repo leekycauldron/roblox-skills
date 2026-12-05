@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-qa/bug-report@1",
+  "title": "roblox-qa bug report",
+  "description": "One confirmed bug. `generate_report.py --bugs` writes a draft per confirmed finding into qa/bugs/; the agent completes every TODO before the report is shared.",
+  "type": "object",
+  "required": ["schema", "id", "title", "severity", "affectedSystem", "environment", "preconditions", "reproductionSteps",
+    "expectedBehaviour", "actualBehaviour", "evidence", "rootCause", "recommendedFix", "regressionTest", "verificationStatus",
+    "reproductionConfidence", "expectedFrequency", "affectedPlayers", "businessImpact", "blocksRelease"],
+  "properties": {
+    "schema": { "const": "roblox-qa/bug-report@1" },
+    "id": { "type": "string", "pattern": "^BUG-[0-9A-Z]+$" },
+    "title": { "type": "string", "description": "What goes wrong, in the player's or operator's terms" },
+    "severity": { "enum": ["P0", "P1", "P2", "P3", "P4"] },
+    "severityTriaged": { "type": "boolean", "description": "false while the severity is still the tool's hint" },
+    "affectedSystem": { "type": "string" },
+    "environment": { "type": "string", "description": "Studio version, place version or commit, client count, mocks in use" },
+    "preconditions": { "type": "string" },
+    "reproductionSteps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "expectedBehaviour": { "type": "string" },
+    "actualBehaviour": { "type": "string" },
+    "evidence": { "description": "Measured values, state diffs, DataStore operation logs" },
+    "errors": { "type": "array", "items": { "type": "object", "properties": { "message": { "type": "string" }, "trace": { "type": "string" }, "script": { "type": "string" } } } },
+    "files": { "type": "array", "items": { "type": "object", "properties": { "script": { "type": "string" }, "line": { "type": "number" }, "note": { "type": "string" } } } },
+    "rootCause": {
+      "type": "object",
+      "required": ["status", "description"],
+      "properties": {
+        "status": { "enum": ["confirmed", "hypothesis", "unconfirmed"], "description": "confirmed only when the cause was read in the source and the fix or an experiment proved it" },
+        "description": { "type": "string" }
+      }
+    },
+    "recommendedFix": { "type": "string" },
+    "regressionTest": {
+      "type": "object",
+      "properties": {
+        "exists": { "type": "boolean" },
+        "tests": { "type": "array", "items": { "type": "string" } },
+        "recommendation": { "type": "string" }
+      }
+    },
+    "verificationStatus": {
+      "enum": ["static-only", "reproduced-manually", "reproduced-by-automated-test", "fix-applied-unverified", "fix-verified", "cannot-reproduce"],
+      "description": "fix-verified requires the regression test to fail before the fix and pass after it, in an executed run"
+    },
+    "reproductionConfidence": { "enum": ["high", "medium", "low"] },
+    "expectedFrequency": { "type": "string" },
+    "affectedPlayers": { "type": "string" },
+    "businessImpact": { "type": "string" },
+    "blocksRelease": { "type": "boolean" }
+  }
+}

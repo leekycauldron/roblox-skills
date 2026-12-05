@@ -1,0 +1,1515 @@
+{
+ "name": "lanes_3_s2",
+ "units": "studs",
+ "meta": {
+  "template": "lanes",
+  "seed": 2,
+  "lanes": 3,
+  "rationale": "Mirrored 3-lane layout; spawn separation 282 studs of path for ~8-14 s to contact."
+ },
+ "elements": [
+  {
+   "id": "floor_1",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "size": [
+    300.0,
+    1.0,
+    88.0
+   ]
+  },
+  {
+   "id": "boundary_wall_2",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    -44.0
+   ],
+   "size": [
+    300.0,
+    12.0,
+    1.0
+   ],
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_3",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    44.0
+   ],
+   "size": [
+    300.0,
+    12.0,
+    1.0
+   ],
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_4",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    -150.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    88.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_5",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    150.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    88.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Boundary"
+  },
+  {
+   "id": "wall_6",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -130.0,
+    6.0,
+    -39.0
+   ],
+   "size": [
+    10.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_7",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -130.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    48.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_8",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -130.0,
+    6.0,
+    39.0
+   ],
+   "size": [
+    10.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_9",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -134.0,
+    6.0,
+    -16.0
+   ],
+   "size": [
+    8.0,
+    12.0,
+    1.0
+   ],
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_10",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -134.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    8.0,
+    12.0,
+    1.0
+   ],
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_19",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    130.0,
+    6.0,
+    -39.0
+   ],
+   "size": [
+    10.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnB"
+  },
+  {
+   "id": "wall_20",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    130.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    48.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnB"
+  },
+  {
+   "id": "wall_21",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    130.0,
+    6.0,
+    39.0
+   ],
+   "size": [
+    10.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnB"
+  },
+  {
+   "id": "wall_22",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    134.0,
+    6.0,
+    -16.0
+   ],
+   "size": [
+    8.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -180.0,
+   "group": "SpawnB"
+  },
+  {
+   "id": "wall_23",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    134.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    8.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -180.0,
+   "group": "SpawnB"
+  },
+  {
+   "id": "wall_32",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -87.0,
+    6.0,
+    -14.0
+   ],
+   "size": [
+    50.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_33",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -28.0,
+    6.0,
+    -14.0
+   ],
+   "size": [
+    44.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_34",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    28.0,
+    6.0,
+    -14.0
+   ],
+   "size": [
+    44.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_35",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    87.0,
+    6.0,
+    -14.0
+   ],
+   "size": [
+    50.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_36",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -56.0,
+    6.0,
+    -4.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_37",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    -24.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_38",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    56.0,
+    6.0,
+    -4.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_39",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -87.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    50.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_40",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -28.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    44.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_41",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    28.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    44.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_42",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    87.0,
+    6.0,
+    16.0
+   ],
+   "size": [
+    50.0,
+    12.0,
+    1.0
+   ],
+   "group": "Dividers"
+  },
+  {
+   "id": "wall_43",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -56.0,
+    6.0,
+    6.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_44",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    26.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_45",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    56.0,
+    6.0,
+    6.0
+   ],
+   "size": [
+    18.0,
+    12.0,
+    1.0
+   ],
+   "group": "ConnectorScreens"
+  },
+  {
+   "id": "wall_46",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -25.0,
+    6.0,
+    -22.7
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_47",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    25.0,
+    6.0,
+    -22.7
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_48",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -75.0,
+    6.0,
+    -35.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_49",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    75.0,
+    6.0,
+    -35.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_50",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -75.0,
+    6.0,
+    7.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_51",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    75.0,
+    6.0,
+    7.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_52",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -25.0,
+    6.0,
+    37.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_53",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    25.0,
+    6.0,
+    37.3
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_54",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -75.0,
+    6.0,
+    24.7
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "wall_55",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    75.0,
+    6.0,
+    24.7
+   ],
+   "size": [
+    17.4,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Baffles"
+  },
+  {
+   "id": "cover_56",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -10.0,
+    1.5,
+    -20.791
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_57",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    10.0,
+    1.5,
+    -20.791
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_58",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -33.888,
+    3.0,
+    -25.945
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_59",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    33.888,
+    3.0,
+    -25.945
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_60",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -53.155,
+    1.5,
+    -30.248
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_61",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    53.155,
+    1.5,
+    -30.248
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_62",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -78.641,
+    1.5,
+    -28.963
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_63",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    78.641,
+    1.5,
+    -28.963
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_64",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -103.903,
+    1.5,
+    -30.375
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_65",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    103.903,
+    1.5,
+    -30.375
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_66",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -123.316,
+    1.5,
+    -34.875
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_67",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    123.316,
+    1.5,
+    -34.875
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_68",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -10.0,
+    1.5,
+    0.021
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_69",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    10.0,
+    1.5,
+    0.021
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_70",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -30.895,
+    1.5,
+    7.461
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_71",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    30.895,
+    1.5,
+    7.461
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_72",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -54.134,
+    3.0,
+    -3.502
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_73",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    54.134,
+    3.0,
+    -3.502
+   ],
+   "size": [
+    4.0,
+    6.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_74",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -77.428,
+    1.5,
+    0.184
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_75",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    77.428,
+    1.5,
+    0.184
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_76",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -99.08,
+    1.5,
+    3.86
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_77",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    99.08,
+    1.5,
+    3.86
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_78",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -119.225,
+    3.0,
+    8.405
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_79",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    119.225,
+    3.0,
+    8.405
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_80",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -10.0,
+    1.5,
+    33.725
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_81",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    10.0,
+    1.5,
+    33.725
+   ],
+   "size": [
+    4.0,
+    3.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_82",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -35.473,
+    3.0,
+    33.219
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_83",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    35.473,
+    3.0,
+    33.219
+   ],
+   "size": [
+    4.0,
+    6.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_84",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -61.45,
+    1.5,
+    23.911
+   ],
+   "size": [
+    4.0,
+    3.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_85",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    61.45,
+    1.5,
+    23.911
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_86",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -85.485,
+    3.0,
+    24.457
+   ],
+   "size": [
+    4.0,
+    6.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_87",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    85.485,
+    3.0,
+    24.457
+   ],
+   "size": [
+    4.0,
+    6.0,
+    8.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_88",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -109.56,
+    1.5,
+    23.022
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_89",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    109.56,
+    1.5,
+    23.022
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "mezzanine",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    0.0,
+    8.5,
+    1.0
+   ],
+   "size": [
+    18.0,
+    1.0,
+    18.0
+   ],
+   "group": "Mezzanine"
+  },
+  {
+   "id": "ramp_90",
+   "kind": "ramp",
+   "shape": "wedge",
+   "pos": [
+    -18.0,
+    4.5,
+    1.0
+   ],
+   "size": [
+    10.0,
+    9.0,
+    18.0
+   ],
+   "yaw": 90,
+   "group": "Mezzanine"
+  },
+  {
+   "id": "ramp_91",
+   "kind": "ramp",
+   "shape": "wedge",
+   "pos": [
+    18.0,
+    4.5,
+    1.0
+   ],
+   "size": [
+    10.0,
+    9.0,
+    18.0
+   ],
+   "yaw": -90,
+   "group": "Mezzanine"
+  },
+  {
+   "id": "mezzanine_core",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    0.0,
+    4.0,
+    -6.5
+   ],
+   "size": [
+    18.0,
+    8.0,
+    15.0
+   ],
+   "group": "Mezzanine"
+  },
+  {
+   "id": "prop_92",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    -8.0,
+    4.0,
+    4.0
+   ],
+   "size": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "group": "Mezzanine"
+  },
+  {
+   "id": "prop_93",
+   "kind": "prop",
+   "shape": "box",
+   "pos": [
+    8.0,
+    4.0,
+    4.0
+   ],
+   "size": [
+    2.0,
+    8.0,
+    2.0
+   ],
+   "group": "Mezzanine"
+  }
+ ],
+ "markers": [
+  {
+   "id": "spawn_11",
+   "kind": "spawn",
+   "pos": [
+    -145.0,
+    0.5,
+    -12.0
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_12",
+   "kind": "spawn",
+   "pos": [
+    -141.0,
+    0.5,
+    -8.571
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_13",
+   "kind": "spawn",
+   "pos": [
+    -145.0,
+    0.5,
+    -5.143
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_14",
+   "kind": "spawn",
+   "pos": [
+    -141.0,
+    0.5,
+    -1.714
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_15",
+   "kind": "spawn",
+   "pos": [
+    -145.0,
+    0.5,
+    1.714
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_16",
+   "kind": "spawn",
+   "pos": [
+    -141.0,
+    0.5,
+    5.143
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_17",
+   "kind": "spawn",
+   "pos": [
+    -145.0,
+    0.5,
+    8.571
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_18",
+   "kind": "spawn",
+   "pos": [
+    -141.0,
+    0.5,
+    12.0
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_24",
+   "kind": "spawn",
+   "pos": [
+    145.0,
+    0.5,
+    -12.0
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_25",
+   "kind": "spawn",
+   "pos": [
+    141.0,
+    0.5,
+    -8.571
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_26",
+   "kind": "spawn",
+   "pos": [
+    145.0,
+    0.5,
+    -5.143
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_27",
+   "kind": "spawn",
+   "pos": [
+    141.0,
+    0.5,
+    -1.714
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_28",
+   "kind": "spawn",
+   "pos": [
+    145.0,
+    0.5,
+    1.714
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_29",
+   "kind": "spawn",
+   "pos": [
+    141.0,
+    0.5,
+    5.143
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_30",
+   "kind": "spawn",
+   "pos": [
+    145.0,
+    0.5,
+    8.571
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_31",
+   "kind": "spawn",
+   "pos": [
+    141.0,
+    0.5,
+    12.0
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "obj_mid",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    9.5,
+    1.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "obj_north",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    0.5,
+    -29.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "obj_south",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    0.5,
+    29.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "lm_centre",
+   "kind": "landmark",
+   "pos": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "note": "Centre landmark: tallest silhouette on the map"
+  }
+ ]
+}

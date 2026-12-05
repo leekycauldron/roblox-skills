@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Analytics event catalog",
+  "description": "Single source of truth for what an experience logs. Validate with scripts/validate_event_catalog.py, which also emits the Luau catalog consumed by analytics_instrumentation.luau. Naming: PascalCase; custom events are ObjectAction in past tense (RoundCompleted, ShopOpened); funnel step keys are PascalCase; custom field VALUES come from a fixed list.",
+  "type": "object",
+  "required": ["experience"],
+  "properties": {
+    "experience": { "type": "string" },
+    "version": { "type": "string" },
+    "currencies": { "type": "array", "maxItems": 10, "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{2,49}$" } },
+    "transactionTypes": { "type": "array", "items": { "type": "string" }, "description": "prefer Enum.AnalyticsEconomyTransactionType names: IAP, TimedReward, Onboarding, Shop, Gameplay, ContextualPurchase" },
+    "itemSkus": { "type": "array", "items": { "type": "string" } },
+    "economyFields": { "type": "object" },
+    "onboarding": { "type": "object", "required": ["steps"], "properties": {
+      "steps": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "object", "required": ["key", "step", "name"], "properties": {
+        "key": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{2,49}$" }, "step": { "type": "integer", "minimum": 1, "maximum": 100 }, "name": { "type": "string" },
+        "milestone": { "type": "string", "enum": ["joined", "first_meaningful_action", "first_reward", "first_upgrade", "core_loop_complete", "first_purchase_opportunity", "other"] } } } },
+      "fields": { "type": "object" } } },
+    "funnels": { "type": "object", "description": "recurring funnels by PascalCase name: { steps: [{key, step, name}], fields }" },
+    "customEvents": { "type": "object", "description": "by PascalCase name: { kind: counter|value, description, maxPerMinute | batch, clientReported, fields: { CustomField01: { name, values[], other } } }" },
+    "milestones": { "type": "object", "description": "by key: { onboardingStep, timingEvent }" },
+    "progressionPaths": { "type": "array", "items": { "type": "string" } },
+    "progressionFields": { "type": "object" },
+    "errorCodes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]{2,49}$" } }
+  }
+}

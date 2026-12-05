@@ -1,0 +1,23 @@
+{
+  "_comment": "Category weights per genre. Categories that were not assessed are dropped and the rest renormalised. Scores are structured design heuristics, not validated predictors of commercial success. Edit freely or pass --weights.",
+  "penalties": {"Critical": 40, "High": 22, "Medium": 10, "Low": 3},
+  "status_factor": {"confirmed": 1.0, "potential": 0.6, "hypothetical": 0.75},
+  "confidence_factor": {"high": 1.0, "medium": 1.0, "low": 0.7},
+  "repeat_decay": 0.5,
+  "default": {
+    "onboarding_reward_speed": 9, "progression_clarity": 8, "reward_satisfaction": 8, "upgrade_meaningfulness": 7,
+    "long_term_progression": 9, "economic_stability": 9, "currency_usefulness": 5, "monetization_value": 9,
+    "competitive_fairness": 6, "collection_depth": 5, "update_sustainability": 6, "exploit_resistance": 9,
+    "advertising_viability": 5, "maintenance_requirements": 5
+  },
+  "genres": {
+    "incremental": {"onboarding_reward_speed": 11, "reward_satisfaction": 10, "long_term_progression": 11, "economic_stability": 10, "upgrade_meaningfulness": 9, "competitive_fairness": 2},
+    "tycoon": {"onboarding_reward_speed": 10, "reward_satisfaction": 10, "upgrade_meaningfulness": 9, "competitive_fairness": 2},
+    "collection": {"collection_depth": 12, "economic_stability": 11, "exploit_resistance": 11, "competitive_fairness": 3},
+    "competitive": {"competitive_fairness": 16, "monetization_value": 10, "onboarding_reward_speed": 5, "reward_satisfaction": 6, "upgrade_meaningfulness": 4, "economic_stability": 5},
+    "shooter": {"competitive_fairness": 16, "monetization_value": 10, "onboarding_reward_speed": 5, "reward_satisfaction": 6, "upgrade_meaningfulness": 4, "economic_stability": 5},
+    "survival": {"economic_stability": 10, "exploit_resistance": 10, "long_term_progression": 10},
+    "roguelike": {"upgrade_meaningfulness": 11, "reward_satisfaction": 10, "long_term_progression": 10, "competitive_fairness": 3},
+    "rpg": {"long_term_progression": 11, "upgrade_meaningfulness": 9, "exploit_resistance": 10}
+  }
+}

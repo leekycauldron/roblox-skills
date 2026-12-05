@@ -1,0 +1,175 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rld.analysis/1",
+ "title": "Analysis result (rld.py analyze)",
+ "type": "object",
+ "required": [
+  "schema",
+  "metrics",
+  "findings"
+ ],
+ "properties": {
+  "schema": {
+   "const": "rld.analysis/1"
+  },
+  "layout": {
+   "type": "string"
+  },
+  "quality": {
+   "enum": [
+    "fast",
+    "normal",
+    "high"
+   ]
+  },
+  "profile": {
+   "type": "object"
+  },
+  "assumptions": {
+   "type": "array",
+   "description": "Profile values that were assumed, not measured"
+  },
+  "method": {
+   "type": "object",
+   "description": "Primary geometry source, method definitions, count of approximated elements"
+  },
+  "nav": {
+   "type": "object",
+   "description": "Cells, cell size, sampling counts, playable basis, levels"
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "metrics": {
+   "type": "object",
+   "description": "Flat map of metric key to value; keys are defined in references/scoring-rubrics.md"
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "severity",
+     "title",
+     "method"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "critical",
+       "major",
+       "minor",
+       "info"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "level": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "evidence": {
+      "type": "object"
+     },
+     "method": {
+      "enum": [
+       "offline-obb-raycast",
+       "engine-raycast",
+       "nav-estimate",
+       "pathfinding-service",
+       "play-measured",
+       "telemetry",
+       "static-census",
+       "heuristic",
+       "track-model"
+      ]
+     },
+     "confidence": {
+      "enum": [
+       "low",
+       "medium",
+       "high"
+      ]
+     },
+     "recommendation": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "false_positive_check": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "sightlines": {
+   "type": "object"
+  },
+  "traversal": {
+   "type": "object",
+   "description": "rows (from, to, archetype, seconds, via), routes, first contact"
+  },
+  "spawns": {
+   "type": "object"
+  },
+  "graph": {
+   "type": "object",
+   "description": "Region connectivity: nodes and edges"
+  },
+  "cells": {
+   "type": "object",
+   "description": "Per-cell layers for heatmaps: all{x,y,z,level,width,cover_distance,region,route_usage,spawn_time,playable}, sample{...}, vis{exposure}"
+  },
+  "levels": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "score": {
+   "type": "object"
+  },
+  "summary": {
+   "type": "object"
+  },
+  "timing_seconds": {
+   "type": "object"
+  },
+  "fingerprint": {
+   "type": "string",
+   "description": "Hash of metrics and findings; identical inputs reproduce it"
+  }
+ }
+}

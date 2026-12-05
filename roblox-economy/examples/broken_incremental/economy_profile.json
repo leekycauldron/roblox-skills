@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Clicker Kingdom (broken example)",
+    "genre": "incremental",
+    "profile_version": "0.3.0",
+    "description": "Fictional economy with planted defects: slow onboarding, an overpriced upgrade, a progression cliff, an unreachable unlock, a dead currency, too few sinks and uncapped client-timed offline income.",
+    "discovered_from": [
+      "hand-written example"
+    ]
+  },
+  "currencies": [
+    {
+      "id": "coins",
+      "name": "Coins",
+      "kind": "soft"
+    },
+    {
+      "id": "gems",
+      "name": "Gems",
+      "kind": "premium"
+    },
+    {
+      "id": "stars",
+      "name": "Stars",
+      "kind": "token"
+    }
+  ],
+  "sources": [
+    {
+      "id": "clicking",
+      "name": "Clicking",
+      "currency": "coins",
+      "kind": "active",
+      "rate": 30
+    },
+    {
+      "id": "workers",
+      "name": "Workers",
+      "currency": "coins",
+      "kind": "passive",
+      "rate": 0
+    },
+    {
+      "id": "logging",
+      "name": "Forest logging",
+      "currency": "coins",
+      "kind": "passive",
+      "rate": 1500,
+      "requires": [
+        "area_forest"
+      ]
+    },
+    {
+      "id": "star_drops",
+      "name": "Star drops",
+      "currency": "stars",
+      "kind": "active",
+      "rate": 1
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "sharper_tools",
+      "name": "Sharper tools",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 500,
+        "growth": 1.25
+      },
+      "max_level": 40,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "clicking",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hire_worker",
+      "name": "Hire worker",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 2000,
+        "growth": 1.15
+      },
+      "max_level": 50,
+      "effects": [
+        {
+          "stat": "income_add",
+          "target": "workers",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold_gloves",
+      "name": "Gold gloves",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 50000000,
+        "growth": 2
+      },
+      "max_level": 10,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "clicking",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.05
+          }
+        }
+      ]
+    }
+  ],
+  "unlocks": [
+    {
+      "id": "area_forest",
+      "name": "Forest",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 30000,
+      "order": 1
+    },
+    {
+      "id": "area_castle",
+      "name": "Castle",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 500000000000,
+      "order": 2,
+      "requires": [
+        "area_forest"
+      ]
+    },
+    {
+      "id": "royal_vault",
+      "name": "Royal Vault",
+      "kind": "area",
+      "currency": "gems",
+      "cost": 500,
+      "order": 3,
+      "requires": [
+        "area_forest"
+      ]
+    }
+  ],
+  "offline": {
+    "enabled": true,
+    "efficiency": 1.0,
+    "cap_minutes": null,
+    "sources": "all",
+    "time_source": "client"
+  }
+}

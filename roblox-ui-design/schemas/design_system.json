@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox.design_system/1",
+  "title": "Roblox UI design system",
+  "description": "Design tokens for one game. Colours are #RRGGBB strings. Only `name` and `color` are required; anything omitted falls back to the base theme in components/core/Tokens.luau. Convert to a Luau theme module with scripts/design_system.py luau.",
+  "type": "object",
+  "required": ["name", "color"],
+  "$defs": {
+    "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "colorMap": { "type": "object", "additionalProperties": { "$ref": "#/$defs/hex" } },
+    "numberMap": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+    "pairList": {
+      "type": "array",
+      "items": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "genre": {
+      "type": "string",
+      "enum": ["generic", "simulator", "collection", "tycoon", "competitive", "battlegrounds", "racing", "rpg", "social"]
+    },
+    "description": { "type": "string" },
+    "references": {
+      "description": "What this visual direction was derived from: corpus notes, screenshots, existing game art. Principles, not copied assets.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "principle"],
+        "properties": {
+          "source": { "type": "string" },
+          "principle": { "type": "string" }
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["primary", "primaryText", "surface", "text"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/hex" },
+        "primaryText": { "$ref": "#/$defs/hex" },
+        "secondary": { "$ref": "#/$defs/hex" },
+        "secondaryText": { "$ref": "#/$defs/hex" },
+        "accent": { "$ref": "#/$defs/hex" },
+        "surface": { "$ref": "#/$defs/hex" },
+        "surfaceRaised": { "$ref": "#/$defs/hex" },
+        "surfaceSunken": { "$ref": "#/$defs/hex" },
+        "scrim": { "$ref": "#/$defs/hex" },
+        "text": { "$ref": "#/$defs/hex" },
+        "textMuted": { "$ref": "#/$defs/hex" },
+        "textInverse": { "$ref": "#/$defs/hex" },
+        "outline": { "$ref": "#/$defs/hex" },
+        "disabled": { "$ref": "#/$defs/hex" },
+        "disabledText": { "$ref": "#/$defs/hex" },
+        "semantic": { "$ref": "#/$defs/colorMap", "description": "success, warning, danger, info" },
+        "currency": { "$ref": "#/$defs/colorMap", "description": "One colour per currency; reuse it on the icon, the number and any bar." },
+        "rarity": { "$ref": "#/$defs/colorMap", "description": "Ordered ladder. Pair every colour with a second cue (label, frame shape, effect)." },
+        "team": { "$ref": "#/$defs/colorMap" },
+        "stat": { "$ref": "#/$defs/colorMap" }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "type": "object",
+          "description": "Roblox font family names (rbxasset://fonts/families/<name>.json) or full rbxassetid URIs.",
+          "properties": { "display": { "type": "string" }, "body": { "type": "string" } }
+        },
+        "weight": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Heavy"]
+          }
+        },
+        "size": { "$ref": "#/$defs/numberMap", "description": "caption, body, label, title, heading, display (px). Keep to 4-6 steps." },
+        "stroke": {
+          "type": "object",
+          "description": "Text outline. thickness 0 disables it.",
+          "properties": {
+            "thickness": { "type": "number", "minimum": 0 },
+            "color": { "$ref": "#/$defs/hex" },
+            "transparency": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "upperCaseTitles": { "type": "boolean" }
+      }
+    },
+    "space": { "$ref": "#/$defs/numberMap" },
+    "radius": { "$ref": "#/$defs/numberMap", "description": "999 means pill." },
+    "border": {
+      "type": "object",
+      "properties": {
+        "thickness": { "type": "number", "minimum": 0 },
+        "color": { "$ref": "#/$defs/hex" },
+        "transparency": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "button": {
+      "type": "object",
+      "properties": {
+        "style": { "type": "string", "enum": ["flat", "dimensional"] },
+        "depth": { "type": "number", "minimum": 0 },
+        "highlight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "height": { "$ref": "#/$defs/numberMap" },
+        "minTouch": { "type": "number", "minimum": 24 },
+        "paddingX": { "type": "number", "minimum": 0 },
+        "textSize": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "icon": {
+      "type": "object",
+      "properties": {
+        "size": { "$ref": "#/$defs/numberMap" },
+        "style": { "type": "string", "description": "One icon style for the whole game, e.g. outlined-cartoon, flat-monochrome, painted." }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "properties": {
+        "backdropTransparency": { "type": "number", "minimum": 0, "maximum": 1 },
+        "headerHeight": { "type": "number", "minimum": 0 },
+        "closeSize": { "type": "number", "minimum": 24 }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "duration": { "$ref": "#/$defs/numberMap", "description": "instant, fast, base, slow, reveal (seconds)" },
+        "easing": {
+          "type": "object",
+          "description": "Enum.EasingStyle names by role: standard, enter, exit, emphasis, linear.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["Linear", "Sine", "Quad", "Cubic", "Quart", "Quint", "Exponential", "Circular", "Back", "Bounce", "Elastic"]
+          }
+        },
+        "pressScale": { "type": "number", "minimum": 0.5, "maximum": 1 },
+        "hoverScale": { "type": "number", "minimum": 1, "maximum": 1.5 }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "description": "Asset id per role (click, hover, open, close, success, error, purchase, reward, tick). Empty string = silent.",
+      "additionalProperties": { "type": "string" }
+    },
+    "layer": { "$ref": "#/$defs/numberMap", "description": "ScreenGui.DisplayOrder per layer: world < hud < panel < modal < toast < transition." },
+    "responsive": { "$ref": "#/$defs/numberMap" },
+    "contrastPairs": {
+      "$ref": "#/$defs/pairList",
+      "description": "[foreground token, background token] pairs that must reach 4.5:1. Checked by scripts/design_system.py contrast."
+    },
+    "outlinedPairs": {
+      "$ref": "#/$defs/pairList",
+      "description": "[text token, fill token] pairs that rely on the text outline; the text must reach 4.5:1 against typography.stroke.color instead."
+    },
+    "themes": {
+      "type": "object",
+      "description": "Named variants (e.g. night, event). Each is a partial design system merged over this one.",
+      "additionalProperties": { "type": "object" }
+    }
+  }
+}

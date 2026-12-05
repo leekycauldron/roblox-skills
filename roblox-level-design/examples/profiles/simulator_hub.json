@@ -1,0 +1,13 @@
+{
+ "name": "simulator-hub",
+ "genre": "simulator",
+ "players": {
+  "max": 20,
+  "typical": 12
+ },
+ "archetypes": [
+  {
+   "name": "default"
+  }
+ ]
+}

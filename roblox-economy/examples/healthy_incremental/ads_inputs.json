@@ -1,0 +1,41 @@
+{
+  "_comment": "Illustrative inputs for a campaign that pays back. Replace with Ads Manager and Acquisition dashboard numbers.",
+  "currency": "USD",
+  "horizon_days": 180,
+  "devex_lag_days": 30,
+  "campaign": {
+    "spend": 1500,
+    "days": 30,
+    "cpp": 0.008,
+    "qualified_play_rate": 0.6
+  },
+  "segments": [
+    {
+      "name": "new players",
+      "share": 0.75,
+      "retention": {
+        "d1": 0.14,
+        "d7": 0.045,
+        "d30": 0.015
+      },
+      "arpdau_robux_gross": 1.6
+    },
+    {
+      "name": "lapsed players",
+      "share": 0.25,
+      "retention": {
+        "d1": 0.22,
+        "d7": 0.08,
+        "d30": 0.03
+      },
+      "arpdau_robux_gross": 2.2
+    }
+  ],
+  "spend_curve": {
+    "elasticity": 0.25
+  },
+  "cash": {
+    "available": 5000,
+    "max_drawdown": 2500
+  }
+}

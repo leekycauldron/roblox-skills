@@ -1,0 +1,17 @@
+{
+  "_comment": "Illustrative inputs for a campaign that loses money.",
+  "currency": "USD",
+  "horizon_days": 180,
+  "campaign": {
+    "spend": 3000,
+    "days": 30,
+    "cpp": 0.03,
+    "qualified_play_rate": 0.4
+  },
+  "retention": {
+    "d1": 0.06,
+    "d7": 0.012,
+    "d30": 0.003
+  },
+  "arpdau_robux_gross": 0.5
+}

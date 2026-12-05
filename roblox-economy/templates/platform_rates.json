@@ -1,0 +1,48 @@
+{
+  "_comment": "Platform numbers used for money conversion. They change. Every script that uses this file prints 'as_of' and warns when it is older than max_age_days. Re-verify against the source URLs (see references/roblox-commerce.md) and edit this file, or pass --rates with your own copy.",
+  "as_of": "2026-11-30",
+  "max_age_days": 90,
+  "creator_share": {
+    "value": 0.70,
+    "note": "Creator Hub: creators 'generally earn 70%' of in-experience sales (passes, developer products, Robux subscriptions).",
+    "source": "https://create.roblox.com/docs/production/earn-on-roblox"
+  },
+  "devex_usd_per_robux": {
+    "standard": 0.0038,
+    "legacy_before_2025_09_05": 0.0035,
+    "us_18_plus_eligible": 0.0054,
+    "default": "standard",
+    "minimum_earned_robux": 30000,
+    "note": "Per Earned Robux. Only Earned Robux qualify; purchased or transferred Robux do not. The U.S. 18+ rate applies only to qualifying purchases in eligible experiences.",
+    "source": "https://create.roblox.com/docs/production/monetization/developer-exchange"
+  },
+  "regional_pricing": {
+    "max_discount": 0.70,
+    "note": "With regional (managed) pricing a player may pay as little as 30% of the default price; the creator share applies to the Robux actually paid.",
+    "source": "https://create.roblox.com/docs/production/monetization/regional-pricing"
+  },
+  "subscriptions": {
+    "robux_min_price": 49,
+    "local_currency_usd_tiers": [2.99, 4.99, 7.99, 9.99, 14.99],
+    "local_currency_share_month_1": 0.70,
+    "local_currency_share_later": 1.00,
+    "robux_share": 0.70,
+    "source": "https://create.roblox.com/docs/production/monetization/subscriptions"
+  },
+  "creator_rewards": {
+    "daily_engagement_robux_per_active_spender": 5,
+    "note": "Per qualifying Active Spender per day (10+ minutes, one of their first three experiences that day). Eligibility rules are narrow; enter measured Creator Rewards in forecasts rather than deriving them from DAU.",
+    "source": "https://create.roblox.com/docs/creator-rewards"
+  },
+  "ads": {
+    "robux_per_ad_credit": 263,
+    "usd_per_ad_credit": 1.0,
+    "note": "263 Robux per ad credit is from a Roblox staff DevForum post (Sep 2025), not the docs. The USD price of an ad credit is not stated in the docs: 1.0 here is a placeholder assumption. Confirm both in Ads Manager.",
+    "source": "https://create.roblox.com/docs/production/promotion/ads-manager"
+  },
+  "fx": {
+    "base": "USD",
+    "rates": {"USD": 1.0, "CAD": 1.38, "EUR": 0.92, "GBP": 0.79},
+    "note": "Illustrative exchange rates. Replace with the current rate from your bank or payment provider."
+  }
+}

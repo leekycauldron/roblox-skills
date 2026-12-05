@@ -1,0 +1,64 @@
+{
+  "_comment": "Fill every value from Creator Hub analytics or mark it as an assumption. Give exactly ONE revenue basis per scenario: (payer_conversion_daily + arppu_robux_daily) OR arpdau_robux OR gross_robux_per_day OR earned_robux_per_day. Robux figures are GROSS (what players spend) unless the key says earned.",
+  "currency": "USD",
+  "devex_tier": "standard",
+  "assumptions": [
+    "State where each number came from, e.g. DAU: Creator Hub, 28-day average to 2026-11-23."
+  ],
+  "costs": {
+    "currency": "USD",
+    "ad_spend_per_day": 0,
+    "development_per_month": 0,
+    "contractors_per_month": 0,
+    "infrastructure_per_month": 0,
+    "other_per_month": 0,
+    "revenue_share": [
+      {
+        "name": "example partner",
+        "percent": 0.0,
+        "basis": "devex_cash"
+      }
+    ]
+  },
+  "scenarios": {
+    "conservative": {
+      "dau": 0,
+      "avg_session_minutes": 0,
+      "sessions_per_dau": 1.0,
+      "payer_conversion_daily": 0.0,
+      "arppu_robux_daily": 0,
+      "creator_rewards_robux_per_day": 0,
+      "other_earned_robux_per_day": 0,
+      "regional_price_factor": 1.0
+    },
+    "base": {
+      "dau": 0,
+      "avg_session_minutes": 0,
+      "sessions_per_dau": 1.0,
+      "payer_conversion_daily": 0.0,
+      "arppu_robux_daily": 0,
+      "creator_rewards_robux_per_day": 0,
+      "other_earned_robux_per_day": 0,
+      "regional_price_factor": 1.0
+    },
+    "optimistic": {
+      "dau": 0,
+      "avg_session_minutes": 0,
+      "sessions_per_dau": 1.0,
+      "payer_conversion_daily": 0.0,
+      "arppu_robux_daily": 0,
+      "creator_rewards_robux_per_day": 0,
+      "other_earned_robux_per_day": 0,
+      "regional_price_factor": 1.0
+    }
+  },
+  "cashflow": {
+    "months": 12,
+    "dau_growth_per_month": 0.0,
+    "devex_lag_months": 1,
+    "starting_cash": 0,
+    "one_time_cost": 0
+  },
+  "sensitivity_swing": 0.2,
+  "ad_spend_question": null
+}

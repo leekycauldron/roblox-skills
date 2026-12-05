@@ -1,0 +1,215 @@
+{
+ "genre": "battlegrounds",
+ "version": 1,
+ "min_coverage": 0.7,
+ "notes": "Weights and thresholds are starting points. Edit a copy and pass it with --rubric path.json. Human categories take 0-4 reviewer scores via --human.",
+ "categories": [
+  {
+   "id": "spawn_safety",
+   "label": "Spawn safety (dynamic)",
+   "weight": 16,
+   "metrics": [
+    {
+     "key": "spawn.p_any_safe",
+     "good": 0.95,
+     "bad": 0.6
+    },
+    {
+     "key": "spawn.visible_share_max",
+     "good": 0.15,
+     "bad": 0.5
+    },
+    {
+     "key": "spawn.count",
+     "good": 16,
+     "bad": 4
+    }
+   ]
+  },
+  {
+   "id": "encounter_frequency",
+   "label": "Encounter frequency",
+   "weight": 14,
+   "metrics": [
+    {
+     "key": "trav.spawn_to_objective_mean",
+     "target": [
+      3,
+      8
+     ],
+     "tolerance": 6
+    },
+    {
+     "key": "space.open_share",
+     "target": [
+      0.2,
+      0.7
+     ],
+     "tolerance": 0.3
+    }
+   ]
+  },
+  {
+   "id": "cover_distribution",
+   "label": "Cover and positional variety",
+   "weight": 12,
+   "metrics": [
+    {
+     "key": "space.cover_density",
+     "target": [
+      0.25,
+      0.7
+     ],
+     "tolerance": 0.3
+    },
+    {
+     "key": "space.max_cover_distance",
+     "good": 24,
+     "bad": 70
+    }
+   ]
+  },
+  {
+   "id": "route_diversity",
+   "label": "Escape routes and flow",
+   "weight": 12,
+   "metrics": [
+    {
+     "key": "space.dead_ends",
+     "good": 0,
+     "bad": 3
+    },
+    {
+     "key": "space.chokepoints_major",
+     "good": 0,
+     "bad": 2
+    },
+    {
+     "key": "space.loops",
+     "good": 6,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "combat_accessibility",
+   "label": "Boundaries and accessibility",
+   "weight": 12,
+   "metrics": [
+    {
+     "key": "access.reachable_share",
+     "good": 0.98,
+     "bad": 0.85
+    },
+    {
+     "key": "access.unreachable_markers",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "access.traps",
+     "good": 0,
+     "bad": 1
+    },
+    {
+     "key": "collision.issues",
+     "good": 0,
+     "bad": 2
+    }
+   ],
+   "critical_caps": [
+    "unreachable_marker",
+    "player_trap"
+   ]
+  },
+  {
+   "id": "verticality",
+   "label": "Verticality",
+   "weight": 6,
+   "metrics": [
+    {
+     "key": "space.levels",
+     "target": [
+      1,
+      3
+     ],
+     "tolerance": 2
+    },
+    {
+     "key": "sight.dominant_positions",
+     "good": 0,
+     "bad": 2
+    }
+   ]
+  },
+  {
+   "id": "visual_composition",
+   "label": "Effect and character readability",
+   "weight": 10,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.visual_composition",
+     "good": 4,
+     "bad": 0
+    },
+    {
+     "key": "visual.character_contrast_min",
+     "good": 4.5,
+     "bad": 2.0
+    },
+    {
+     "key": "visual.edge_density",
+     "target": [
+      0.04,
+      0.16
+     ],
+     "tolerance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "environmental_identity",
+   "label": "Environmental identity",
+   "weight": 6,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.environmental_identity",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "mobile_accessibility",
+   "label": "Mobile accessibility",
+   "weight": 6,
+   "human": true,
+   "metrics": [
+    {
+     "key": "human.mobile_accessibility",
+     "good": 4,
+     "bad": 0
+    }
+   ]
+  },
+  {
+   "id": "performance",
+   "label": "Performance (static)",
+   "weight": 6,
+   "metrics": [
+    {
+     "key": "perf.over_budget",
+     "good": 0,
+     "bad": 3
+    },
+    {
+     "key": "perf.clutter_windows",
+     "good": 0,
+     "bad": 3
+    }
+   ]
+  }
+ ]
+}

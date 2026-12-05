@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.rld-out/
+out/
+*.rbxl
+*.rbxlx
+*.png
+*.jpg
+*.mp4
+!examples/**/*.png
+.claude/settings.local.json

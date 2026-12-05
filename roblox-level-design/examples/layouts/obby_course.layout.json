@@ -1,0 +1,1080 @@
+{
+ "name": "obby_s1",
+ "units": "studs",
+ "meta": {
+  "template": "obby_linear",
+  "seed": 1,
+  "rationale": "4 stages x 7 jumps; gaps ramp from 35% to 88% of the kinematic reach; landings shrink from 10 to 5 studs; checkpoint each stage."
+ },
+ "elements": [
+  {
+   "id": "start",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "size": [
+    16.0,
+    1.0,
+    16.0
+   ],
+   "attrs": {
+    "order": 0,
+    "checkpoint": true
+   }
+  },
+  {
+   "id": "s1_j1",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    15.56,
+    -0.5,
+    1.04
+   ],
+   "size": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "attrs": {
+    "order": 1,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j2",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    28.78,
+    -0.5,
+    1.35
+   ],
+   "size": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "attrs": {
+    "order": 2,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j3",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    41.96,
+    -0.5,
+    1.51
+   ],
+   "size": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "attrs": {
+    "order": 3,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j4",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    54.91,
+    -0.5,
+    2.53
+   ],
+   "size": [
+    9.0,
+    1.0,
+    9.0
+   ],
+   "attrs": {
+    "order": 4,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j5",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    67.08,
+    -0.5,
+    2.14
+   ],
+   "size": [
+    9.0,
+    1.0,
+    9.0
+   ],
+   "attrs": {
+    "order": 5,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j6",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    79.67,
+    1.5,
+    2.06
+   ],
+   "size": [
+    9.0,
+    1.0,
+    9.0
+   ],
+   "attrs": {
+    "order": 6,
+    "checkpoint": false,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s1_j7",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    93.65,
+    4.5,
+    1.83
+   ],
+   "size": [
+    12.0,
+    1.0,
+    12.0
+   ],
+   "attrs": {
+    "order": 7,
+    "checkpoint": true,
+    "stage": 1
+   }
+  },
+  {
+   "id": "s2_j1",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    108.3,
+    4.5,
+    1.87
+   ],
+   "size": [
+    9.0,
+    1.0,
+    9.0
+   ],
+   "attrs": {
+    "order": 8,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j2",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    120.96,
+    5.5,
+    0.5
+   ],
+   "size": [
+    9.0,
+    1.0,
+    9.0
+   ],
+   "attrs": {
+    "order": 9,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j3",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    133.65,
+    3.5,
+    -2.34
+   ],
+   "size": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "attrs": {
+    "order": 10,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j4",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    145.77,
+    6.5,
+    -5.34
+   ],
+   "size": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "attrs": {
+    "order": 11,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j5",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    158.32,
+    6.5,
+    -8.26
+   ],
+   "size": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "attrs": {
+    "order": 12,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j6",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    170.88,
+    8.5,
+    -11.02
+   ],
+   "size": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "attrs": {
+    "order": 13,
+    "checkpoint": false,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s2_j7",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    185.03,
+    11.5,
+    -14.02
+   ],
+   "size": [
+    12.0,
+    1.0,
+    12.0
+   ],
+   "attrs": {
+    "order": 14,
+    "checkpoint": true,
+    "stage": 2
+   }
+  },
+  {
+   "id": "s3_j1",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    199.39,
+    12.5,
+    -15.74
+   ],
+   "size": [
+    7.0,
+    1.0,
+    7.0
+   ],
+   "attrs": {
+    "order": 15,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j2",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    211.96,
+    10.5,
+    -16.19
+   ],
+   "size": [
+    7.0,
+    1.0,
+    7.0
+   ],
+   "attrs": {
+    "order": 16,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j3",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    223.35,
+    13.5,
+    -15.17
+   ],
+   "size": [
+    7.0,
+    1.0,
+    7.0
+   ],
+   "attrs": {
+    "order": 17,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j4",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    236.22,
+    13.5,
+    -13.41
+   ],
+   "size": [
+    7.0,
+    1.0,
+    7.0
+   ],
+   "attrs": {
+    "order": 18,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j5",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    248.45,
+    16.5,
+    -11.66
+   ],
+   "size": [
+    7.0,
+    1.0,
+    7.0
+   ],
+   "attrs": {
+    "order": 19,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j6",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    261.69,
+    14.5,
+    -8.91
+   ],
+   "size": [
+    6.0,
+    1.0,
+    6.0
+   ],
+   "attrs": {
+    "order": 20,
+    "checkpoint": false,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s3_j7",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    276.63,
+    15.5,
+    -6.81
+   ],
+   "size": [
+    12.0,
+    1.0,
+    12.0
+   ],
+   "attrs": {
+    "order": 21,
+    "checkpoint": true,
+    "stage": 3
+   }
+  },
+  {
+   "id": "s4_j1",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    291.66,
+    17.5,
+    -3.81
+   ],
+   "size": [
+    6.0,
+    1.0,
+    6.0
+   ],
+   "attrs": {
+    "order": 22,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j2",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    304.51,
+    15.5,
+    -0.81
+   ],
+   "size": [
+    6.0,
+    1.0,
+    6.0
+   ],
+   "attrs": {
+    "order": 23,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j3",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    316.14,
+    18.5,
+    2.19
+   ],
+   "size": [
+    6.0,
+    1.0,
+    6.0
+   ],
+   "attrs": {
+    "order": 24,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j4",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    328.76,
+    18.5,
+    4.79
+   ],
+   "size": [
+    6.0,
+    1.0,
+    6.0
+   ],
+   "attrs": {
+    "order": 25,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j5",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    340.45,
+    21.5,
+    7.79
+   ],
+   "size": [
+    5.0,
+    1.0,
+    5.0
+   ],
+   "attrs": {
+    "order": 26,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j6",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    351.22,
+    24.5,
+    10.79
+   ],
+   "size": [
+    5.0,
+    1.0,
+    5.0
+   ],
+   "attrs": {
+    "order": 27,
+    "checkpoint": false,
+    "stage": 4
+   }
+  },
+  {
+   "id": "s4_j7",
+   "kind": "platform",
+   "shape": "box",
+   "pos": [
+    367.6,
+    22.5,
+    13.79
+   ],
+   "size": [
+    12.0,
+    1.0,
+    12.0
+   ],
+   "attrs": {
+    "order": 28,
+    "checkpoint": true,
+    "stage": 4
+   }
+  },
+  {
+   "id": "void_reset",
+   "kind": "killzone",
+   "shape": "box",
+   "pos": [
+    183.799,
+    -28.5,
+    6.893
+   ],
+   "size": [
+    567.598,
+    4.0,
+    400.0
+   ],
+   "collide": false
+  }
+ ],
+ "markers": [
+  {
+   "id": "spawn_start",
+   "kind": "spawn",
+   "pos": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "cp_stage1",
+   "kind": "checkpoint",
+   "pos": [
+    93.65,
+    5.5,
+    1.83
+   ],
+   "index": 1,
+   "key": true
+  },
+  {
+   "id": "cp_stage2",
+   "kind": "checkpoint",
+   "pos": [
+    185.034,
+    12.5,
+    -14.017
+   ],
+   "index": 2,
+   "key": true
+  },
+  {
+   "id": "cp_stage3",
+   "kind": "checkpoint",
+   "pos": [
+    276.627,
+    16.5,
+    -6.815
+   ],
+   "index": 3,
+   "key": true
+  },
+  {
+   "id": "cp_stage4",
+   "kind": "checkpoint",
+   "pos": [
+    367.598,
+    23.5,
+    13.786
+   ],
+   "index": 4,
+   "key": true
+  },
+  {
+   "id": "finish",
+   "kind": "objective",
+   "pos": [
+    367.598,
+    23.5,
+    13.786
+   ]
+  }
+ ],
+ "course": {
+  "platforms": [
+   {
+    "id": "start",
+    "pos": [
+     0,
+     -0.5,
+     0
+    ],
+    "size": [
+     16,
+     1,
+     16
+    ],
+    "checkpoint": true
+   },
+   {
+    "id": "s1_j1",
+    "pos": [
+     15.56,
+     -0.5,
+     1.04
+    ],
+    "size": [
+     10,
+     1,
+     10
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j2",
+    "pos": [
+     28.78,
+     -0.5,
+     1.35
+    ],
+    "size": [
+     10,
+     1,
+     10
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j3",
+    "pos": [
+     41.96,
+     -0.5,
+     1.51
+    ],
+    "size": [
+     10,
+     1,
+     10
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j4",
+    "pos": [
+     54.91,
+     -0.5,
+     2.53
+    ],
+    "size": [
+     9,
+     1,
+     9
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j5",
+    "pos": [
+     67.08,
+     -0.5,
+     2.14
+    ],
+    "size": [
+     9,
+     1,
+     9
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j6",
+    "pos": [
+     79.67,
+     1.5,
+     2.06
+    ],
+    "size": [
+     9,
+     1,
+     9
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s1_j7",
+    "pos": [
+     93.65,
+     4.5,
+     1.83
+    ],
+    "size": [
+     12.0,
+     1,
+     12.0
+    ],
+    "checkpoint": true
+   },
+   {
+    "id": "s2_j1",
+    "pos": [
+     108.3,
+     4.5,
+     1.87
+    ],
+    "size": [
+     9,
+     1,
+     9
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j2",
+    "pos": [
+     120.96,
+     5.5,
+     0.5
+    ],
+    "size": [
+     9,
+     1,
+     9
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j3",
+    "pos": [
+     133.65,
+     3.5,
+     -2.34
+    ],
+    "size": [
+     8,
+     1,
+     8
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j4",
+    "pos": [
+     145.77,
+     6.5,
+     -5.34
+    ],
+    "size": [
+     8,
+     1,
+     8
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j5",
+    "pos": [
+     158.32,
+     6.5,
+     -8.26
+    ],
+    "size": [
+     8,
+     1,
+     8
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j6",
+    "pos": [
+     170.88,
+     8.5,
+     -11.02
+    ],
+    "size": [
+     8,
+     1,
+     8
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s2_j7",
+    "pos": [
+     185.03,
+     11.5,
+     -14.02
+    ],
+    "size": [
+     12.0,
+     1,
+     12.0
+    ],
+    "checkpoint": true
+   },
+   {
+    "id": "s3_j1",
+    "pos": [
+     199.39,
+     12.5,
+     -15.74
+    ],
+    "size": [
+     7,
+     1,
+     7
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j2",
+    "pos": [
+     211.96,
+     10.5,
+     -16.19
+    ],
+    "size": [
+     7,
+     1,
+     7
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j3",
+    "pos": [
+     223.35,
+     13.5,
+     -15.17
+    ],
+    "size": [
+     7,
+     1,
+     7
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j4",
+    "pos": [
+     236.22,
+     13.5,
+     -13.41
+    ],
+    "size": [
+     7,
+     1,
+     7
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j5",
+    "pos": [
+     248.45,
+     16.5,
+     -11.66
+    ],
+    "size": [
+     7,
+     1,
+     7
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j6",
+    "pos": [
+     261.69,
+     14.5,
+     -8.91
+    ],
+    "size": [
+     6,
+     1,
+     6
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s3_j7",
+    "pos": [
+     276.63,
+     15.5,
+     -6.81
+    ],
+    "size": [
+     12.0,
+     1,
+     12.0
+    ],
+    "checkpoint": true
+   },
+   {
+    "id": "s4_j1",
+    "pos": [
+     291.66,
+     17.5,
+     -3.81
+    ],
+    "size": [
+     6,
+     1,
+     6
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j2",
+    "pos": [
+     304.51,
+     15.5,
+     -0.81
+    ],
+    "size": [
+     6,
+     1,
+     6
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j3",
+    "pos": [
+     316.14,
+     18.5,
+     2.19
+    ],
+    "size": [
+     6,
+     1,
+     6
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j4",
+    "pos": [
+     328.76,
+     18.5,
+     4.79
+    ],
+    "size": [
+     6,
+     1,
+     6
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j5",
+    "pos": [
+     340.45,
+     21.5,
+     7.79
+    ],
+    "size": [
+     5,
+     1,
+     5
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j6",
+    "pos": [
+     351.22,
+     24.5,
+     10.79
+    ],
+    "size": [
+     5,
+     1,
+     5
+    ],
+    "checkpoint": false
+   },
+   {
+    "id": "s4_j7",
+    "pos": [
+     367.6,
+     22.5,
+     13.79
+    ],
+    "size": [
+     12.0,
+     1,
+     12.0
+    ],
+    "checkpoint": true
+   }
+  ]
+ }
+}

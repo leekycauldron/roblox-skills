@@ -1,0 +1,77 @@
+{
+ "name": "hero-shooter-16p",
+ "genre": "hero_shooter",
+ "audience": "ages 10+, competitive",
+ "devices": [
+  "phone",
+  "tablet",
+  "desktop",
+  "console"
+ ],
+ "players": {
+  "max": 16,
+  "typical": 12
+ },
+ "modes": [
+  {
+   "name": "control",
+   "teams": 2,
+   "objective": "hold the centre point"
+  }
+ ],
+ "match_seconds": 480,
+ "camera": {
+  "perspective": "third",
+  "fov": 70
+ },
+ "combat": {
+  "ttk_seconds": 2.0,
+  "short_range": 20,
+  "mid_range": 70,
+  "long_range": 140,
+  "max_sightline": 170
+ },
+ "respawn": {
+  "protection_seconds": 3,
+  "mode": "team"
+ },
+ "archetypes": [
+  {
+   "name": "ranger",
+   "weapon": {
+    "kind": "ranged",
+    "effective_range": 110
+   }
+  },
+  {
+   "name": "brawler",
+   "sprint_speed": 21,
+   "weapon": {
+    "kind": "melee",
+    "effective_range": 8
+   }
+  },
+  {
+   "name": "skydancer",
+   "can_fly": true,
+   "fly_speed": 20,
+   "weapon": {
+    "kind": "ranged",
+    "effective_range": 70
+   }
+  },
+  {
+   "name": "blinker",
+   "teleport": {
+    "range": 32,
+    "cooldown": 8,
+    "time": 0.3,
+    "requires_los": true
+   },
+   "weapon": {
+    "kind": "ranged",
+    "effective_range": 50
+   }
+  }
+ ]
+}

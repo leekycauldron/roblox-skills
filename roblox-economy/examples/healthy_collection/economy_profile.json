@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Pet Hatchers (healthy collection control)",
+    "genre": "collection",
+    "profile_version": "1.0.0",
+    "description": "Fictional pet collection simulator: two coin eggs with valid odds, a pity counter on the rarest tier, mergeable duplicates, extra equip slots to earn and an uncapped training upgrade as the long-term sink.",
+    "discovered_from": [
+      "hand-written example"
+    ]
+  },
+  "currencies": [
+    {
+      "id": "coins",
+      "name": "Coins",
+      "kind": "soft"
+    }
+  ],
+  "sources": [
+    {
+      "id": "collecting",
+      "name": "Coin collecting",
+      "currency": "coins",
+      "kind": "active",
+      "rate": 120
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "magnet",
+      "name": "Coin magnet",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 60,
+        "growth": 1.5
+      },
+      "max_level": 25,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "collecting",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lucky_clover",
+      "name": "Lucky clover",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 5000,
+        "growth": 3
+      },
+      "max_level": 5,
+      "effects": [
+        {
+          "stat": "luck_mult",
+          "target": "*",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra_slot",
+      "name": "Extra equip slot",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 25000,
+        "growth": 40
+      },
+      "max_level": 2,
+      "effects": [
+        {
+          "stat": "equip_slots_add",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pet_training",
+      "name": "Pet training",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 1500000,
+        "growth": 1.12
+      },
+      "requires": [
+        "area_meadow"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.08
+          },
+          "group": "training"
+        }
+      ]
+    }
+  ],
+  "unlocks": [
+    {
+      "id": "area_meadow",
+      "name": "Meadow",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 60000,
+      "order": 1
+    },
+    {
+      "id": "area_peaks",
+      "name": "Crystal Peaks",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 20000000,
+      "order": 2,
+      "requires": [
+        "area_meadow"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "collectibles": {
+    "rarities": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "inventory": {
+      "capacity": 40,
+      "equip_slots": 3,
+      "combine": "sum",
+      "stat": "income_mult",
+      "target": "*"
+    },
+    "duplicates": {
+      "mode": "merge",
+      "merge_count": 3,
+      "merge_value_mult": 2,
+      "max_tier": 2
+    },
+    "items": [
+      {
+        "id": "pup",
+        "name": "Pup",
+        "rarity": "common",
+        "value": 0.2
+      },
+      {
+        "id": "kitten",
+        "name": "Kitten",
+        "rarity": "common",
+        "value": 0.25
+      },
+      {
+        "id": "fox",
+        "name": "Fox",
+        "rarity": "uncommon",
+        "value": 0.5
+      },
+      {
+        "id": "owl",
+        "name": "Owl",
+        "rarity": "rare",
+        "value": 1.0
+      },
+      {
+        "id": "wolf",
+        "name": "Wolf",
+        "rarity": "epic",
+        "value": 2.0
+      },
+      {
+        "id": "phoenix",
+        "name": "Phoenix",
+        "rarity": "legendary",
+        "value": 5.0
+      },
+      {
+        "id": "lynx",
+        "name": "Lynx",
+        "rarity": "common",
+        "value": 1.5
+      },
+      {
+        "id": "stag",
+        "name": "Stag",
+        "rarity": "uncommon",
+        "value": 2.5
+      },
+      {
+        "id": "griffin",
+        "name": "Griffin",
+        "rarity": "rare",
+        "value": 4.5
+      },
+      {
+        "id": "hydra",
+        "name": "Hydra",
+        "rarity": "epic",
+        "value": 9.0
+      },
+      {
+        "id": "star_dragon",
+        "name": "Star Dragon",
+        "rarity": "legendary",
+        "value": 20.0
+      }
+    ],
+    "gachas": [
+      {
+        "id": "basic_egg",
+        "name": "Basic Egg",
+        "currency": "coins",
+        "cost": 150,
+        "pool": [
+          {
+            "item": "pup",
+            "probability": 0.35
+          },
+          {
+            "item": "kitten",
+            "probability": 0.3
+          },
+          {
+            "item": "fox",
+            "probability": 0.22
+          },
+          {
+            "item": "owl",
+            "probability": 0.09
+          },
+          {
+            "item": "wolf",
+            "probability": 0.03
+          },
+          {
+            "item": "phoenix",
+            "probability": 0.01
+          }
+        ],
+        "pity": {
+          "threshold": 150,
+          "rarity": "legendary"
+        },
+        "odds_disclosed": true
+      },
+      {
+        "id": "meadow_egg",
+        "name": "Meadow Egg",
+        "currency": "coins",
+        "cost": 60000,
+        "requires": [
+          "area_meadow"
+        ],
+        "pool": [
+          {
+            "item": "lynx",
+            "probability": 0.55
+          },
+          {
+            "item": "stag",
+            "probability": 0.3
+          },
+          {
+            "item": "griffin",
+            "probability": 0.11
+          },
+          {
+            "item": "hydra",
+            "probability": 0.03
+          },
+          {
+            "item": "star_dragon",
+            "probability": 0.01
+          }
+        ],
+        "pity": {
+          "threshold": 150,
+          "rarity": "legendary"
+        },
+        "odds_disclosed": true
+      }
+    ]
+  },
+  "sinks": [
+    {
+      "id": "pet_cosmetics",
+      "name": "Pet accessories",
+      "currency": "coins",
+      "kind": "optional",
+      "cost": {
+        "type": "exponential",
+        "base": 5000,
+        "growth": 2.2
+      },
+      "desire": 0.1
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "Crystal Miner Simulator (weekend event example)",
+    "genre": "incremental",
+    "profile_version": "1.0.1-event",
+    "description": "Fictional incremental simulator used as a healthy control: fast onboarding, paced area unlocks, a capped offline system, a rebirth loop and a gem currency with real sinks.",
+    "discovered_from": [
+      "hand-written example"
+    ],
+    "assumptions": [
+      "Reference player mines continuously at the base tap rate."
+    ]
+  },
+  "currencies": [
+    {
+      "id": "coins",
+      "name": "Coins",
+      "kind": "soft",
+      "start": 0
+    },
+    {
+      "id": "gems",
+      "name": "Gems",
+      "kind": "premium",
+      "start": 0
+    },
+    {
+      "id": "tokens",
+      "name": "Rebirth Tokens",
+      "kind": "prestige",
+      "start": 0
+    }
+  ],
+  "sources": [
+    {
+      "id": "mining",
+      "name": "Manual mining",
+      "currency": "coins",
+      "kind": "active",
+      "rate": 90
+    },
+    {
+      "id": "drones",
+      "name": "Mining drones",
+      "currency": "coins",
+      "kind": "passive",
+      "rate": 0
+    },
+    {
+      "id": "refinery",
+      "name": "Refinery",
+      "currency": "coins",
+      "kind": "passive",
+      "rate": 0,
+      "requires": [
+        "area_cavern"
+      ]
+    },
+    {
+      "id": "reactor",
+      "name": "Crystal reactor",
+      "currency": "coins",
+      "kind": "passive",
+      "rate": 0,
+      "requires": [
+        "area_core"
+      ]
+    },
+    {
+      "id": "gem_veins",
+      "name": "Gem veins",
+      "currency": "gems",
+      "kind": "active",
+      "rate": 0.4,
+      "requires": [
+        "area_cavern"
+      ]
+    },
+    {
+      "id": "daily_gems",
+      "name": "Daily reward",
+      "currency": "gems",
+      "kind": "daily",
+      "amount": {
+        "type": "table",
+        "values": [
+          5,
+          5,
+          10,
+          10,
+          15,
+          15,
+          30
+        ]
+      },
+      "cycle": 7
+    },
+    {
+      "id": "tutorial_bonus",
+      "name": "Tutorial reward",
+      "currency": "coins",
+      "kind": "once",
+      "amount": 25
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "pickaxe",
+      "name": "Pickaxe",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 20,
+        "growth": 1.6
+      },
+      "max_level": 30,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "mining",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "drone_bay",
+      "name": "Drone bay",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 60,
+        "growth": 1.15
+      },
+      "max_level": 60,
+      "effects": [
+        {
+          "stat": "income_add",
+          "target": "drones",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "drone_ai",
+      "name": "Drone AI",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 2500,
+        "growth": 6
+      },
+      "max_level": 8,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "drones",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "refinery_line",
+      "name": "Refinery line",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 9000,
+        "growth": 1.15
+      },
+      "max_level": 60,
+      "requires": [
+        "area_cavern"
+      ],
+      "effects": [
+        {
+          "stat": "income_add",
+          "target": "refinery",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 4000
+          }
+        }
+      ]
+    },
+    {
+      "id": "refinery_tuning",
+      "name": "Refinery tuning",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 400000,
+        "growth": 6
+      },
+      "max_level": 8,
+      "requires": [
+        "area_cavern"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "refinery",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "reactor_rod",
+      "name": "Reactor rod",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 6000000,
+        "growth": 1.15
+      },
+      "max_level": 60,
+      "requires": [
+        "area_core"
+      ],
+      "effects": [
+        {
+          "stat": "income_add",
+          "target": "reactor",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 1500000
+          }
+        }
+      ]
+    },
+    {
+      "id": "reactor_coolant",
+      "name": "Reactor coolant",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 300000000,
+        "growth": 6
+      },
+      "max_level": 8,
+      "requires": [
+        "area_core"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "reactor",
+          "value": {
+            "type": "exponential",
+            "base": 1,
+            "growth": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "gem_drill",
+      "name": "Gem drill",
+      "currency": "gems",
+      "cost": {
+        "type": "exponential",
+        "base": 20,
+        "growth": 1.5
+      },
+      "max_level": 15,
+      "requires": [
+        "area_cavern"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.2
+          },
+          "group": "gem"
+        }
+      ]
+    },
+    {
+      "id": "token_forge",
+      "name": "Token forge",
+      "currency": "tokens",
+      "cost": {
+        "type": "exponential",
+        "base": 1,
+        "growth": 1.6
+      },
+      "max_level": 20,
+      "requires": [
+        "rebirth"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 0.5
+          },
+          "group": "token"
+        }
+      ]
+    },
+    {
+      "id": "offline_battery",
+      "name": "Offline battery",
+      "currency": "gems",
+      "cost": {
+        "type": "exponential",
+        "base": 40,
+        "growth": 2
+      },
+      "max_level": 4,
+      "effects": [
+        {
+          "stat": "offline_cap_add",
+          "value": {
+            "type": "linear",
+            "base": 0,
+            "step": 120
+          }
+        }
+      ]
+    }
+  ],
+  "unlocks": [
+    {
+      "id": "area_cavern",
+      "name": "Crystal Cavern",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 30000,
+      "order": 1
+    },
+    {
+      "id": "area_core",
+      "name": "Molten Core",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 20000000,
+      "order": 2,
+      "requires": [
+        "area_cavern"
+      ]
+    },
+    {
+      "id": "area_void",
+      "name": "Void Rift",
+      "kind": "area",
+      "currency": "coins",
+      "cost": 60000000000,
+      "order": 3,
+      "requires": [
+        "area_core"
+      ],
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "trail_gold",
+      "name": "Golden trail",
+      "kind": "cosmetic",
+      "currency": "gems",
+      "cost": 150,
+      "optional": true,
+      "desire": 0.5
+    }
+  ],
+  "prestige": [
+    {
+      "id": "rebirth",
+      "name": "Rebirth",
+      "currency": "coins",
+      "cost": {
+        "type": "exponential",
+        "base": 500000000000,
+        "growth": 4
+      },
+      "requires": [
+        "area_void"
+      ],
+      "max_count": 50,
+      "resets": {
+        "currencies": [
+          "coins"
+        ],
+        "upgrades": "all",
+        "unlocks": "all"
+      },
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": {
+            "type": "linear",
+            "base": 1,
+            "step": 1
+          },
+          "group": "rebirth"
+        }
+      ],
+      "grants": [
+        {
+          "currency": "tokens",
+          "amount": {
+            "type": "linear",
+            "base": 3,
+            "step": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sinks": [
+    {
+      "id": "gem_reroll",
+      "name": "Daily quest reroll",
+      "currency": "gems",
+      "kind": "optional",
+      "cost": 10,
+      "desire": 0.05
+    }
+  ],
+  "offline": {
+    "enabled": true,
+    "efficiency": 0.1,
+    "cap_minutes": 120,
+    "sources": "passive",
+    "time_source": "server"
+  },
+  "multiplier_rules": {
+    "max_total_income_mult": null
+  },
+  "events": [
+    {
+      "id": "crystal_rush",
+      "name": "Crystal Rush weekend",
+      "start_day": 5,
+      "duration_days": 2,
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": 2,
+          "group": "event"
+        }
+      ],
+      "grants": [
+        {
+          "currency": "gems",
+          "amount": 25
+        }
+      ]
+    }
+  ]
+}

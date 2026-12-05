@@ -1,0 +1,29 @@
+{
+ "name": "kart-racer-12p",
+ "genre": "racing",
+ "players": {
+  "max": 12,
+  "typical": 8
+ },
+ "modes": [
+  {
+   "name": "circuit race",
+   "teams": 0
+  }
+ ],
+ "archetypes": [
+  {
+   "name": "kart",
+   "vehicle": {
+    "top_speed": 90,
+    "accel": 45,
+    "brake": 90,
+    "lateral_accel": 70,
+    "width": 6,
+    "length": 9,
+    "drift": true,
+    "reaction_seconds": 1.0
+   }
+  }
+ ]
+}

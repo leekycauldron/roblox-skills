@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "new-game",
+    "working_title": "Untitled",
+    "track": "undecided",
+    "kind": "new_game",
+    "status": "intake",
+    "created": "",
+    "updated": ""
+  },
+  "brief": {},
+  "budgets": {
+    "development": {
+      "elapsed_hours": null,
+      "status": "UNRESOLVED"
+    },
+    "validation": {
+      "ad_spend": null,
+      "currency": "USD",
+      "window_days": 7,
+      "status": "UNRESOLVED"
+    }
+  },
+  "codebase": {},
+  "facts": {},
+  "authorizations": {
+    "edit_source": "ask",
+    "build_in_studio": "ask",
+    "install_temp_tooling": "ask",
+    "save_place": "ask"
+  },
+  "decisions": [],
+  "questions": [],
+  "features": [],
+  "risks": [],
+  "reuse": [],
+  "competitors": [],
+  "research": [],
+  "dependencies": [],
+  "handoff": {},
+  "history": []
+}

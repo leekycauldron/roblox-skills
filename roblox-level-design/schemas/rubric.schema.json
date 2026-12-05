@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rld.rubric/1",
+ "title": "Scoring rubric",
+ "type": "object",
+ "required": [
+  "categories"
+ ],
+ "properties": {
+  "genre": {
+   "type": "string"
+  },
+  "min_coverage": {
+   "type": "number",
+   "description": "Share of weight that needs evidence before an overall score is produced (default 0.7)"
+  },
+  "categories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "weight"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "number",
+      "minimum": 0
+     },
+     "human": {
+      "type": "boolean"
+     },
+     "critical_caps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cap_value": {
+      "type": "number"
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key"
+       ],
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "good": {
+         "type": "number"
+        },
+        "bad": {
+         "type": "number"
+        },
+        "target": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "tolerance": {
+         "type": "number"
+        },
+        "weight": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

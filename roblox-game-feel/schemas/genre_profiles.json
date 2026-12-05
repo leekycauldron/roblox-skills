@@ -1,0 +1,110 @@
+{
+  "_doc": "Scoring weights (sum to 100 per genre) and default measurement targets. A feel_profile.json overrides both. Targets are design conventions, not laws: a target only applies when the game's intended experience matches the genre's usual one. Keys are '<tool>.<metric>'.",
+  "categories": ["input", "movement", "combat", "animation", "camera", "visual", "audio", "physics", "mobile", "network", "pacing", "performance", "coherence"],
+  "category_labels": {
+    "input": "Input responsiveness",
+    "movement": "Movement quality",
+    "combat": "Combat feedback",
+    "animation": "Animation quality",
+    "camera": "Camera quality",
+    "visual": "Visual clarity",
+    "audio": "Audio feedback",
+    "physics": "Physics consistency",
+    "mobile": "Mobile accessibility",
+    "network": "Network responsiveness",
+    "pacing": "Gameplay pacing",
+    "performance": "Performance",
+    "coherence": "Overall coherence"
+  },
+  "universal_targets": {
+    "input_latency_audit.input_to_any_feedback_ms_p95": {"max": 100, "severity": "major", "why": "Past roughly 100 ms a response stops reading as caused by the press (Swink's response-time threshold)."},
+    "input_latency_audit.unanswered_inputs_pct": {"max": 5, "severity": "major", "why": "An input that produces no perceivable response reads as a dropped input."},
+    "performance_audit.frame_ms_p95": {"max": 33.4, "severity": "major", "why": "p95 above 33 ms means regular dips below 30 FPS; feedback timing becomes unreliable."},
+    "performance_audit.hitches_over_50ms_pct": {"max": 1, "severity": "minor", "why": "Visible hitches break the continuity of control."},
+    "gameplay_telemetry.rewards_without_feedback_pct": {"max": 10, "severity": "major", "why": "A reward the player does not see or hear did not happen, as far as feel goes."},
+    "audio_audit.repeat_identical_pct": {"max": 40, "severity": "minor", "why": "The same sample at the same pitch back to back causes audible fatigue."}
+  },
+  "genres": {
+    "default": {
+      "weights": {"input": 10, "movement": 10, "combat": 8, "animation": 7, "camera": 8, "visual": 8, "audio": 8, "physics": 5, "mobile": 10, "network": 7, "pacing": 8, "performance": 8, "coherence": 3},
+      "targets": {}
+    },
+    "shooters": {
+      "weights": {"input": 14, "movement": 8, "combat": 16, "animation": 5, "camera": 9, "visual": 8, "audio": 8, "physics": 2, "mobile": 8, "network": 10, "pacing": 3, "performance": 6, "coherence": 3},
+      "targets": {
+        "movement_audit.time_to_max_speed_s": {"max": 0.3, "severity": "minor", "why": "Strafing and peeking need near-immediate velocity changes."},
+        "movement_audit.stop_time_s": {"max": 0.25, "severity": "minor", "why": "Counter-strafing and stopping to shoot need a short stop."},
+        "input_latency_audit.input_to_any_feedback_ms_p95": {"max": 70, "severity": "major", "why": "Firing must answer on the next frame or two; players compare against other shooters."},
+        "combat_audit.damage_to_feedback_ms_p50": {"max": 50, "severity": "major", "why": "Hit confirmation must arrive with the damage."},
+        "camera_audit.shake_peak_deg": {"max": 2.5, "severity": "major", "why": "Shake that moves the aim point more than a couple of degrees fights the player's aim."},
+        "performance_audit.frame_ms_p95": {"max": 25, "severity": "major", "why": "Aim tracking degrades quickly below 40 FPS."}
+      }
+    },
+    "hero-shooters": {
+      "weights": {"input": 12, "movement": 9, "combat": 15, "animation": 6, "camera": 8, "visual": 11, "audio": 8, "physics": 2, "mobile": 7, "network": 10, "pacing": 3, "performance": 6, "coherence": 3},
+      "targets": {
+        "movement_audit.time_to_max_speed_s": {"max": 0.35, "severity": "minor", "why": "Hero movement can carry more weight than a pure shooter but must still answer quickly."},
+        "input_latency_audit.input_to_any_feedback_ms_p95": {"max": 80, "severity": "major", "why": "Ability presses need immediate acknowledgement even when the effect has a wind-up."},
+        "combat_audit.damage_to_feedback_ms_p50": {"max": 50, "severity": "major", "why": "Hit confirmation must arrive with the damage."},
+        "camera_audit.shake_peak_deg": {"max": 3, "severity": "major", "why": "Ability shake must not move the aim point far."},
+        "vfx_audit.particles_steady_estimate": {"max": 6000, "severity": "minor", "why": "Team fights stack many abilities; the steady-state budget has to leave room."}
+      }
+    },
+    "battlegrounds": {
+      "weights": {"input": 13, "movement": 8, "combat": 17, "animation": 10, "camera": 7, "visual": 9, "audio": 7, "physics": 4, "mobile": 7, "network": 9, "pacing": 2, "performance": 4, "coherence": 3},
+      "targets": {
+        "input_latency_audit.input_to_anim_ms_p95": {"max": 70, "severity": "major", "why": "Melee attacks are read through the animation; it has to start on the press."},
+        "combat_audit.attack_startup_ms": {"max": 350, "severity": "minor", "why": "Light attacks with long startup feel sluggish; heavy attacks may exceed this on purpose."},
+        "combat_audit.damage_to_feedback_ms_p50": {"max": 50, "severity": "major", "why": "Impact effects must land on the hit frame."},
+        "combat_audit.attacks_without_feedback_pct": {"max": 5, "severity": "major", "why": "Every connected hit needs confirmation."},
+        "camera_audit.shake_peak_deg": {"max": 5, "severity": "minor", "why": "Melee tolerates stronger shake than aiming games, within reason."}
+      }
+    },
+    "racing": {
+      "weights": {"input": 12, "movement": 20, "combat": 0, "animation": 2, "camera": 13, "visual": 7, "audio": 9, "physics": 12, "mobile": 8, "network": 7, "pacing": 3, "performance": 5, "coherence": 2},
+      "targets": {
+        "camera_audit.follow_lag_studs_p95": {"max": 12, "severity": "minor", "why": "The vehicle must stay readable in frame at top speed."},
+        "camera_audit.fov_range_deg": {"min": 5, "severity": "minor", "why": "Speed is mostly sold by the camera; a static FOV usually undersells it."},
+        "physics_audit.fling_events": {"max": 0, "severity": "major", "why": "Unintended launches destroy trust in the handling model."},
+        "performance_audit.frame_ms_p95": {"max": 25, "severity": "major", "why": "Steering correction needs a stable frame rate."}
+      }
+    },
+    "platformers": {
+      "weights": {"input": 14, "movement": 24, "combat": 2, "animation": 7, "camera": 12, "visual": 6, "audio": 6, "physics": 6, "mobile": 9, "network": 3, "pacing": 4, "performance": 4, "coherence": 3},
+      "targets": {
+        "movement_audit.time_to_max_speed_s": {"max": 0.3, "severity": "minor", "why": "Precise platforming wants short acceleration; momentum platformers override this."},
+        "movement_audit.stop_distance_studs": {"max": 4, "severity": "minor", "why": "Players must be able to stop on a small platform."},
+        "movement_audit.jump_height_cv_pct": {"max": 3, "severity": "major", "why": "A jump that varies run to run cannot be learned."},
+        "movement_audit.jump_fall_ratio": {"max": 1.0, "severity": "minor", "why": "Falling as fast or faster than rising makes landings easier to place."},
+        "movement_audit.air_control_ratio": {"min": 0.5, "severity": "minor", "why": "Mid-air correction is how players fix a misjudged jump."},
+        "input_latency_audit.input_to_motion_ms_p95": {"max": 70, "severity": "major", "why": "Jump timing is the core skill."}
+      }
+    },
+    "simulators": {
+      "weights": {"input": 8, "movement": 6, "combat": 3, "animation": 5, "camera": 4, "visual": 12, "audio": 10, "physics": 4, "mobile": 14, "network": 5, "pacing": 17, "performance": 8, "coherence": 4},
+      "targets": {
+        "gameplay_telemetry.time_to_first_reward_s": {"max": 30, "severity": "major", "why": "The first collect or sale should land inside the first half minute."},
+        "gameplay_telemetry.longest_idle_gap_s": {"max": 20, "severity": "minor", "why": "Long stretches with no feedback read as the game stalling."},
+        "mobile_audit.small_buttons": {"max": 0, "severity": "major", "why": "Most simulator players are on phones."},
+        "performance_audit.frame_ms_p95": {"max": 40, "severity": "major", "why": "Low-end phones are the main device; 25 FPS p95 is the floor."}
+      }
+    },
+    "incremental-games": {
+      "weights": {"input": 8, "movement": 3, "combat": 0, "animation": 4, "camera": 3, "visual": 14, "audio": 11, "physics": 3, "mobile": 15, "network": 4, "pacing": 22, "performance": 9, "coherence": 4},
+      "targets": {
+        "gameplay_telemetry.time_to_first_reward_s": {"max": 15, "severity": "major", "why": "The loop is the reward; it should start almost immediately."},
+        "gameplay_telemetry.rewards_without_feedback_pct": {"max": 5, "severity": "major", "why": "Number changes with no presentation make the loop feel inert."},
+        "gameplay_telemetry.longest_idle_gap_s": {"max": 15, "severity": "minor", "why": "Waiting with nothing to decide or watch is dead time."},
+        "mobile_audit.small_buttons": {"max": 0, "severity": "major", "why": "Upgrade buttons are the main interaction and are pressed constantly."}
+      }
+    },
+    "survival": {
+      "weights": {"input": 9, "movement": 10, "combat": 11, "animation": 7, "camera": 8, "visual": 8, "audio": 10, "physics": 7, "mobile": 8, "network": 8, "pacing": 6, "performance": 5, "coherence": 3},
+      "targets": {
+        "combat_audit.damage_to_feedback_ms_p50": {"max": 70, "severity": "minor", "why": "Hits on creatures and resources both need confirmation."},
+        "gameplay_telemetry.time_to_first_reward_s": {"max": 60, "severity": "minor", "why": "The first gathered resource should come within the first minute."},
+        "physics_audit.fling_events": {"max": 0, "severity": "major", "why": "Building and carrying depend on predictable physics."}
+      }
+    }
+  }
+}

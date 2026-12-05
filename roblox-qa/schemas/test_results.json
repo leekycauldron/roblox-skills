@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-qa/test-results@1",
+  "title": "roblox-qa test run results",
+  "description": "Written by regression_runner at the end of a Studio test session and saved by the bridge as qa/out/results_<runId>.json.",
+  "type": "object",
+  "required": ["schema", "run", "summary", "tests", "findings"],
+  "properties": {
+    "schema": { "const": "roblox-qa/test-results@1" },
+    "run": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "kitVersion": { "type": "string" },
+        "startedAt": { "type": "number", "description": "Unix seconds" },
+        "durationSec": { "type": "number" },
+        "seed": { "type": "number", "description": "Seed for deterministic test behavior" },
+        "place": { "type": "object", "properties": { "name": { "type": "string" }, "placeId": { "type": "number" }, "version": { "type": "number" } } },
+        "environment": { "type": "string" },
+        "playersRequested": { "type": "number" },
+        "playersAtEnd": { "type": "number" },
+        "verification": { "type": "string", "description": "How the tests were executed, e.g. 'executed in Studio with 2 real clients'" },
+        "instrumentation": { "type": "object", "properties": { "datastoreMock": { "type": "boolean" }, "marketplaceMock": { "type": "boolean" } } },
+        "network": { "type": "object", "description": "Present when the run used simulated latency, jitter or loss" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "number" }, "passed": { "type": "number" }, "failed": { "type": "number" }, "error": { "type": "number" },
+        "timeout": { "type": "number" }, "skipped": { "type": "number" }, "blocked": { "type": "number" },
+        "xfail": { "type": "number" }, "xpass": { "type": "number" }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "suite", "status"],
+        "properties": {
+          "id": { "type": "string", "description": "<suite>.<test>" },
+          "suite": { "type": "string" },
+          "name": { "type": "string" },
+          "status": {
+            "enum": ["passed", "failed", "error", "timeout", "skipped", "blocked", "xfail", "xpass"],
+            "description": "passed: ran, no confirmed defect. failed: an assertion failed or a confirmed finding was raised. error: the test itself threw. timeout: exceeded its limit. skipped: not applicable (reason in message). blocked: could not run in this environment (reason in message). xfail: failed as expected. xpass: marked expectFail but passed."
+          },
+          "message": { "type": "string" },
+          "durationSec": { "type": "number" },
+          "verification": { "type": "string" },
+          "seed": { "type": "number" },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "findings": { "type": "array", "items": { "type": "string" } },
+          "serverScriptErrors": { "type": "number" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "confidence"],
+        "properties": {
+          "id": { "type": "string", "description": "Unique within the run. generate_report.py derives a stable BUG id from system and title." },
+          "title": { "type": "string" },
+          "severityHint": { "enum": ["P0", "P1", "P2", "P3", "P4"], "description": "The tool's starting point. Triage sets the real severity." },
+          "confidence": { "enum": ["confirmed", "suspected", "info"], "description": "confirmed: an invariant was violated in a running server. suspected: evidence that needs a human or agent to read the code. info: an observation." },
+          "system": { "type": "string" },
+          "test": { "type": "string" },
+          "verification": { "type": "string" },
+          "evidence": {},
+          "recommendation": { "type": "string" }
+        }
+      }
+    },
+    "logs": {
+      "type": "object",
+      "properties": {
+        "server": { "type": "array", "description": "Grouped errors and warnings with count, first time, trace and script" },
+        "serverCounts": { "type": "object" },
+        "clients": { "type": "object", "description": "player name -> grouped client log" }
+      }
+    },
+    "datastore": { "type": "object", "description": "Mock DataStore operation count and keys, when instrumented" },
+    "marketplace": { "type": "object", "description": "Receipt handler assignments, prompts and ownership checks seen by the mock" },
+    "suitesAvailable": { "type": "array" },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "error": { "type": "string", "description": "Present instead of the fields above when the run itself failed" }
+  }
+}

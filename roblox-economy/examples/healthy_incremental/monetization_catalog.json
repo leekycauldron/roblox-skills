@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "game": "Crystal Miner Simulator (healthy control)",
+  "as_of": "2026-11-30",
+  "price_source": "server_config",
+  "products": [
+    {
+      "id": "starter_bundle",
+      "name": "Starter Bundle",
+      "type": "developer_product",
+      "category": "starter_bundle",
+      "price_robux": 79,
+      "repeatable": false,
+      "description": "One-time boost for new miners: 20 minutes of income and 50 gems.",
+      "target_segment": "new players in their first session",
+      "grants": [
+        {
+          "currency": "coins",
+          "minutes_of_income": 20
+        },
+        {
+          "currency": "gems",
+          "amount": 50
+        }
+      ],
+      "competitive_impact": "none",
+      "implementation_complexity": "low",
+      "regional_pricing": true,
+      "purchase_frequency": "once"
+    },
+    {
+      "id": "vip_pass",
+      "name": "VIP",
+      "type": "gamepass",
+      "category": "multiplier",
+      "price_robux": 249,
+      "repeatable": false,
+      "description": "+50% coins permanently and a VIP chat tag.",
+      "target_segment": "engaged players after day 1",
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": 1.5,
+          "group": "paid"
+        }
+      ],
+      "competitive_impact": "none",
+      "implementation_complexity": "low",
+      "purchase_frequency": "once"
+    },
+    {
+      "id": "double_coins",
+      "name": "2x Coins",
+      "type": "gamepass",
+      "category": "multiplier",
+      "price_robux": 449,
+      "repeatable": false,
+      "description": "+100% coins permanently. Adds to VIP rather than multiplying it.",
+      "target_segment": "committed players",
+      "effects": [
+        {
+          "stat": "income_mult",
+          "target": "coins",
+          "value": 2,
+          "group": "paid"
+        }
+      ],
+      "competitive_impact": "none",
+      "implementation_complexity": "low",
+      "purchase_frequency": "once"
+    },
+    {
+      "id": "coin_pack_small",
+      "name": "Coin Cart",
+      "type": "developer_product",
+      "category": "currency_pack",
+      "price_robux": 49,
+      "repeatable": true,
+      "description": "30 minutes of your current coin income, instantly.",
+      "target_segment": "any player who wants to skip a wait",
+      "grants": [
+        {
+          "currency": "coins",
+          "minutes_of_income": 30
+        }
+      ],
+      "competitive_impact": "none",
+      "implementation_complexity": "low",
+      "regional_pricing": true
+    },
+    {
+      "id": "coin_pack_large",
+      "name": "Coin Vault",
+      "type": "developer_product",
+      "category": "currency_pack",
+      "price_robux": 179,
+      "repeatable": true,
+      "description": "2 hours of your current coin income, instantly.",
+      "target_segment": "frequent purchasers",
+      "grants": [
+        {
+          "currency": "coins",
+          "minutes_of_income": 120
+        }
+      ],
+      "competitive_impact": "none",
+      "implementation_complexity": "low",
+      "regional_pricing": true
+    },
+    {
+      "id": "golden_trail_pass",
+      "name": "Golden Trail",
+      "type": "gamepass",
+      "category": "cosmetic",
+      "price_robux": 99,
+      "repeatable": false,
+      "description": "Unlocks the golden mining trail immediately. Also earnable for 150 gems.",
+      "target_segment": "collectors and cosmetic buyers",
+      "unlocks": [
+        "trail_gold"
+      ],
+      "free_alternative": {
+        "unlock": "trail_gold",
+        "description": "150 gems from daily rewards and gem veins"
+      },
+      "competitive_impact": "cosmetic",
+      "implementation_complexity": "low",
+      "purchase_frequency": "once"
+    }
+  ]
+}

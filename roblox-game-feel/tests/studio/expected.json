@@ -1,0 +1,31 @@
+{
+  "_doc": "What the tools must report on each fixture variant. 'present' ids must appear in the named result file; 'absent' ids must not. 'metrics' are simple bounds on measured values. Checked by tests/check_expected.py against a run folder produced by following tests/studio/README.md. Unreadable combat effects (one of the planned problem types) has no entry: no tool measures readability, it is a human check. Physics jitter is not planted either (the fixture has a fling only), so it is checked only as absent on the healthy variant.",
+  "broken": {
+    "inspect_gameplay": {"present": ["RESPAWN_DELAY_LONG"]},
+    "source_scan": {"present": ["INPUT_HANDLER_YIELDS", "FRAME_DEP_MOTION", "REMOTE_FIRED_EVERY_FRAME", "ACTION_ANIM_LOW_PRIORITY", "UNBOUNDED_RANDOM_SHAKE", "CAMERA_SHAKE_NO_SETTING", "SOUND_NO_VARIATION"]},
+    "vfx_audit": {"present": ["PARTICLES_EXCESSIVE", "EMITTER_RATE_OVER_CAP"]},
+    "mobile_audit": {"present": ["TOUCH_TARGET_SMALL", "BUTTON_OVER_JUMP_AREA"]},
+    "movement_audit": {"present": ["JUMP_INCONSISTENT"], "metrics": {"time_to_max_speed_s": {"min": 0.9}}},
+    "input_latency_audit": {"metrics": {"input_to_any_feedback_ms_p50": {"min": 180}}},
+    "combat_audit": {"present": ["HIT_NO_FEEDBACK", "ATTACK_ANIM_LOW_PRIORITY"], "metrics": {"attack_startup_ms": {"min": 450}}},
+    "camera_audit": {"present": ["CAMERA_SHAKE_EXCESSIVE"]},
+    "audio_audit": {"present": ["AUDIO_REPETITIVE"]},
+    "network_audit": {"present": ["REMOTE_SPAM"]},
+    "physics_audit": {"present": ["PHYSICS_FLING"]},
+    "gameplay_telemetry": {"present": ["REWARD_NO_FEEDBACK"]}
+  },
+  "healthy": {
+    "inspect_gameplay": {"absent": ["RESPAWN_DELAY_LONG"]},
+    "source_scan": {"absent": ["INPUT_HANDLER_YIELDS", "FRAME_DEP_MOTION", "REMOTE_FIRED_EVERY_FRAME", "ACTION_ANIM_LOW_PRIORITY", "UNBOUNDED_RANDOM_SHAKE", "CLIENT_APPLIES_DAMAGE", "SERVER_TRUSTS_CLIENT_DAMAGE"]},
+    "vfx_audit": {"absent": ["PARTICLES_EXCESSIVE", "EMITTER_RATE_OVER_CAP"]},
+    "mobile_audit": {"absent": ["TOUCH_TARGET_SMALL", "BUTTON_OVER_JUMP_AREA"]},
+    "movement_audit": {"absent": ["JUMP_INCONSISTENT", "SPEED_UNSTABLE", "INPUT_TO_MOTION_SLOW"], "metrics": {"time_to_max_speed_s": {"max": 0.5}, "jump_height_cv_pct": {"max": 5}}},
+    "input_latency_audit": {"absent": ["INPUT_NO_FEEDBACK", "FEEDBACK_WAITS_FOR_SERVER"], "metrics": {"input_to_any_feedback_ms_p50": {"max": 60}}},
+    "combat_audit": {"absent": ["HIT_NO_FEEDBACK", "ATTACK_ANIM_LOW_PRIORITY", "ATTACK_NO_ANIMATION"], "metrics": {"attack_startup_ms": {"max": 300}}},
+    "camera_audit": {"absent": ["CAMERA_SHAKE_EXCESSIVE"], "metrics": {"shake_peak_deg": {"min": 0.05, "max": 4}}},
+    "audio_audit": {"absent": ["AUDIO_REPETITIVE", "AUDIO_STACKING"]},
+    "network_audit": {"absent": ["REMOTE_SPAM"]},
+    "physics_audit": {"absent": ["PHYSICS_FLING", "PHYSICS_JITTER"]},
+    "gameplay_telemetry": {"absent": ["REWARD_NO_FEEDBACK"]}
+  }
+}

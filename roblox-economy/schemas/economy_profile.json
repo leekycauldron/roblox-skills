@@ -1,0 +1,1034 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-economy/economy_profile.json",
+  "title": "Economy profile",
+  "description": "Machine-readable description of one game's economy. Time unit is minutes; rates are per minute of play. Large values may be written as strings ('1e400', '2.5M').",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "currencies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "genre"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genre": {
+          "enum": [
+            "incremental",
+            "tycoon",
+            "collection",
+            "competitive",
+            "shooter",
+            "survival",
+            "roguelike",
+            "rpg",
+            "other"
+          ]
+        },
+        "profile_version": {
+          "type": "string",
+          "description": "Version of this profile, bump on every economy change."
+        },
+        "description": {
+          "type": "string"
+        },
+        "number_mode": {
+          "enum": [
+            "auto",
+            "float",
+            "decimal"
+          ]
+        },
+        "discovered_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files, instances or exports the profile was built from."
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things that could not be traced to authoritative code."
+        }
+      }
+    },
+    "currencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "soft",
+              "premium",
+              "prestige",
+              "event",
+              "xp",
+              "token"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "account",
+              "session"
+            ],
+            "description": "session = reset when a session/run ends."
+          },
+          "start": {
+            "$ref": "#/$defs/num"
+          },
+          "cap": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/num"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tradable": {
+            "type": "boolean"
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "currency",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "active",
+              "passive",
+              "daily",
+              "per_session",
+              "once"
+            ],
+            "description": "active scales with player efficiency; passive does not; daily/per_session/once pay 'amount'."
+          },
+          "rate": {
+            "$ref": "#/$defs/curve",
+            "description": "Per minute of play, for active/passive. Convert per-action rewards using an assumed action rate (reward x actions per minute) and record that rate in meta.assumptions. If a curve, n = player level."
+          },
+          "amount": {
+            "$ref": "#/$defs/curve",
+            "description": "For daily (n = streak day, 0-based), per_session and once."
+          },
+          "cycle": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "daily: streak index wraps after this many days."
+          },
+          "streak_resets": {
+            "type": "boolean"
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Counts toward offline income (default: passive sources only)."
+          },
+          "scales_with_power": {
+            "type": "boolean",
+            "description": "Rate is multiplied by the player's power stat."
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sinks": {
+      "type": "array",
+      "description": "Sinks that are not upgrades/unlocks: upkeep, and optional spending such as consumables or items that can be bought any number of times (kind 'optional' with no max_level).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "currency",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/$defs/id"
+          },
+          "kind": {
+            "enum": [
+              "recurring",
+              "optional"
+            ]
+          },
+          "cost_per_minute": {
+            "$ref": "#/$defs/num",
+            "description": "recurring: drained during play."
+          },
+          "cost": {
+            "$ref": "#/$defs/curve",
+            "description": "optional: price (n = times bought)."
+          },
+          "max_level": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "desire": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "optional: bought when cost <= desire * balance."
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "upgrades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "currency",
+          "cost"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/$defs/id"
+          },
+          "cost": {
+            "$ref": "#/$defs/curve",
+            "description": "n = current level (cost of the next level)."
+          },
+          "max_level": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "exclusive_group": {
+            "type": "string",
+            "description": "Only one member of a group can be owned."
+          },
+          "scope": {
+            "enum": [
+              "account",
+              "session"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unlocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "area",
+              "stage",
+              "feature",
+              "item",
+              "character",
+              "weapon",
+              "cosmetic",
+              "slot"
+            ]
+          },
+          "currency": {
+            "$ref": "#/$defs/id"
+          },
+          "cost": {
+            "$ref": "#/$defs/num"
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "order": {
+            "type": "integer",
+            "description": "Intended position in the progression (1, 2, 3...)."
+          },
+          "optional": {
+            "type": "boolean",
+            "description": "Not part of the main progression (cosmetics, side content)."
+          },
+          "desire": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "exclusive_group": {
+            "type": "string"
+          },
+          "competitive_power": {
+            "type": "number",
+            "description": "Relative competitive strength, for fairness analysis."
+          },
+          "paid_only": {
+            "type": "boolean",
+            "description": "Obtainable only through a Robux product."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prestige": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "currency",
+          "cost"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/$defs/id"
+          },
+          "cost": {
+            "$ref": "#/$defs/curve",
+            "description": "n = prestige count so far."
+          },
+          "max_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "resets": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "currencies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "upgrades": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "all",
+                      "none"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/id"
+                    }
+                  }
+                ],
+                "description": "'all' = every upgrade priced in a reset currency."
+              },
+              "unlocks": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "all",
+                      "none"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/id"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            },
+            "description": "value curve is evaluated at the prestige count."
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/grant"
+            }
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "levels": {
+      "type": "object",
+      "required": [
+        "currency",
+        "requirement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "$ref": "#/$defs/id"
+        },
+        "requirement": {
+          "$ref": "#/$defs/curve",
+          "description": "XP needed to go from level n to n+1."
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rewards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/grant"
+          },
+          "description": "Paid on each level-up; amount curve n = new level."
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "offline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "efficiency": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Fraction of the online rate earned while away."
+        },
+        "cap_minutes": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null = uncapped."
+        },
+        "sources": {
+          "anyOf": [
+            {
+              "enum": [
+                "passive",
+                "all"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          ]
+        },
+        "time_source": {
+          "enum": [
+            "server",
+            "client",
+            "unknown"
+          ],
+          "description": "Where the elapsed time comes from in the implementation."
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "collectibles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rarities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ordered from most common to rarest."
+        },
+        "inventory": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "capacity": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "equip_slots": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "combine": {
+              "enum": [
+                "sum",
+                "product",
+                "max"
+              ],
+              "description": "sum: 1 + sum(values); product: product(values); max: best value."
+            },
+            "stat": {
+              "enum": [
+                "income_mult",
+                "power_mult"
+              ]
+            },
+            "target": {
+              "type": "string"
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "rarity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "rarity": {
+                "type": "string"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tradable": {
+                "type": "boolean"
+              },
+              "source_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "gachas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "pool"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "currency": {
+                "$ref": "#/$defs/id"
+              },
+              "cost": {
+                "$ref": "#/$defs/num"
+              },
+              "requires": {
+                "$ref": "#/$defs/requires"
+              },
+              "pool": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "item"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "item": {
+                      "$ref": "#/$defs/id"
+                    },
+                    "weight": {
+                      "type": "number"
+                    },
+                    "probability": {
+                      "type": "number",
+                      "description": "Use either weight or probability for the whole pool."
+                    }
+                  }
+                }
+              },
+              "pity": {
+                "type": "object",
+                "required": [
+                  "threshold",
+                  "rarity"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "threshold": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "rarity": {
+                    "type": "string"
+                  }
+                }
+              },
+              "luck_min_rarity": {
+                "type": "string"
+              },
+              "robux_priced": {
+                "type": "boolean",
+                "description": "Bought with Robux directly or through a paid currency/key."
+              },
+              "odds_disclosed": {
+                "type": "boolean"
+              },
+              "region_gated": {
+                "type": "boolean",
+                "description": "Implementation checks PolicyService before offering it."
+              },
+              "source_ref": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "duplicates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "keep",
+                "merge",
+                "convert"
+              ]
+            },
+            "merge_count": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "merge_value_mult": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_tier": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "convert_currency": {
+              "$ref": "#/$defs/id"
+            },
+            "convert_amount": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/num"
+              },
+              "description": "rarity -> currency amount"
+            }
+          }
+        }
+      }
+    },
+    "conversions": {
+      "type": "array",
+      "description": "Currency exchanges offered in-game: 1 unit of 'from' gives 'rate' units of 'to'.",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "rate"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/id"
+          },
+          "to": {
+            "$ref": "#/$defs/id"
+          },
+          "rate": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "multiplier_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_total_income_mult": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_power": {
+          "type": "number"
+        }
+      }
+    },
+    "trading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "currencies_tradable": {
+          "type": "boolean"
+        },
+        "tax_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "paid_item_trading_gated": {
+          "type": "boolean",
+          "description": "Implementation checks IsPaidItemTradingAllowed."
+        },
+        "source_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Limited-time events. While active the event id counts as owned, so sources, gachas and unlocks can require it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start_day",
+          "duration_days"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "start_day": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "duration_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/grant"
+            },
+            "description": "Claimed once per player on first login during the event."
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Optional embedded monetization catalog; see monetization_catalog.json."
+    },
+    "targets": {
+      "type": "object",
+      "description": "Design targets overriding templates/targets.json for this game."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.\\-]+$",
+      "description": "Ids share one namespace across the whole profile and the catalog: a product may not reuse the id of the unlock or gacha it sells."
+    },
+    "num": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "requires": {
+      "type": "array",
+      "description": "'id' = owned (or level >= 1); 'id:N' = level/count >= N; 'level:N' = player level >= N.",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.\\-]+(:[0-9]+)?$"
+      }
+    },
+    "curve": {
+      "anyOf": [
+        {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "constant",
+                "linear",
+                "exponential",
+                "polynomial",
+                "logarithmic",
+                "table",
+                "piecewise",
+                "expr"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "A number (constant) or an object. n is the level: for costs the current level (0-based), for effects the level owned (>= 1). constant {value}; linear {base, step} = base + step*n; exponential {base, growth} = base * growth^n; polynomial {base, coef, power} = base + coef*n^power; logarithmic {base, coef} = base + coef*ln(1+n); table {values:[...], extrapolate: last|growth|linear}; piecewise {segments:[{from, curve, relative}]}; expr {expr: 'math.floor(25 * 1.15 ^ n)'} for a Luau-style formula in n. Optional on any object: multiplier, soft_cap {at, exponent}, min, max, round (floor|ceil|round)."
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "stat",
+        "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stat": {
+          "enum": [
+            "income_mult",
+            "income_add",
+            "offline_mult",
+            "offline_cap_add",
+            "luck_mult",
+            "cost_mult",
+            "capacity_add",
+            "equip_slots_add",
+            "power_add",
+            "power_mult"
+          ],
+          "description": "income_mult/income_add change source rates. To give an upgrade its own passive income, add a passive source with rate 0 and target it with income_add. power_add/power_mult feed the power stat, which only changes income through sources with scales_with_power; otherwise it is informational and used by the fairness checks."
+        },
+        "target": {
+          "type": "string",
+          "description": "'*', a currency id, a source id (income), a gacha id (luck) or a purchasable id (cost_mult). Default '*'."
+        },
+        "value": {
+          "$ref": "#/$defs/curve",
+          "description": "Total contribution at level n (n >= 1). Multipliers: 1 = no change."
+        },
+        "group": {
+          "type": "string",
+          "description": "Multipliers in the same group add (1 + sum of bonuses); different groups multiply."
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "required": [
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "$ref": "#/$defs/id"
+        },
+        "amount": {
+          "$ref": "#/$defs/curve"
+        },
+        "minutes_of_income": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Grant this many minutes of the player's current income instead of a fixed amount."
+        }
+      }
+    }
+  }
+}

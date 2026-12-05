@@ -1,0 +1,20 @@
+[
+  {
+    "metric": "first_purchase",
+    "target_minutes": 1.0,
+    "parameter": "upgrades.<id>.cost.base",
+    "tolerance": 0.2
+  },
+  {
+    "metric": "milestone:unlock:<unlock id>",
+    "target_minutes": 30,
+    "parameter": "unlocks.<unlock id>.cost",
+    "tolerance": 0.1
+  },
+  {
+    "metric": "gap_before:<item id>",
+    "target_minutes": 6,
+    "parameter": "upgrades.<item id>.cost.base",
+    "tolerance": 0.15
+  }
+]

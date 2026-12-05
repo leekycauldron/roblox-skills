@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical analytics dataset",
+  "description": "The normalized tables every analysis script reads. A dataset is a folder holding any of these CSV files, each produced by scripts/import_analytics.py (or fetch_roblox_analytics.py for `daily`). All dates and timestamps are UTC. Blank cells mean 'not measured', never zero. Column lists below are the canonical names; `x-required` columns must be present.",
+  "type": "object",
+  "properties": {
+    "daily": {
+      "description": "daily.csv — one row per UTC date. Source: Creator Dashboard chart exports, Open Cloud Analytics Query API, or manual entry. Rates are fractions 0..1.",
+      "x-required": ["date"],
+      "x-columns": {
+        "date": "YYYY-MM-DD (UTC)", "dau": "unique players that day", "new_users": "first-time players", "returning_users": "", "sessions": "visits/plays",
+        "avg_session_seconds": "mean session length", "peak_ccu": "", "avg_ccu": "",
+        "impressions": "Acquisition dashboard", "clicks": "", "qptr": "qualified play-through rate", "ptr": "play-through rate",
+        "d1_retention": "of the cohort that FIRST played on this date", "d7_retention": "", "d30_retention": "",
+        "paying_users": "", "payer_conversion": "paying users / DAU", "revenue_robux": "Robux; state basis in profile.revenue_basis (dashboard = earned)",
+        "gross_robux": "price paid by players, if known separately", "purchases": "", "arppu": "", "arpdau": "", "ad_spend": "USD", "errors": ""
+      }
+    },
+    "events": {
+      "description": "events.csv — one row per event from your own instrumentation backend (the optional `sink` of analytics_instrumentation.luau) or another authorised raw-event source. The Creator Dashboard does not export raw events.",
+      "x-required": ["timestamp", "player_id", "event"],
+      "x-columns": {
+        "timestamp": "ISO 8601 UTC", "player_id": "pseudonymous id (hash with --hash-ids)", "session_id": "", "event_id": "unique id, used for de-duplication when present",
+        "event": "session_start | session_end | funnel_step | purchase | shop_impression | economy | round_start | round_complete | error | <custom>",
+        "funnel": "funnel name for funnel_step", "step": "step number", "step_name": "", "value": "event value; session_end = seconds",
+        "device": "phone | tablet | desktop | console", "source": "acquisition source, e.g. home, search, sponsored, friend", "campaign": "", "creative": "",
+        "version": "game version at first play", "region": "country/region aggregate only", "mode": "game mode", "variant": "experiment variant",
+        "product_id": "", "product_type": "gamepass | developer_product | subscription", "robux": "Robux for purchase events (basis per profile.revenue_basis)",
+        "currency": "soft currency name", "flow": "source | sink", "amount": "positive", "balance": "balance after the transaction", "transaction_type": ""
+      }
+    },
+    "ads": {
+      "description": "ads.csv — advertising report rows (any grain: per day, campaign, ad set, creative, audience, device). Source: Ads Manager, or the Analytics Query API sponsored-ads metrics.",
+      "x-required": ["impressions", "spend"],
+      "x-columns": {
+        "date": "", "campaign": "", "ad_set": "", "creative": "thumbnail / ad name", "audience": "", "device": "", "objective": "", "game_version": "",
+        "impressions": "", "clicks": "", "plays": "", "spend": "", "spend_currency": "USD or ad_credit", "new_users": "unique new players acquired, if known",
+        "d1_retained": "of new_users", "d7_retained": "", "playtime_7d_hours": "Ads Manager estimate", "attributed_robux": "Robux attributed to the ad",
+        "attribution_method": "platform_reported | cohort_tracked | assumed_all_revenue | unspecified"
+      }
+    },
+    "cohorts": {
+      "description": "cohorts.csv — aggregate retention when no event log exists. Long format (cohort_date, cohort_size, day, retained|retention) or wide (cohort_date, cohort_size, d1, d7, d30).",
+      "x-required": ["cohort_date", "cohort_size"],
+      "x-columns": { "cohort_date": "", "segment": "", "cohort_size": "", "day": "", "retained": "", "retention": "" }
+    },
+    "products": {
+      "description": "products.csv — per-product sales, e.g. from the Monetization dashboard or the sales CSV.",
+      "x-required": ["product_id"],
+      "x-columns": { "date": "", "product_id": "", "product_name": "", "product_type": "", "price_robux": "", "sales": "", "revenue_robux": "", "impressions": "" }
+    },
+    "experiment": {
+      "description": "experiment data for analyze_experiments.py — per user (player_id, variant, exposure_date, one column per metric) or aggregate (variant, users, <metric>_successes | <metric>_mean + <metric>_sd).",
+      "x-required": ["variant"]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "perfkit.performance_budget/1",
+  "about": "Initial engineering targets, not platform guarantees. Copy this file into the project, adjust it with the developer, and pass it with --budget. A genre preset overrides the base values it names.",
+  "base": {
+    "notes": "Generic targets. Pick a genre preset or write a project budget before judging a game against these.",
+    "client": {
+      "shared": {
+        "sceneDrawcalls": { "max": 600 },
+        "sceneTriangles": { "max": 800000 },
+        "totalMemoryGrowthMb": { "max": 20 }
+      },
+      "desktop": {
+        "fpsMean": { "min": 58 },
+        "frameMedianMs": { "max": 16.9 },
+        "frameP95Ms": { "max": 20 },
+        "frameP99Ms": { "max": 28 },
+        "overBudgetPct": { "max": 5 }
+      },
+      "mid_mobile": {
+        "fpsMean": { "min": 55 },
+        "frameMedianMs": { "max": 17.5 },
+        "frameP95Ms": { "max": 25 },
+        "frameP99Ms": { "max": 34 },
+        "overBudgetPct": { "max": 10 }
+      },
+      "low_mobile": {
+        "fpsMean": { "min": 29 },
+        "frameMedianMs": { "max": 34 },
+        "frameP95Ms": { "max": 40 },
+        "frameP99Ms": { "max": 55 },
+        "sceneDrawcalls": { "max": 350 },
+        "sceneTriangles": { "max": 350000 }
+      }
+    },
+    "server": {
+      "fpsMean": { "min": 58 },
+      "frameP95Ms": { "max": 20 },
+      "frameP99Ms": { "max": 30 },
+      "heartbeatTimeMs": { "max": 8 },
+      "physicsStepMs": { "max": 4 }
+    },
+    "subsystems": {
+      "about": "Per-frame time budgets (ms) and counts to aim for at the target frame rate. Checked by the agent against MicroProfiler / LibMP group times; not auto-enforced.",
+      "frameBudgetMs60": 16.67,
+      "frameBudgetMs30": 33.33,
+      "scriptMs": 4,
+      "physicsMs": 3,
+      "renderMs": 8,
+      "animationMs": 1.5,
+      "particlesEstLive": 2000,
+      "audioSimultaneousSounds": 32,
+      "npcMs": 2,
+      "networkKbpsPerPlayerSend": 50,
+      "clientMemoryMbLowMobile": 1000,
+      "initialLoadSeconds": 15
+    },
+    "regression": { "thresholdPct": 5, "noiseSigma": 2 }
+  },
+  "genres": {
+    "incremental_simulator": {
+      "notes": "Low action intensity; cost is UI, many small instances (pets, drops) and long sessions. Memory stability and UI cost matter more than P99.",
+      "client": { "shared": { "totalMemoryGrowthMb": { "max": 10 } } },
+      "subsystems": { "scriptMs": 3, "physicsMs": 1.5, "npcMs": 1.5, "networkKbpsPerPlayerSend": 20 }
+    },
+    "tycoon": {
+      "notes": "Instance count grows with player progress: test with a fully built base for every player in the server.",
+      "client": { "shared": { "sceneDrawcalls": { "max": 700 } } },
+      "subsystems": { "scriptMs": 3, "physicsMs": 2, "networkKbpsPerPlayerSend": 25 }
+    },
+    "competitive_shooter": {
+      "notes": "Frame-time stability and input latency dominate. Hit registration must stay server-authoritative; low quality settings must not remove cover or reveal players.",
+      "client": {
+        "desktop": { "frameP95Ms": { "max": 18.5 }, "frameP99Ms": { "max": 22 }, "overBudgetPct": { "max": 3 } },
+        "mid_mobile": { "frameP99Ms": { "max": 30 } }
+      },
+      "server": { "heartbeatTimeMs": { "max": 6 }, "frameP99Ms": { "max": 25 } },
+      "subsystems": { "scriptMs": 3.5, "physicsMs": 2.5, "networkKbpsPerPlayerSend": 60 }
+    },
+    "hero_shooter": {
+      "notes": "Worst case is every player casting at once: benchmark simultaneous ultimates at full server population. Ability telegraphs are gameplay-critical and exempt from quality scaling.",
+      "client": {
+        "desktop": { "frameP95Ms": { "max": 19 }, "frameP99Ms": { "max": 25 }, "overBudgetPct": { "max": 4 } }
+      },
+      "server": { "heartbeatTimeMs": { "max": 7 } },
+      "subsystems": { "scriptMs": 4, "particlesEstLive": 3000, "networkKbpsPerPlayerSend": 70 }
+    },
+    "battlegrounds": {
+      "notes": "Melee hitboxes, knockback, ragdolls and destruction. Physics and hit queries scale with players in a small arena.",
+      "server": { "heartbeatTimeMs": { "max": 7 }, "physicsStepMs": { "max": 5 } },
+      "subsystems": { "physicsMs": 4, "particlesEstLive": 3000, "networkKbpsPerPlayerSend": 70 }
+    },
+    "racing": {
+      "notes": "High speed stresses streaming and network ownership of vehicles. Test streaming at top speed and with every car on screen at the start line.",
+      "client": { "desktop": { "frameP99Ms": { "max": 24 } } },
+      "server": { "physicsStepMs": { "max": 5 } },
+      "subsystems": { "physicsMs": 4, "networkKbpsPerPlayerSend": 60 }
+    },
+    "large_multiplayer": {
+      "notes": "Large maps and high player counts: instance streaming, replication volume and per-player server cost dominate.",
+      "client": { "shared": { "sceneDrawcalls": { "max": 500 } } },
+      "server": { "heartbeatTimeMs": { "max": 9 } },
+      "subsystems": { "networkKbpsPerPlayerSend": 40, "initialLoadSeconds": 20 }
+    },
+    "npc_heavy": {
+      "notes": "Benchmark NPC populations stepwise (10/50/100/250/500) and stop at the first step that breaks budget. Not every architecture reaches the higher steps.",
+      "server": { "heartbeatTimeMs": { "max": 9 }, "physicsStepMs": { "max": 5 } },
+      "subsystems": { "npcMs": 4, "physicsMs": 3.5, "animationMs": 2.5 }
+    },
+    "physics_heavy": {
+      "notes": "Moving assemblies, constraints and contacts drive cost on both sides; network ownership decides who pays.",
+      "server": { "physicsStepMs": { "max": 6 }, "heartbeatTimeMs": { "max": 9 } },
+      "subsystems": { "physicsMs": 6, "scriptMs": 3 }
+    }
+  }
+}

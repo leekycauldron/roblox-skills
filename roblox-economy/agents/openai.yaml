@@ -1,0 +1,11 @@
+interface:
+  display_name: "Roblox Economy"
+  short_description: "Design, simulate, balance, audit and forecast Roblox game economies"
+  default_prompt: "Audit this Roblox game's economy without changing anything, and report the prioritized findings."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "Roblox_Studio"
+      description: "Optional. Roblox Studio's built-in MCP server, used to inspect a live place read-only. The skill also works from Luau source on disk."

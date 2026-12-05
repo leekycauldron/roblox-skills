@@ -1,0 +1,35 @@
+{
+  "_note": "EXAMPLE with invented placeholder numbers. Replace with the studio's real figures for the period.",
+  "synthetic": true,
+  "studio": "Example Studio",
+  "period": "2026-11",
+  "assumptions": {
+    "as_of": "2026-11-30",
+    "_note": "Look these up in official Roblox documentation on the as_of date. The rate below is a placeholder to make the example run.",
+    "devex_usd_per_robux": 0.004,
+    "creator_share": 0.7,
+    "sources": { "devex_usd_per_robux": "https://create.roblox.com/docs/production/monetization/developer-exchange" }
+  },
+  "shared_costs_usd": 150,
+  "experiences": [
+    { "name": "Example Racer", "track": 1, "status": "live", "revenue_basis": "earned",
+      "metrics": { "revenue_robux": 310000, "previous_revenue_robux": 280000, "ad_spend_usd": 300, "operating_costs_usd": 120, "dev_hours": 60, "maintenance_hours": 20, "avg_dau": 1900 } },
+    { "name": "Example Tycoon", "track": 1, "status": "maintenance", "revenue_basis": "earned",
+      "metrics": { "revenue_robux": 45000, "previous_revenue_robux": 52000, "ad_spend_usd": 0, "operating_costs_usd": 40, "dev_hours": 5, "maintenance_hours": 10, "avg_dau": 400 } },
+    { "name": "Example Co-op Adventure", "track": 2, "status": "in_development", "revenue_basis": "earned",
+      "metrics": { "revenue_robux": null, "ad_spend_usd": 0, "operating_costs_usd": 0, "dev_hours": 35, "maintenance_hours": 0 } }
+  ],
+  "track2_gate": {
+    "criteria_status": "proposed_assumption",
+    "criteria": {
+      "min_consecutive_profitable_months": 2,
+      "min_avg_monthly_net_profit_usd": 2500,
+      "profit_window_months": 3,
+      "min_cash_runway_months": 4,
+      "max_top_experience_revenue_share": 0.75
+    },
+    "monthly_net_profit_history_usd": [-200, 350, 610, 760],
+    "cash_usd": 4200,
+    "monthly_fixed_costs_usd": 900
+  }
+}

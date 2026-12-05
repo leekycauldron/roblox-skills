@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1304 216" width="1304" height="216" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="54" y="24" font-size="17" font-weight="700" fill="#212529">obby_s1 - elevation along X</text>
+<text x="54" y="42" font-size="11.5" fill="#495057">Side view (every element projected onto the X-Y plane, nearest drawn last).</text>
+<rect x="54.0" y="64.0" width="1000.0" height="120.9" fill="#f8f9fa" stroke="#adb5bd"/>
+<clipPath id="c"><rect x="54.0" y="64.0" width="1000.0" height="120.9"/></clipPath>
+<line x1="102.1" y1="64.0" x2="102.1" y2="184.9" stroke="#ced4da" stroke-width="0.5"/>
+<text x="102.1" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">0</text>
+<line x1="349.3" y1="64.0" x2="349.3" y2="184.9" stroke="#ced4da" stroke-width="0.5"/>
+<text x="349.3" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">100</text>
+<line x1="596.5" y1="64.0" x2="596.5" y2="184.9" stroke="#ced4da" stroke-width="0.5"/>
+<text x="596.5" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">200</text>
+<line x1="843.7" y1="64.0" x2="843.7" y2="184.9" stroke="#ced4da" stroke-width="0.5"/>
+<text x="843.7" y="58.0" font-size="10" fill="#868e96" text-anchor="middle">300</text>
+<line x1="54.0" y1="154.1" x2="1054.0" y2="154.1" stroke="#ced4da" stroke-width="0.5"/>
+<text x="48.0" y="157.1" font-size="10" fill="#868e96" text-anchor="end">0</text>
+<text x="1054.0" y="44.0" font-size="10" fill="#868e96" text-anchor="end">X (studs) &#8594;</text>
+<text x="14.0" y="64.0" font-size="10" fill="#868e96" transform="rotate(-90 14 64.0)" text-anchor="end">height Y (studs) &#8594;</text>
+<g clip-path="url(#c)">
+<rect x="996.0" y="97.2" width="29.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="964.2" y="92.3" width="12.4" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="937.6" y="99.7" width="12.4" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="907.4" y="107.1" width="14.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="226.7" y="154.1" width="22.2" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="876.2" y="107.1" width="14.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="256.8" y="154.1" width="22.2" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="287.9" y="149.2" width="22.2" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="358.7" y="141.7" width="22.2" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="318.8" y="141.7" width="29.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="193.5" y="154.1" width="24.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="160.9" y="154.1" width="24.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="128.2" y="154.1" width="24.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="390.0" y="139.3" width="22.2" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="82.3" y="154.1" width="39.6" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="847.5" y="114.6" width="14.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="422.6" y="144.2" width="19.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="815.7" y="109.6" width="14.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="452.6" y="136.8" width="19.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="771.1" y="114.6" width="29.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="483.6" y="136.8" width="19.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="741.6" y="117.0" width="14.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="514.6" y="131.9" width="19.8" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="707.6" y="112.1" width="17.3" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="677.4" y="119.5" width="17.3" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="544.7" y="124.4" width="29.7" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="645.6" y="119.5" width="17.3" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="586.4" y="122.0" width="17.3" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<rect x="617.4" y="126.9" width="17.3" height="2.5" fill="#cfd8e3" fill-opacity="0.45" stroke="#495057" stroke-width="0.4"/>
+<circle cx="102.1" cy="152.9" r="3.5" fill="#495057" fill-opacity="0.90"/>
+<circle cx="333.6" cy="140.5" r="3.5" fill="#f08c00" fill-opacity="0.90"/>
+<circle cx="559.5" cy="123.2" r="3.5" fill="#f08c00" fill-opacity="0.90"/>
+<circle cx="786.0" cy="113.3" r="3.5" fill="#f08c00" fill-opacity="0.90"/>
+<circle cx="1010.9" cy="96.0" r="3.5" fill="#f08c00" fill-opacity="0.90"/>
+<circle cx="1010.9" cy="96.0" r="3.5" fill="#f08c00" fill-opacity="0.90"/>
+</g>
+<text x="1072.0" y="68.0" font-size="12" font-weight="700" fill="#212529">Legend</text>
+<circle cx="1079.0" cy="84.0" r="5" fill="#495057"/>
+<text x="1094.0" y="88.0" font-size="10.5" fill="#212529">spawn</text>
+<circle cx="1079.0" cy="101.0" r="5" fill="#f08c00"/>
+<text x="1094.0" y="105.0" font-size="10.5" fill="#212529">marker</text>
+<line x1="1072.0" y1="128.0" x2="1319.2" y2="128.0" stroke="#212529" stroke-width="3"/>
+<text x="1072.0" y="143.0" font-size="10.5" fill="#212529">100 studs (28 m)</text>
+</svg>

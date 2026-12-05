@@ -1,0 +1,353 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "rld.layout/1",
+ "title": "Layout / spatial model",
+ "description": "One format for planned layouts, greybox build input, geometry exported from Studio and test fixtures. Units are studs, Y is up. Top-down drawings use X right, Z down.",
+ "type": "object",
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "units": {
+   "const": "studs"
+  },
+  "bounds": {
+   "description": "Optional analysis region [x0, z0, x1, z1]",
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 4,
+   "maxItems": 4
+  },
+  "meta": {
+   "type": "object",
+   "description": "Free-form: template, seed, rationale, geometry_source, streaming, export warnings."
+  },
+  "elements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "pos",
+     "size"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "floor",
+       "road",
+       "platform",
+       "wall",
+       "boundary_wall",
+       "boundary",
+       "building",
+       "cover",
+       "prop",
+       "ramp",
+       "stairs",
+       "terrain",
+       "bridge",
+       "killzone",
+       "trigger",
+       "water",
+       "zone"
+      ],
+      "description": "Role. killzone, trigger, water and zone do not block movement or sight by default."
+     },
+     "shape": {
+      "enum": [
+       "box",
+       "wedge",
+       "cylinder",
+       "ball",
+       "mesh"
+      ],
+      "description": "box and wedge are modelled exactly offline; the rest by their oriented bounding box. The high edge of a wedge is its local +Z (Roblox WedgePart)."
+     },
+     "pos": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Centre"
+     },
+     "size": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "yaw": {
+      "type": "number",
+      "description": "Degrees about Y. For a wedge, yaw 90 raises towards +X, -90 towards -X."
+     },
+     "rot": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Roblox Orientation (X, Y, Z degrees); overrides yaw"
+     },
+     "cf": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "Rotation matrix, row-major, as returned by CFrame:GetComponents() (exported geometry)"
+     },
+     "layer": {
+      "enum": [
+       "gameplay",
+       "decor",
+       "debug"
+      ],
+      "description": "debug is ignored by every analysis"
+     },
+     "collide": {
+      "type": "boolean"
+     },
+     "query": {
+      "type": "boolean"
+     },
+     "transparency": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "material": {
+      "type": "string"
+     },
+     "color": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "group": {
+      "type": "string",
+      "description": "Sub-folder name when built"
+     },
+     "team": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "prefab": {
+      "type": "string",
+      "description": "Clone this piece from the modular kit instead of creating a part"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "attrs": {
+      "type": "object",
+      "description": "Instance attributes; analysis reads SeeThrough, BlocksSight, Boundary, RLD_Ignore, triangles, anchored, collision_fidelity, order, checkpoint"
+     }
+    }
+   }
+  },
+  "markers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kind",
+     "pos"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "spawn",
+       "objective",
+       "checkpoint",
+       "pickup",
+       "landmark",
+       "shop",
+       "poi",
+       "jump",
+       "teleporter",
+       "launchpad",
+       "ladder",
+       "zipline"
+      ]
+     },
+     "pos": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "team": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Team name; neutral or absent for shared objectives"
+     },
+     "yaw": {
+      "type": "number"
+     },
+     "index": {
+      "type": "integer",
+      "description": "checkpoint order"
+     },
+     "width": {
+      "type": "number",
+      "description": "checkpoint gate width"
+     },
+     "key": {
+      "type": "boolean"
+     },
+     "target": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "teleporter or launchpad destination"
+     },
+     "link": {
+      "type": "string",
+      "description": "id of the destination marker"
+     },
+     "time": {
+      "type": "number"
+     },
+     "bidirectional": {
+      "type": "boolean"
+     },
+     "heading": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "jump direction"
+     },
+     "ramp_angle": {
+      "type": "number"
+     },
+     "landing_start": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "landing_length": {
+      "type": "number"
+     },
+     "speed": {
+      "type": "number"
+     },
+     "min_speed": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "track": {
+   "type": "object",
+   "properties": {
+    "centerline": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "minItems": 3
+    },
+    "width": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     ]
+    },
+    "closed": {
+     "type": "boolean"
+    },
+    "walls": {
+     "type": "boolean"
+    }
+   }
+  },
+  "course": {
+   "type": "object",
+   "description": "Obstacle course jump sequence",
+   "properties": {
+    "platforms": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "pos",
+       "size"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "pos": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "size": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "checkpoint": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

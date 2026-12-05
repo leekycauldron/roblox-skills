@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schemas/design_system.json",
+  "name": "competitive",
+  "genre": "competitive",
+  "description": "Minimal, high-contrast, fast to read. For shooters, battlegrounds and racing HUDs.",
+  "color": {
+    "primary": "#F5F7FA",
+    "primaryText": "#0E1116",
+    "secondary": "#2A313C",
+    "secondaryText": "#F5F7FA",
+    "accent": "#FFC400",
+    "surface": "#12161C",
+    "surfaceRaised": "#1C222B",
+    "surfaceSunken": "#0A0D11",
+    "scrim": "#000000",
+    "text": "#F5F7FA",
+    "textMuted": "#A7B0BD",
+    "textInverse": "#0E1116",
+    "outline": "#000000",
+    "disabled": "#3A424E",
+    "disabledText": "#C3CAD4",
+    "semantic": {
+      "success": "#3DDC84",
+      "warning": "#FFC400",
+      "danger": "#FF3B47",
+      "info": "#4CC2FF"
+    },
+    "currency": {
+      "coins": "#FFC400",
+      "gems": "#4CC2FF",
+      "premium": "#3DDC84"
+    },
+    "rarity": {
+      "common": "#AAB2BD",
+      "uncommon": "#3DDC84",
+      "rare": "#4CC2FF",
+      "epic": "#B57BFF",
+      "legendary": "#FFC400",
+      "mythic": "#FF3B47"
+    },
+    "team": {
+      "ally": "#4CC2FF",
+      "enemy": "#FF3B47",
+      "neutral": "#F5F7FA"
+    },
+    "stat": {
+      "health": "#F5F7FA",
+      "healthLow": "#FF3B47",
+      "energy": "#4CC2FF",
+      "xp": "#FFC400",
+      "shield": "#4CC2FF"
+    }
+  },
+  "typography": {
+    "family": {
+      "display": "Montserrat",
+      "body": "Montserrat"
+    },
+    "weight": {
+      "display": "Bold",
+      "body": "SemiBold",
+      "strong": "Bold"
+    },
+    "size": {
+      "caption": 14,
+      "body": 15,
+      "label": 16,
+      "title": 20,
+      "heading": 28,
+      "display": 44
+    },
+    "stroke": {
+      "thickness": 1,
+      "color": "#000000",
+      "transparency": 0.2
+    },
+    "upperCaseTitles": true
+  },
+  "space": {
+    "xxs": 2,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "xxl": 32
+  },
+  "radius": {
+    "none": 0,
+    "sm": 2,
+    "md": 4,
+    "lg": 8,
+    "pill": 999
+  },
+  "border": {
+    "thickness": 0,
+    "color": "#000000",
+    "transparency": 0
+  },
+  "button": {
+    "style": "flat",
+    "depth": 0,
+    "highlight": 0,
+    "height": {
+      "sm": 36,
+      "md": 44,
+      "lg": 56
+    },
+    "minTouch": 44,
+    "paddingX": 18,
+    "textSize": {
+      "sm": "body",
+      "md": "label",
+      "lg": "title"
+    }
+  },
+  "icon": {
+    "size": {
+      "sm": 18,
+      "md": 24,
+      "lg": 36
+    },
+    "style": "flat-monochrome"
+  },
+  "panel": {
+    "backdropTransparency": 0.35,
+    "headerHeight": 48,
+    "closeSize": 44
+  },
+  "motion": {
+    "duration": {
+      "instant": 0.04,
+      "fast": 0.08,
+      "base": 0.14,
+      "slow": 0.25,
+      "reveal": 0.4
+    },
+    "easing": {
+      "standard": "Quad",
+      "enter": "Quad",
+      "exit": "Quad",
+      "emphasis": "Quart",
+      "linear": "Linear"
+    },
+    "pressScale": 0.97,
+    "hoverScale": 1.02
+  },
+  "sound": {
+    "click": "",
+    "hover": "",
+    "open": "",
+    "close": "",
+    "success": "",
+    "error": "",
+    "purchase": "",
+    "reward": "",
+    "tick": ""
+  },
+  "layer": {
+    "world": 0,
+    "hud": 10,
+    "panel": 20,
+    "modal": 30,
+    "toast": 40,
+    "transition": 50,
+    "debug": 100
+  },
+  "responsive": {
+    "phoneMaxMinAxis": 500,
+    "tabletMaxMinAxis": 900,
+    "phoneScale": 1,
+    "tabletScale": 1.15,
+    "desktopScale": 1,
+    "tvScale": 1.5
+  },
+  "contrastPairs": [
+    [
+      "color.primaryText",
+      "color.primary"
+    ],
+    [
+      "color.text",
+      "color.surface"
+    ],
+    [
+      "color.text",
+      "color.surfaceRaised"
+    ],
+    [
+      "color.textMuted",
+      "color.surface"
+    ],
+    [
+      "color.textInverse",
+      "color.accent"
+    ],
+    [
+      "color.secondaryText",
+      "color.secondary"
+    ],
+    [
+      "color.disabledText",
+      "color.disabled"
+    ]
+  ]
+}

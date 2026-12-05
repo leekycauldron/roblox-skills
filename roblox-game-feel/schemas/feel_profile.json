@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox/feel_profile.json",
+  "title": "Feel profile",
+  "description": "How one game should be judged: which genre's weights and targets apply, what the designers override, and the agent's subjective assessments. generate_report.py reads this next to the raw tool results. Everything is optional except genre; with only a genre the defaults from genre_profiles.json apply.",
+  "type": "object",
+  "required": ["schema_version", "genre"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "game_name": {"type": "string"},
+    "genre": {"type": "string", "description": "Key of genre_profiles.json genres."},
+    "intended_experience": {"type": "string"},
+    "weights": {
+      "type": "object",
+      "description": "Per-category weight overrides. Any category not listed keeps the genre weight; the result is renormalised to 100. Set a category to 0 when it does not apply (for example combat in a game with none).",
+      "additionalProperties": {"type": "number", "minimum": 0}
+    },
+    "targets": {
+      "type": "object",
+      "description": "Metric target overrides keyed '<tool>.<metric>'. Set a key to null to switch a genre default off, for example when slow acceleration is the intended feel.",
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "null"},
+          {
+            "type": "object",
+            "properties": {
+              "min": {"type": "number"},
+              "max": {"type": "number"},
+              "severity": {"enum": ["critical", "major", "minor", "info"]},
+              "why": {"type": "string"}
+            }
+          }
+        ]
+      }
+    },
+    "assessments": {
+      "type": "object",
+      "description": "Subjective design judgements by the agent or a human reviewer, per category. They are reported separately from measured findings. 'score' sets the category score outright (used for coherence, or any category no tool covered); 'adjust' shifts a tool-derived score by up to 15 points either way.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["rationale"],
+        "properties": {
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "adjust": {"type": "number", "minimum": -15, "maximum": 15},
+          "rationale": {"type": "string"},
+          "assessor": {"type": "string", "description": "agent, or the name or role of the human"}
+        }
+      }
+    },
+    "suppress": {
+      "type": "array",
+      "description": "Finding ids that are intentional for this game, with the reason. Suppressed findings are listed in the report but do not affect scores.",
+      "items": {
+        "type": "object",
+        "required": ["id", "reason"],
+        "properties": {"id": {"type": "string"}, "system": {"type": "string"}, "reason": {"type": "string"}}
+      }
+    },
+    "quality_profiles": {
+      "type": "object",
+      "description": "Effect budgets per visual quality tier, for the game's own FeedbackController configuration.",
+      "properties": {
+        "low": {"$ref": "#/$defs/quality"},
+        "medium": {"$ref": "#/$defs/quality"},
+        "high": {"$ref": "#/$defs/quality"}
+      }
+    }
+  },
+  "$defs": {
+    "quality": {
+      "type": "object",
+      "properties": {
+        "particle_scale": {"type": "number"},
+        "max_concurrent_effects": {"type": "integer"},
+        "effect_cull_distance_studs": {"type": "number"},
+        "camera_shake_scale": {"type": "number"}
+      }
+    }
+  }
+}

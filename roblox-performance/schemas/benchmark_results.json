@@ -1,0 +1,249 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PerfKit benchmark results",
+ "description": "Output of the benchmark command for ONE context (client or server).",
+ "type": "object",
+ "required": [
+  "schema",
+  "name",
+  "startedUtc",
+  "environment",
+  "config",
+  "trials",
+  "aggregate",
+  "confounders"
+ ],
+ "properties": {
+  "schema": {
+   "enum": [
+    "perfkit.benchmark/1"
+   ]
+  },
+  "name": {
+   "type": "string"
+  },
+  "startedUtc": {
+   "type": "string"
+  },
+  "finishedUtc": {
+   "type": "string"
+  },
+  "environment": {
+   "type": "object",
+   "required": [
+    "context",
+    "isStudio",
+    "players"
+   ],
+   "properties": {
+    "context": {
+     "enum": [
+      "client",
+      "server"
+     ]
+    },
+    "isStudio": {
+     "type": "boolean"
+    },
+    "placeId": {
+     "type": "number"
+    },
+    "placeVersion": {
+     "type": "number"
+    },
+    "players": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "maxPlayers": {
+     "type": "integer"
+    },
+    "build": {
+     "type": "string"
+    },
+    "map": {
+     "type": "string"
+    },
+    "device": {
+     "type": "string"
+    },
+    "graphicsQuality": {
+     "type": "string"
+    },
+    "savedQualityLevel": {
+     "type": "string"
+    },
+    "networkSimulation": {
+     "type": "string"
+    },
+    "viewport": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "input": {
+     "type": "object"
+    },
+    "streamingEnabled": {
+     "type": "boolean"
+    },
+    "kitVersion": {
+     "type": "string"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "config": {
+   "type": "object",
+   "required": [
+    "trials",
+    "stages"
+   ],
+   "properties": {
+    "trials": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "warmupS": {
+     "type": "number"
+    },
+    "cooldownS": {
+     "type": "number"
+    },
+    "budgetMs": {
+     "type": "number"
+    },
+    "stages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "seconds": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "profiler": {
+     "type": "object"
+    }
+   }
+  },
+  "trials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "index",
+     "stages"
+    ],
+    "properties": {
+     "index": {
+      "type": "integer"
+     },
+     "stages": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "type"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "synthetic": {
+         "type": "boolean"
+        },
+        "error": {
+         "type": "string"
+        },
+        "workload": {
+         "type": "object"
+        },
+        "metrics": {
+         "type": "object"
+        },
+        "scopes": {
+         "type": "array"
+        },
+        "worstFrameMs": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "aggregate": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "metrics"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "metrics": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "mean",
+        "trials"
+       ],
+       "properties": {
+        "mean": {
+         "type": "number"
+        },
+        "stdev": {
+         "type": "number",
+         "minimum": 0
+        },
+        "min": {
+         "type": "number"
+        },
+        "max": {
+         "type": "number"
+        },
+        "trials": {
+         "type": "integer",
+         "minimum": 1
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "confounders": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

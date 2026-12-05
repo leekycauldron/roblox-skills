@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experiment specification",
+  "description": "Pre-registration of an A/B test. Write and review it BEFORE launch; analyze_experiments.py holds the analysis to it.",
+  "type": "object",
+  "required": ["id", "hypothesis", "control", "treatments", "randomization_unit", "primary_metric"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]{3,40}$" },
+    "experience": { "type": "string" },
+    "hypothesis": { "type": "string", "minLength": 20, "description": "If we change X for population P, metric M will move by about D because R." },
+    "area": { "type": "string", "enum": ["thumbnail", "icon", "onboarding", "tutorial", "ui", "progression_speed", "rewards", "product_presentation", "gameplay", "round_duration", "difficulty", "pricing", "other"] },
+    "control": { "type": "string" },
+    "treatments": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string" } },
+    "allocation": { "type": "object", "description": "variant -> weight, e.g. { \"control\": 50, \"short_tutorial\": 50 }" },
+    "randomization_unit": { "type": "string", "enum": ["player", "server", "session"] },
+    "population": { "type": "string", "description": "who is eligible, e.g. new players only" },
+    "exposure_event": { "type": "string", "description": "when a player counts as exposed" },
+    "primary_metric": { "$comment": "metric", "type": "object", "required": ["name", "type", "baseline", "mde_relative"], "properties": {
+      "name": { "type": "string" }, "type": { "type": "string", "enum": ["proportion", "mean"] },
+      "baseline": { "type": "number", "exclusiveMinimum": 0 }, "sd": { "type": ["number", "null"] },
+      "mde_relative": { "type": "number", "description": "smallest relative change worth detecting, e.g. 0.10" },
+      "direction": { "type": "string", "enum": ["increase", "decrease"] }, "definition": { "type": "string" } } },
+    "secondary_metrics": { "type": "array", "items": { "type": "object", "required": ["name", "type"], "properties": { "name": { "type": "string" }, "type": { "type": "string", "enum": ["proportion", "mean"] } } } },
+    "guardrails": { "type": "array", "items": { "type": "object", "required": ["name", "type"], "properties": {
+      "name": { "type": "string" }, "type": { "type": "string", "enum": ["proportion", "mean"] },
+      "direction": { "type": "string", "enum": ["increase", "decrease"], "description": "the direction that is GOOD; harm is movement the other way" },
+      "max_relative_harm": { "type": "number", "exclusiveMinimum": 0 } } } },
+    "alpha": { "type": "number", "exclusiveMinimum": 0, "maximum": 0.2 },
+    "power": { "type": "number", "minimum": 0.5, "maximum": 0.99 },
+    "expected_daily_eligible_users": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "min_duration_days": { "type": "integer", "minimum": 1 },
+    "max_duration_days": { "type": "integer", "minimum": 1 },
+    "stopping_criteria": { "type": "array", "items": { "type": "string" } },
+    "confounders": { "type": "array", "items": { "type": "string" } },
+    "start_date": { "type": ["string", "null"], "format": "date" },
+    "implementation": { "type": "string", "enum": ["roblox_experiments", "roblox_thumbnail_personalization", "roblox_price_optimization", "custom_assignment"] },
+    "ethics_check": { "type": "object", "description": "confirm: no deceptive UI, no artificial urgency, no undisclosed random purchases, pricing tests within Roblox policy" }
+  }
+}

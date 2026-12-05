@@ -1,0 +1,6 @@
+interface:
+  display_name: "Roblox Analytics"
+  short_description: "Retention, funnels, monetization, ads, experiments and profit analysis for Roblox experiences"
+  default_prompt: "Analyse this Roblox experience's data and tell me the biggest problem to fix first."
+policy:
+  allow_implicit_invocation: true

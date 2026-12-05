@@ -1,0 +1,29 @@
+{
+ "name": "arena-tdm-12p",
+ "genre": "competitive_shooter",
+ "players": {
+  "max": 12,
+  "typical": 8
+ },
+ "modes": [
+  {
+   "name": "tdm",
+   "teams": 2
+  }
+ ],
+ "combat": {
+  "short_range": 25,
+  "mid_range": 60,
+  "long_range": 110,
+  "max_sightline": 140
+ },
+ "respawn": {
+  "protection_seconds": 3,
+  "mode": "team"
+ },
+ "archetypes": [
+  {
+   "name": "soldier"
+  }
+ ]
+}

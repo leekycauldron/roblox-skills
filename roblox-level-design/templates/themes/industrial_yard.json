@@ -1,0 +1,224 @@
+{
+ "name": "industrial_yard",
+ "description": "Overcast working yard: weathered concrete and corrugated metal, hazard yellow accents.",
+ "surfaces": {
+  "floor": {
+   "material": "Concrete",
+   "color": [
+    128,
+    126,
+    120
+   ],
+   "variation": 0.04
+  },
+  "road": {
+   "material": "Asphalt",
+   "color": [
+    52,
+    54,
+    58
+   ],
+   "variation": 0.03
+  },
+  "platform": {
+   "material": "Concrete",
+   "color": [
+    146,
+    144,
+    138
+   ],
+   "variation": 0.04
+  },
+  "wall": {
+   "material": "CorrodedMetal",
+   "color": [
+    104,
+    96,
+    88
+   ],
+   "variation": 0.06,
+   "trim": [
+    {
+     "at": "base",
+     "height": 0.8,
+     "overhang": 0.5,
+     "color": [
+      60,
+      58,
+      56
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.5,
+     "overhang": 0.6,
+     "color": [
+      240,
+      190,
+      40
+     ],
+     "emissive": false
+    }
+   ]
+  },
+  "boundary_wall": {
+   "material": "CorrodedMetal",
+   "color": [
+    72,
+    67,
+    61
+   ],
+   "variation": 0.03,
+   "trim": [
+    {
+     "at": "top",
+     "height": 0.6,
+     "overhang": 0.6,
+     "color": [
+      60,
+      58,
+      56
+     ],
+     "material": "Metal"
+    }
+   ]
+  },
+  "building": {
+   "material": "CorrodedMetal",
+   "color": [
+    116,
+    107,
+    98
+   ],
+   "variation": 0.08,
+   "trim": [
+    {
+     "at": "base",
+     "height": 1.0,
+     "overhang": 0.6,
+     "color": [
+      60,
+      58,
+      56
+     ],
+     "material": "Metal"
+    },
+    {
+     "at": "top",
+     "height": 0.8,
+     "overhang": 0.8,
+     "color": [
+      240,
+      190,
+      40
+     ]
+    }
+   ]
+  },
+  "cover": {
+   "material": "Metal",
+   "color": [
+    150,
+    110,
+    60
+   ],
+   "variation": 0.08
+  },
+  "ramp": {
+   "material": "Metal",
+   "color": [
+    138,
+    136,
+    130
+   ],
+   "variation": 0.03
+  },
+  "stairs": {
+   "material": "Metal",
+   "color": [
+    138,
+    136,
+    130
+   ],
+   "variation": 0.03
+  },
+  "prop": {
+   "material": "Metal",
+   "color": [
+    135,
+    99,
+    54
+   ],
+   "variation": 0.1
+  }
+ },
+ "team_tints": {
+  "A": [
+   70,
+   130,
+   220
+  ],
+  "B": [
+   220,
+   90,
+   60
+  ]
+ },
+ "landmark_light": {
+  "color": [
+   255,
+   200,
+   90
+  ],
+  "range": 60,
+  "brightness": 2.0
+ },
+ "lighting": {
+  "properties": {
+   "ClockTime": 13.5,
+   "Brightness": 2.6,
+   "Ambient": [
+    96,
+    96,
+    100
+   ],
+   "OutdoorAmbient": [
+    130,
+    130,
+    134
+   ],
+   "ExposureCompensation": 0.0,
+   "EnvironmentDiffuseScale": 0.5,
+   "EnvironmentSpecularScale": 0.3
+  },
+  "effects": {
+   "Atmosphere": {
+    "Density": 0.34,
+    "Offset": 0.1,
+    "Color": [
+     190,
+     190,
+     186
+    ],
+    "Decay": [
+     120,
+     118,
+     112
+    ],
+    "Glare": 0.0,
+    "Haze": 1.8
+   },
+   "ColorCorrectionEffect": {
+    "Contrast": 0.06,
+    "Saturation": -0.1,
+    "TintColor": [
+     250,
+     246,
+     238
+    ]
+   }
+  }
+ },
+ "notes": "Gameplay collision is never changed. Accent colour is reserved for trims and landmarks; keep interactable signifiers a different hue."
+}

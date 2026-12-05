@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox.ui_audit/1",
+  "title": "UI audit results",
+  "description": "Output of scripts/run_audit.luau (one snapshot) and scripts/static_scan.py. The device matrix (roblox.ui_matrix/1) uses the same finding shape plus a `devices` array per finding.",
+  "type": "object",
+  "required": ["schema", "meta", "summary", "findings"],
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "description": "Screen pixels, origin top-left of the full screen (screenshot space).",
+      "required": ["x", "y", "w", "h"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" } }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["rule", "severity", "message"],
+      "properties": {
+        "rule": { "type": "string", "description": "category.name, e.g. touch.target_too_small. Full list in references/audit-rules.md." },
+        "category": {
+          "type": "string",
+          "enum": ["layout", "overlap", "safe_area", "touch", "typography", "contrast", "accessibility", "consistency", "composition", "performance", "feedback", "monetization"]
+        },
+        "severity": { "type": "string", "enum": ["error", "warn", "info"] },
+        "path": { "type": "string", "description": "Instance path from the audited root, or file:line for source findings." },
+        "rect": { "$ref": "#/$defs/rect" },
+        "message": { "type": "string" },
+        "measured": { "type": "object", "description": "The numbers the finding is based on." },
+        "basis": {
+          "type": "string",
+          "enum": ["measured", "estimated", "heuristic", "modelled", "static", "sampled", "screenshot", "unknown"],
+          "description": "measured = read from live layout; estimated = computed with assumptions; heuristic = pattern that needs a human look; modelled = Roblox's own UI was not live and was modelled; static = instance counts; sampled = runtime sample in Studio."
+        },
+        "fix": { "type": "string" },
+        "related": { "type": "array", "items": { "type": "string" } },
+        "devices": { "type": "array", "items": { "type": "string" } },
+        "snippet": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "schema": { "type": "string" },
+    "toolVersion": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["mode", "viewport"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["edit", "play-client", "play-server", "static-source"] },
+        "root": { "type": "string" },
+        "label": { "type": "string" },
+        "place": { "type": "string" },
+        "viewport": { "type": "object", "required": ["w", "h"], "properties": { "w": { "type": "number" }, "h": { "type": "number" } } },
+        "device": { "type": "object" },
+        "insets": { "type": "object", "description": "Safe-area rects in screen pixels and whether they were measured." },
+        "native": { "type": "array", "description": "Roblox's own controls measured from CoreGui / TouchGui (Play mode only)." },
+        "touchEnabled": { "type": "boolean" },
+        "counts": { "type": "object" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["error", "warn", "info"],
+      "properties": {
+        "error": { "type": "integer" },
+        "warn": { "type": "integer" },
+        "info": { "type": "integer" },
+        "byRule": { "type": ["object", "array"], "description": "rule id -> count. An empty Lua table is serialised by Roblox as [], so consumers must accept an empty array." },
+        "byCategory": { "type": ["object", "array"] }
+      }
+    },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "audits": { "type": "object", "description": "Per-audit extras: contrast.records, safe_area.zones, performance.static / sampled, composition.stats, consistency.stats." },
+    "notRun": {
+      "type": "array",
+      "description": "Audits that did not run and why. A report must repeat these.",
+      "items": { "type": "object", "required": ["audit", "reason"], "properties": { "audit": { "type": "string" }, "reason": { "type": "string" } } }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "_how_to_fill": "Every value is either a plain value (treated as user-provided) or {\"value\": v, \"source\": \"measured|user|assumed\", \"evidence\": \"where it came from\"}. Replace assumed values by running the probe tools (see workflows/design.md, step 1). Delete keys you do not need; defaults are Roblox defaults.",
+ "name": "my-game",
+ "genre": "competitive_shooter",
+ "audience": {"value": "ages 9-16, casual-competitive", "source": "assumed"},
+ "devices": ["phone", "tablet", "desktop", "console"],
+ "players": {"max": {"value": 12, "source": "assumed", "evidence": "replace with Players.MaxPlayers from the probe"}, "typical": {"value": 8, "source": "assumed"}},
+ "modes": [{"name": "team deathmatch", "teams": 2, "objective": "eliminations"}],
+ "match_seconds": {"value": 300, "source": "assumed"},
+ "camera": {"perspective": "third", "fov": {"value": 70, "source": "assumed", "evidence": "Camera.FieldOfView default"}},
+ "world": {"gravity": {"value": 196.2, "source": "assumed", "evidence": "Workspace.Gravity default"}},
+ "combat": {
+  "ttk_seconds": {"value": 1.2, "source": "assumed"},
+  "short_range": {"value": 30, "source": "assumed", "evidence": "melee / shotgun band"},
+  "mid_range": {"value": 80, "source": "assumed"},
+  "long_range": {"value": 160, "source": "assumed"},
+  "max_sightline": {"value": 250, "source": "assumed", "evidence": "longest line you want on the map; usually ~1.2x the longest effective weapon range"}
+ },
+ "respawn": {"protection_seconds": {"value": 3, "source": "assumed"}, "mode": "team"},
+ "objectives": {"value": "none yet", "source": "assumed"},
+ "progression": {"value": "none", "source": "assumed"},
+ "visual_style": {"value": "undecided", "source": "assumed"},
+ "performance": {"target": "mobile", "notes": {"value": "no measured baseline yet", "source": "assumed"}},
+ "archetypes": [
+  {
+   "name": "default",
+   "height": {"value": 5.0, "source": "assumed", "evidence": "measure the real rig (probe / playtest_probe)"},
+   "radius": {"value": 1.0, "source": "assumed", "evidence": "half of HumanoidRootPart width"},
+   "eye_height": {"value": 4.5, "source": "assumed"},
+   "walk_speed": {"value": 16, "source": "assumed", "evidence": "Humanoid.WalkSpeed default"},
+   "sprint_speed": null,
+   "jump_height": {"value": 6.37, "source": "assumed", "evidence": "default place: JumpPower 50 with UseJumpPower true; 7.2 if JumpHeight is used. Probe it."},
+   "max_slope": 89,
+   "step_height": {"value": 2.0, "source": "assumed", "evidence": "not published by Roblox: measure"},
+   "max_safe_drop": null,
+   "can_fly": false,
+   "fly_speed": null,
+   "dash": null,
+   "teleport": null,
+   "grapple": null,
+   "weapon": {"kind": "ranged", "effective_range": {"value": 80, "source": "assumed"}},
+   "vehicle": null
+  }
+ ],
+ "_archetype_examples": {
+  "melee": {"name": "brawler", "weapon": {"kind": "melee", "effective_range": 8}, "sprint_speed": 22},
+  "mobility": {"name": "dasher", "dash": {"distance": 24, "cooldown": 5, "time": 0.25}, "jump_height": 10},
+  "flyer": {"name": "flyer", "can_fly": true, "fly_speed": 22},
+  "blink": {"name": "blinker", "teleport": {"range": 35, "cooldown": 8, "time": 0.3, "requires_los": true}},
+  "grapple": {"name": "hook", "grapple": {"range": 60, "cooldown": 6, "speed": 80}},
+  "vehicle": {"name": "kart", "vehicle": {"top_speed": 90, "accel": 45, "brake": 90, "lateral_accel": 70, "width": 6, "length": 9, "drift": true, "reaction_seconds": 1.0}}
+ }
+}

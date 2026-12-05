@@ -1,0 +1,1840 @@
+{
+ "name": "hub_spoke_5x3_s1",
+ "units": "studs",
+ "meta": {
+  "template": "hub_spoke",
+  "seed": 1,
+  "rationale": "5x3 rooms of 70 x 52 studs around a central hub; offset doors give every room a flank and cap straight lines near two rooms (140 studs)."
+ },
+ "elements": [
+  {
+   "id": "floor_1",
+   "kind": "floor",
+   "shape": "box",
+   "pos": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "size": [
+    350.0,
+    1.0,
+    156.0
+   ]
+  },
+  {
+   "id": "boundary_wall_2",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    -78.0
+   ],
+   "size": [
+    350.0,
+    12.0,
+    1.0
+   ],
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_3",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    0.0,
+    6.0,
+    78.0
+   ],
+   "size": [
+    350.0,
+    12.0,
+    1.0
+   ],
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_4",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    -175.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    156.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Boundary"
+  },
+  {
+   "id": "boundary_wall_5",
+   "kind": "boundary_wall",
+   "shape": "box",
+   "pos": [
+    175.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    156.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Boundary"
+  },
+  {
+   "id": "wall_6",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    -74.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_7",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    -42.24
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_8",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    -9.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_9",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    22.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_10",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    29.76
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_11",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -105.0,
+    6.0,
+    61.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_12",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    -61.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_13",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    -29.76
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_14",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    -22.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_15",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    9.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_16",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    42.24
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_17",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -35.0,
+    6.0,
+    74.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_18",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    -61.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_19",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    -29.76
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_20",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    -22.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_21",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    9.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_22",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    42.24
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_23",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    35.0,
+    6.0,
+    74.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_24",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    -74.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_25",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    -42.24
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_26",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    -9.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_27",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    22.24
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_28",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    29.76
+   ],
+   "size": [
+    7.52,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_29",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    105.0,
+    6.0,
+    61.76
+   ],
+   "size": [
+    32.48,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "Walls"
+  },
+  {
+   "id": "wall_30",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -152.1,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_31",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -111.1,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_32",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -98.9,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_33",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -57.9,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_34",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -20.5,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    29.0,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_35",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    20.5,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    29.0,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_36",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    57.9,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_37",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    98.9,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_38",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    111.1,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_39",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    152.1,
+    6.0,
+    -26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_40",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -168.9,
+    6.0,
+    26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_41",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -127.9,
+    6.0,
+    26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_42",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -82.1,
+    6.0,
+    26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_43",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -41.1,
+    6.0,
+    26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_44",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -20.5,
+    6.0,
+    26.0
+   ],
+   "size": [
+    29.0,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_45",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    20.5,
+    6.0,
+    26.0
+   ],
+   "size": [
+    29.0,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_46",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    41.1,
+    6.0,
+    26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_47",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    82.1,
+    6.0,
+    26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_48",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    127.9,
+    6.0,
+    26.0
+   ],
+   "size": [
+    45.8,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "wall_49",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    168.9,
+    6.0,
+    26.0
+   ],
+   "size": [
+    12.2,
+    12.0,
+    1.0
+   ],
+   "group": "Walls"
+  },
+  {
+   "id": "cover_50",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -137.093,
+    3.0,
+    -42.569
+   ],
+   "size": [
+    2.0,
+    6.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_51",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    137.093,
+    3.0,
+    -42.569
+   ],
+   "size": [
+    2.0,
+    6.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_52",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -142.121,
+    1.5,
+    -47.27
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_53",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    142.121,
+    1.5,
+    -47.27
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_54",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -123.481,
+    1.5,
+    -3.438
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_55",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    123.481,
+    1.5,
+    -3.438
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_56",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -131.775,
+    1.5,
+    -7.29
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_57",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    131.775,
+    1.5,
+    -7.29
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_58",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -123.14,
+    3.0,
+    37.354
+   ],
+   "size": [
+    2.0,
+    6.0,
+    10.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_59",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    123.14,
+    3.0,
+    37.354
+   ],
+   "size": [
+    2.0,
+    6.0,
+    10.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_60",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -123.988,
+    1.5,
+    57.818
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_61",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    123.988,
+    1.5,
+    57.818
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_62",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -81.689,
+    1.5,
+    -53.938
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_63",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    81.689,
+    1.5,
+    -53.938
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_64",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -81.304,
+    1.5,
+    -60.774
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_65",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    81.304,
+    1.5,
+    -60.774
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_66",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -90.097,
+    1.5,
+    -41.468
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_67",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    90.097,
+    1.5,
+    -41.468
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_68",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -64.567,
+    3.0,
+    6.978
+   ],
+   "size": [
+    2.0,
+    6.0,
+    10.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_69",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    64.567,
+    3.0,
+    6.978
+   ],
+   "size": [
+    2.0,
+    6.0,
+    10.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_70",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -60.698,
+    1.5,
+    6.589
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_71",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    60.698,
+    1.5,
+    6.589
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_72",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -83.026,
+    1.5,
+    45.266
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_73",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    83.026,
+    1.5,
+    45.266
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_74",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -51.482,
+    1.5,
+    48.673
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_75",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    51.482,
+    1.5,
+    48.673
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_76",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -59.763,
+    1.5,
+    49.014
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_77",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    59.763,
+    1.5,
+    49.014
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_78",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -15.585,
+    3.0,
+    -44.568
+   ],
+   "size": [
+    10.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_79",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    15.585,
+    3.0,
+    -44.568
+   ],
+   "size": [
+    10.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_80",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -15.695,
+    3.0,
+    -51.347
+   ],
+   "size": [
+    8.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_81",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    15.695,
+    3.0,
+    -51.347
+   ],
+   "size": [
+    8.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_82",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -5.289,
+    1.5,
+    -57.974
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_83",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    5.289,
+    1.5,
+    -57.974
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_84",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -7.283,
+    3.0,
+    4.591
+   ],
+   "size": [
+    6.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_85",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    7.283,
+    3.0,
+    4.591
+   ],
+   "size": [
+    6.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_86",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -15.362,
+    1.5,
+    1.236
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_87",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    15.362,
+    1.5,
+    1.236
+   ],
+   "size": [
+    4.0,
+    3.0,
+    4.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_88",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -10.559,
+    3.0,
+    62.841
+   ],
+   "size": [
+    8.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_89",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    10.559,
+    3.0,
+    62.841
+   ],
+   "size": [
+    8.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_90",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -8.576,
+    3.0,
+    59.157
+   ],
+   "size": [
+    10.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_91",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    8.576,
+    3.0,
+    59.157
+   ],
+   "size": [
+    10.0,
+    6.0,
+    2.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_92",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    -19.572,
+    3.0,
+    60.655
+   ],
+   "size": [
+    2.0,
+    6.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "cover_93",
+   "kind": "cover",
+   "shape": "box",
+   "pos": [
+    19.572,
+    3.0,
+    60.655
+   ],
+   "size": [
+    2.0,
+    6.0,
+    6.0
+   ],
+   "group": "Cover"
+  },
+  {
+   "id": "building_94",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    -21.0,
+    9.0,
+    -15.6
+   ],
+   "size": [
+    3.0,
+    18.0,
+    3.0
+   ],
+   "group": "Hub"
+  },
+  {
+   "id": "building_95",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    -21.0,
+    9.0,
+    15.6
+   ],
+   "size": [
+    3.0,
+    18.0,
+    3.0
+   ],
+   "group": "Hub"
+  },
+  {
+   "id": "building_96",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    21.0,
+    9.0,
+    -15.6
+   ],
+   "size": [
+    3.0,
+    18.0,
+    3.0
+   ],
+   "group": "Hub"
+  },
+  {
+   "id": "building_97",
+   "kind": "building",
+   "shape": "box",
+   "pos": [
+    21.0,
+    9.0,
+    15.6
+   ],
+   "size": [
+    3.0,
+    18.0,
+    3.0
+   ],
+   "group": "Hub"
+  },
+  {
+   "id": "wall_106",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    -161.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    28.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnA"
+  },
+  {
+   "id": "wall_115",
+   "kind": "wall",
+   "shape": "box",
+   "pos": [
+    161.0,
+    6.0,
+    0.0
+   ],
+   "size": [
+    28.0,
+    12.0,
+    1.0
+   ],
+   "yaw": -90.0,
+   "group": "SpawnB"
+  }
+ ],
+ "markers": [
+  {
+   "id": "obj_hub",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "lm_hub",
+   "kind": "landmark",
+   "pos": [
+    0.0,
+    20.0,
+    0.0
+   ],
+   "note": "tallest structure: four hub pillars"
+  },
+  {
+   "id": "obj_north",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    0.5,
+    -52.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "obj_south",
+   "kind": "objective",
+   "pos": [
+    0.0,
+    0.5,
+    52.0
+   ],
+   "team": "neutral"
+  },
+  {
+   "id": "spawn_98",
+   "kind": "spawn",
+   "pos": [
+    -170.0,
+    0.5,
+    -10.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_99",
+   "kind": "spawn",
+   "pos": [
+    -166.0,
+    0.5,
+    -7.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_100",
+   "kind": "spawn",
+   "pos": [
+    -170.0,
+    0.5,
+    -4.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_101",
+   "kind": "spawn",
+   "pos": [
+    -166.0,
+    0.5,
+    -1.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_102",
+   "kind": "spawn",
+   "pos": [
+    -170.0,
+    0.5,
+    1.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_103",
+   "kind": "spawn",
+   "pos": [
+    -166.0,
+    0.5,
+    4.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_104",
+   "kind": "spawn",
+   "pos": [
+    -170.0,
+    0.5,
+    7.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_105",
+   "kind": "spawn",
+   "pos": [
+    -166.0,
+    0.5,
+    10.5
+   ],
+   "team": "A",
+   "yaw": 90
+  },
+  {
+   "id": "spawn_107",
+   "kind": "spawn",
+   "pos": [
+    170.0,
+    0.5,
+    -10.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_108",
+   "kind": "spawn",
+   "pos": [
+    166.0,
+    0.5,
+    -7.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_109",
+   "kind": "spawn",
+   "pos": [
+    170.0,
+    0.5,
+    -4.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_110",
+   "kind": "spawn",
+   "pos": [
+    166.0,
+    0.5,
+    -1.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_111",
+   "kind": "spawn",
+   "pos": [
+    170.0,
+    0.5,
+    1.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_112",
+   "kind": "spawn",
+   "pos": [
+    166.0,
+    0.5,
+    4.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_113",
+   "kind": "spawn",
+   "pos": [
+    170.0,
+    0.5,
+    7.5
+   ],
+   "team": "B",
+   "yaw": -90
+  },
+  {
+   "id": "spawn_114",
+   "kind": "spawn",
+   "pos": [
+    166.0,
+    0.5,
+    10.5
+   ],
+   "team": "B",
+   "yaw": -90
+  }
+ ]
+}

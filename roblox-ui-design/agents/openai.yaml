@@ -1,0 +1,11 @@
+interface:
+  display_name: "Roblox UI Design"
+  short_description: "Design, build and audit Roblox game UI mobile-first, with rendered checks in Studio"
+  default_prompt: "Perform a read-only audit of this game's UI: inspect the rendered interface on phone and desktop sizes, list overlap, safe-area, touch-target, contrast and performance findings with instance paths, and give prioritised recommendations."
+policy:
+  allow_implicit_invocation: true
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "roblox-studio"
+      description: "Roblox Studio's built-in MCP server (execute_luau, screen_capture, start_stop_play). Optional: without it only static source analysis runs."

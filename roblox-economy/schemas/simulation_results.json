@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roblox-economy/simulation_results.json",
+  "title": "Population simulation results",
+  "description": "Output of player_simulator.py. Times are minutes of play unless a key says real_days. Currency quantities are numbers, or scientific-notation strings when they exceed the float range.",
+  "type": "object",
+  "required": ["schema_version", "kind", "config", "profile", "overall", "archetypes", "assumptions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "kind": {"const": "simulation"},
+    "config": {
+      "type": "object",
+      "required": ["seed", "players", "days", "number_mode", "spending_enabled"],
+      "properties": {
+        "seed": {"type": "integer"},
+        "players": {"type": "integer", "minimum": 1},
+        "days": {"type": "integer", "minimum": 1},
+        "continue_days": {"type": ["integer", "null"]},
+        "max_play_minutes": {"type": ["number", "null"]},
+        "spending_enabled": {"type": "boolean"},
+        "number_mode": {"enum": ["float", "decimal"]},
+        "workers": {"type": "integer"}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["name", "hash"],
+      "properties": {"name": {"type": "string"}, "version": {"type": ["string", "null"]}, "hash": {"type": "string"}}
+    },
+    "overall": {"$ref": "#/$defs/group"},
+    "archetypes": {"type": "object", "additionalProperties": {"$ref": "#/$defs/group"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "runtime_seconds": {"type": "number"}
+  },
+  "$defs": {
+    "pct": {
+      "type": "object",
+      "required": ["n", "p10", "p25", "p50", "p75", "p90"],
+      "properties": {
+        "n": {"type": "integer"},
+        "p10": {"type": ["number", "string", "null"]}, "p25": {"type": ["number", "string", "null"]},
+        "p50": {"type": ["number", "string", "null"]}, "p75": {"type": ["number", "string", "null"]},
+        "p90": {"type": ["number", "string", "null"]}, "mean": {"type": ["number", "string", "null"]},
+        "reached_share": {"type": "number"}
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["n"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 0},
+        "name": {"type": "string"},
+        "spending_assumption": {"type": ["string", "null"], "description": "Present when the archetype has Robux spending rules. Simulated spending is an assumption."},
+        "milestones": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["reached_share", "play_minutes", "real_days"],
+            "properties": {"reached_share": {"type": "number", "minimum": 0, "maximum": 1}, "play_minutes": {"$ref": "#/$defs/pct"}, "real_days": {"$ref": "#/$defs/pct"}}
+          }
+        },
+        "checkpoints": {
+          "type": "object",
+          "description": "Keys: first_session, day_1, day_7, day_14, day_30, day_60, day_90, end, play_<N>m.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["n", "bal", "rate", "next_wait", "sink_source_ratio"],
+            "properties": {
+              "n": {"type": "integer"},
+              "bal": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pct"}},
+              "rate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pct"}},
+              "recent_rate": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pct"}},
+              "gini": {"type": "object"},
+              "sink_source_ratio": {"type": "object"},
+              "nothing_to_buy_share": {"type": "number"}
+            }
+          }
+        },
+        "flows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["total_in", "total_out", "sources", "sinks"],
+            "properties": {"sink_source_ratio": {"type": ["number", "null"]}, "offline_share": {"type": "number"}, "sources": {"type": "object"}, "sinks": {"type": "object"}}
+          }
+        },
+        "max_gap": {"$ref": "#/$defs/pct"},
+        "median_gap": {"$ref": "#/$defs/pct"},
+        "purchases": {"$ref": "#/$defs/pct"},
+        "play_minutes": {"$ref": "#/$defs/pct"},
+        "stalled_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "truncated_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "payer_share": {"type": "number", "minimum": 0, "maximum": 1},
+        "robux_total": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}
