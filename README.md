@@ -13,7 +13,7 @@ Ten reusable skills for planning, building, and validating Roblox experiences.
 | [Roblox Performance](roblox-performance/SKILL.md) | Profile frame time, memory, rendering, and networking |
 | [Roblox Analytics](roblox-analytics/SKILL.md) | Define events and analyze funnels, retention, and experiments |
 | [Roblox Blender](roblox-blender/SKILL.md) | Generate and export 3D models with headless Blender, then rebuild them in Studio |
-| [Roblox Rojo](roblox-rojo/SKILL.md) | Keep Rojo running on Windows and hand off Studio sync between Git worktrees |
+| [Roblox Rojo](roblox-rojo/SKILL.md) | Keep Rojo running on Windows or Linux and hand off Studio sync between Git worktrees |
 
 ## Install on another computer
 
